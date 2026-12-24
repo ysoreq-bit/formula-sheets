@@ -25,3 +25,5 @@ If only the source is pushed (for example an edit on github.com), the workflow `
 - An LTR expression that is not TeX, inside Hebrew: `<bdi>f = O(g)</bdi>`.
 - Implication arrows in Hebrew text point left (`⇐`), or write "גורר".
 - This repo is public: no names, IDs, scans of exams or books.
+
+Automatic box numbers: a sheet that starts with `<!-- number-cards -->` (analog circuits) gets `page.number` badges on every card that has an `id`; refer to a box with `<a class="ref" href="#id"></a>`.

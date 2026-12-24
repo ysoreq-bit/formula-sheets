@@ -1,0 +1,763 @@
+<!-- number-cards -->
+<header class="title">
+<h1>דפי עזר – מבוא למעגלים אלקטרוניים אנלוגיים (361.1.3661)</h1>
+<div class="sub">כל התוכן לקוח מחוברת ההרצאות (ד"ר א. לוצאטו, כולל שאלות החזרה), מהשקפים ומהתרגולים. מסגרת כחולה עבה עם ★ = נושא מרכזי שחוזר הרבה בשאלות. השרטוטים נגזרו ישירות מהחוברת, עם מספרי האיורים המקוריים. ברירות מחדל בקורס: $V_T=kT/q\approx26\,\mathrm{mV}$ (ב-$300K$), $n=1$, $V_{BE}=0.7\mathrm V$, $\beta=100$.</div>
+</header>
+
+<h2 id="general">כלים כלליים: מודלים, dB, מגברים, משוב</h2>
+<div class="cols">
+<div class="card key" id="small-signal">
+<h4>אות קטן מול אות גדול, שקול dc ושקול ac</h4>
+<ul class="b">
+<li><b>נקודת עבודה (Q, מקדום):</b> המתחים והזרמים ה-dc בלבד, ללא אות.</li>
+<li><b>מודל לאות קטן:</b> פיתוח טיילור סביב Q, משאירים רק את האיבר הליניארי. האות נחשב "קטן" כשהוא משנה את ערכי Q בפחות מ-10%. בדיודה וב-BJT המשמעות היא $v\ll V_T$, כלומר בפועל פחות מ-10mV.</li>
+<li><b>מודל לאות גדול:</b> מתאר את ההתנהגות כשהאמפליטודה גדולה מאוד. כאן האות עצמו קובע את נקודת העבודה, למשל בגלאי שיא ובמיישרים.</li>
+</ul>
+<p><b>שקול dc</b> (למציאת Q): קבלים הם נתק, סלילים הם קצר, ומקורות ה-ac מאופסים. מ-Q מחשבים $r_d,g_m,r_\pi,r_o$.</p>
+<p><b>שקול ac</b> (לאות קטן): מקור מתח dc הופך לאדמה, מקור זרם dc הופך לנתק, קבלי צימוד ועקיפה הם קצר, וכל רכיב מוחלף במודל לאות קטן.</p>
+<p><b>מקור זרם אידיאלי</b> קובע זרם, לא מתח. את המתח בצומת שלו מוצאים מהצד השני, דרך השער או הבסיס.</p>
+<p>נקודת העבודה משמשת <b>רק</b> לחישוב הפרמטרים. הגבר, $v_o$ ו-$R_{in}$ מחשבים מהשקול ה-ac בלבד.</p>
+</div>
+<div class="card" id="db">
+<h4>דציבלים</h4>
+$$A_{p,\mathrm{dB}}=10\log\frac{P_2}{P_1},\quad A_{v,\mathrm{dB}}=20\log\left|\frac{v_2}{v_1}\right|,\quad A_{i,\mathrm{dB}}=20\log\left|\frac{i_2}{i_1}\right|$$
+$$A_{p,\mathrm{dB}}=A_{v,\mathrm{dB}}+10\log\frac{R_1}{R_2}=A_{i,\mathrm{dB}}+10\log\frac{R_2}{R_1}$$
+<p>ההתנגדות $R_1$ היא התנגדות הכניסה ו-$R_2$ העומס. שלושת ההגברים ב-dB שווים רק כש-$R_1=R_2$. הספק יחסית למיליוואט: $P_{\mathrm{dBm}}=10\log\frac{P}{1\mathrm{mW}}$, ולכן <bdi>1W = 30dBm</bdi>.</p>
+<p><b>ערך ל-dB:</b> $10\log A_p$, $20\log|A_v|$. <b>בחזרה:</b> $10^{\mathrm{dB}/10}$, $10^{\mathrm{dB}/20}$.</p>
+<table class="t">
+<tr><th>dB</th><td>0</td><td>3</td><td>6</td><td>10</td><td>20</td><td>40</td><td><bdi>−3</bdi></td><td><bdi>−6</bdi></td><td><bdi>−20</bdi></td></tr>
+<tr><th>הספק ×</th><td>1</td><td>2</td><td>4</td><td>10</td><td>100</td><td>10⁴</td><td>½</td><td>¼</td><td>0.01</td></tr>
+<tr><th>מתח ×</th><td>1</td><td>1.41</td><td>2</td><td>3.16</td><td>10</td><td>100</td><td>0.707</td><td>½</td><td>0.1</td></tr>
+</table>
+<p>הספק של אות סינוסי: $P=\frac{V_p^2}{2R}=\frac{V_{rms}^2}{R}$.</p>
+<p><b>הגבר הספק מהגבר מתח:</b> $A_p=A_v^2\cdot R_{in}/R_L$. יחס התנגדויות הוא יחס הספקים, ולכן נכנס עם $10\log$.</p>
+</div>
+<div class="card" id="amp-types">
+<h4>סוגי מגברים ושרשור דרגות</h4>
+<table class="t">
+<tr><th>סוג</th><th>הגדרה</th><th>מודל</th><th>אידיאלי</th></tr>
+<tr><td>מתח</td><td>$v_o/v_i$</td><td>$R_i$, מקור $A_{vo}v_i$ בטור ל-$R_o$</td><td>$R_i\!=\!\infty,\ R_o\!=\!0$</td></tr>
+<tr><td>זרם</td><td>$i_o/i_i$</td><td>$R_i$, מקור $A_{is}i_i$ במקביל ל-$R_o$</td><td>$R_i\!=\!0,\ R_o\!=\!\infty$</td></tr>
+<tr><td>מוליכות מעבר</td><td>$i_o/v_i$</td><td>$R_i$, מקור $G_mv_i$ במקביל ל-$R_o$</td><td>$R_i\!=\!\infty,\ R_o\!=\!\infty$</td></tr>
+<tr><td>התנגדות מעבר</td><td>$v_o/i_i$</td><td>$R_i$, מקור $R_mi_i$ בטור ל-$R_o$</td><td>$R_i\!=\!0,\ R_o\!=\!0$</td></tr>
+</table>
+<p>בשרשור דרגות כל דרגה מעמיסה את הקודמת, ולכן מכפילים גם במחלקי המתח שביניהן:</p>
+$$\frac{v_o}{v_s}=\frac{R_{in1}}{R_{in1}+R_s}\,A_{vo1}\,\frac{R_{in2}}{R_{in2}+R_{o1}}\,A_{vo2}\cdots\frac{R_L}{R_L+R_{on}}$$
+</div>
+<div class="card key" id="feedback">
+<h4>משוב (Feedback) – במוסכמה של החוברת</h4>
+<p>האות המוחזר מתווסף לכניסה: $v_i=v_s+\beta v_o$, ו-$v_o=A_vv_i$. לכן:</p>
+$$G=\frac{v_o}{v_s}=\frac{A_v}{1-A_v\beta}\ \xrightarrow{|A_v\beta|\gg1}\ G\approx-\frac1\beta$$
+<ul class="b">
+<li>כש-$A_v\beta\lt0$ המשוב שלילי: ההגבר קטן, אבל הוא יציב, כמעט לא תלוי ב-$A_v$, והעיוותים מתוקנים.</li>
+<li>כש-$A_v\beta>0$ המשוב חיובי. כש-$A_v\beta=1$ ההגבר אינסופי והמעגל מתנדנד – זה הבסיס למתנדים.</li>
+</ul>
+</div>
+<div class="card" id="thevenin">
+<h4>תזכורות: תבנין ופאזורים</h4>
+<ul class="b">
+<li><b>תבנין:</b> $V_{th}$ הוא המתח בהדקים פתוחים. את $R_{th}$ מוצאים כשמאפסים מקורות בלתי תלויים (מתח לקצר, זרם לנתק). אם יש מקורות תלויים, מחברים מקור בדיקה ומחשבים $R=v_x/i_x$.</li>
+<li><b>פאזורים:</b> $V_m\cos(\omega t+\phi)\to V_me^{j\phi}$. $Z_L=j\omega L$, $Z_C=\frac1{j\omega C}$, ו-$V=ZI$.</li>
+<li>מחלק מתח: $v_o=v_i\frac{R_2}{R_1+R_2}$. מחלק זרם: $i_1=i\frac{R_2}{R_1+R_2}$. כש-$R_1\gg R_2$: $R_1\parallel R_2\approx R_2$.</li>
+<li>סופרפוזיציה מותרת רק במעגל ליניארי, כלומר במודל לאות קטן.</li>
+<li><b>מחלק מתח שמזין צומת שנמשך ממנו זרם</b> (בסיס של BJT, עומס): מחליפים את המחלק ב-$V_{th}$ <b>בטור</b> ל-$R_{th}$ אל הצומת. המתח בצומת הוא $V_{th}-IR_{th}$, ושווה ל-$V_{th}$ רק כשלא נמשך זרם (שער MOSFET, או β גבוה מאוד).</li>
+</ul>
+</div>
+</div>
+
+<h2 id="diode">הדיודה</h2>
+<div class="cols">
+<div class="card key" id="diode-model">
+<h4>אופיין ומודל לאות קטן</h4>
+$$I=I_s\left(e^{V/nV_T}-1\right),\qquad V_T=\frac{kT}q\approx26\mathrm{mV}$$
+<ul class="b">
+<li>בקורס תמיד $n=1$. בממתח קדמי $I\approx I_se^{V/V_T}$, ובממתח אחורי $I\approx-I_s$, כלומר נתק.</li>
+<li>בהולכה המתח כמעט קבוע, כ-0.7V: הגדלת הזרם פי 10 מוסיפה רק כ-60mV.</li>
+<li>טמפרטורה: בזרם קבוע המתח יורד בכ-2mV לכל מעלה, ו-$I_s$ מוכפל כל <bdi>10°C</bdi>.</li>
+<li>בממתח אחורי גדול ($V=-V_{ZK}$) מתרחשת פריצה – זה אזור העבודה של דיודת זנר.</li>
+</ul>
+<p><b>התנגדות דינמית (אות קטן):</b> $r_d=\dfrac{V_T}{I_{dc}}$. לדוגמה, ב-1mA מקבלים $r_d=26\Omega$.</p>
+</div>
+<div class="card" id="diode-approx">
+<h4>מודלים מקורבים ומתי להשתמש בהם</h4>
+<table class="t">
+<tr><th>מודל</th><th>הדיודה בהולכה</th><th>מתי טוב</th></tr>
+<tr><td>אידיאלי</td><td>קצר (ובקטעון נתק)</td><td>מתחים $\gg0.7\,\mathrm V$; גלאי שיא ללא עומס</td></tr>
+<tr><td>מפל מתח קבוע (CVD)</td><td>מקור 0.7V</td><td>רוב חישובי ה-dc; מיישר עם עומס</td></tr>
+<tr><td>CVD + $r_d$</td><td>$0.7\mathrm V+r_dI$</td><td>ייצוב מתח, השפעת שינויים בספק</td></tr>
+<tr><td>זנר</td><td>מקור $V_Z$ הפוך (ו-$r_z$)</td><td>מייצבים</td></tr>
+<tr><td>מעריכי</td><td>$I=I_se^{V/V_T}$</td><td>ניתוח מדויק, אות גדול</td></tr>
+</table>
+<p class="note">דיודות בטור מסתכמות: שלוש דיודות הן $2.1\,\mathrm V$ ו-$3r_d$.</p>
+</div>
+<div class="card key exam" id="diode-steps">
+<h4>סדר פעולות: מעגל עם דיודות</h4>
+<ol class="s">
+<li>מניחים מצב לכל דיודה: בהולכה היא קצר (או מקור 0.7V), ובקטעון היא נתק.</li>
+<li>פותרים את המעגל הליניארי שהתקבל.</li>
+<li>בודקים: בדיודה שמוליכה $I_D>0$, ובדיודה בקטעון המתח עליה קטן מ-0 (או מ-0.7V ב-CVD). אם יש סתירה, מחליפים הנחה ופותרים שוב.</li>
+<li>לשרטוט צורת גל: מוצאים את ערכי $v_s$ שבהם דיודה משנה מצב, ומשרטטים כל קטע בנפרד.</li>
+</ol>
+</div>
+<div class="card exam" id="diode-q">
+<h4>נקודת עבודה: קו עומס ואיטרציה</h4>
+<p>קו העומס הוא $I=\frac{V_{CC}-V}R$, ונקודת העבודה היא החיתוך שלו עם אופיין הדיודה. ניחוש ראשון: $V\approx0.7\Rightarrow I\approx\frac{V_{CC}-0.7}R$.</p>
+<p><b>איטרציית נקודת שבת (fixed point):</b> כותבים $x=f(x)$ ומציבים שוב ושוב $x_{n+1}=f(x_n)$. השיטה מתכנסת אם $|f'(x)|\lt1$.</p>
+$$V_{n+1}=V_T\ln\left(\frac{V_{CC}-V_n}{RI_s}\right)$$
+<p>מתחילים מ-$V_0=0$, ואחרי 2–3 צעדים מגיעים לדיוק של 1%.</p>
+</div>
+<div class="card" id="diode-small-uses">
+<h4>שימושים באות קטן</h4>
+<ul class="b">
+<li><b>מנחת מבוקר מתח:</b> $v_{out}=\frac{r_d}{r_d+R_s}v_{in}\approx\frac{V_T}{I_{dc}R_s}v_{in}$. משנים את $I_{dc}$ וכך שולטים בהנחתה. את תנאי האות הקטן בודקים על המתח שעל הדיודה, לא על הכניסה.</li>
+<li><b>שתי דיודות ומקור זרם:</b> $r_1=\frac{V_T}{I_1}$, $r_2=\frac{V_T}{I_2}$, וההנחתה היא $\frac{r_1}{r_1+r_2}$.</li>
+<li><b>ייצוב מתח בדיודות קדמיות:</b> $n$ דיודות בטור מתנהגות כמו $nV_D$ בטור ל-$nr_d$. לכן שינוי בספק מגיע למוצא מוקטן: $\Delta V_o=\Delta V_{TH}\frac{nr_d}{nr_d+R_{TH}}$.</li>
+</ul>
+</div>
+<div class="card key" id="zener">
+<h4>דיודת זנר כמייצב מקבילי (איור 12)</h4>
+<img class="fig" src="fig/12-zener.png" style="width:129pt" alt="">
+<p>הסימונים לפי איור 12: $I$ הוא זרם העומס $R_L$, ו-$I_z$ הזרם ההפוך בזנר. מ-KVL:</p>
+$$V_{dc}=V_z+(I+I_z)R$$
+<ul class="b">
+<li><b>כדי שהזנר תישאר בפריצה במקרה הגרוע</b> (ספק מינימלי, עומס מקסימלי):
+$$R\le\frac{V_{dc}(\min)-V_z}{I(\max)+I_z(\min)}$$
+החוברת ממליצה לבחור את $R$ בדיוק בשוויון הזה, כדי לא להזרים זרם מיותר.</li>
+<li><b>כדי לא לעבור את ההספק המותר</b> (ספק מקסימלי, עומס מינימלי), כאשר $I_z(\max)=P(\max)/V_z$:
+$$R\ge\frac{V_{dc}(\max)-V_z}{I_z(\max)+I(\min)}$$
+אם העומס יכול להתנתק, מציבים $I(\min)=0$.</li>
+<li>אם לספק יש התנגדות פנימית, מוסיפים אותה ל-$R$.</li>
+</ul>
+</div>
+<div class="card key" id="rectifiers">
+<h4>מיישר חצי גל וגשר דיודות</h4>
+<h5>מיישר חצי גל – איור 16 (מעגל), איור 16ב (צורות גל)</h5>
+<img class="fig" src="fig/16-half-wave.png" alt="">
+<p>במודל CVD: $v_o(t)=v_s(t)-0.7$ כש-$v_s>0.7$, ואחרת 0. לכן השיא באיור 16ב הוא $V_p-0.7\,\mathrm V$.</p>
+<h5>גשר דיודות (גל שלם) – איור 19 (מעגל), איור 19ב (צורות גל)</h5>
+<img class="fig" src="fig/19-bridge.png" alt="">
+<p>כש-$v_s>1.4\,\mathrm V$ מוליכות $D_1$ ו-$D_2$, בטור לעומס $R_L$, ו-$D_3$, $D_4$ בקטעון. כש-$v_s\lt-1.4\,\mathrm V$ המצב הפוך. לכן השיא הוא $V_p-1.4\,\mathrm V$, ואין הולכה כש-$|v_s|\lt1.4\,\mathrm V$. קוטביות $v_o$ קבועה בשני חצאי המחזור.</p>
+</div>
+<div class="card key" id="peak">
+<h4>גלאי שיא, מיישר שיא ואדווה</h4>
+<h5>גלאי שיא ללא עומס – איור 13 (מעגל), איור 13ב (צורות גל)</h5>
+<img class="fig" src="fig/13-peak-detector.png" alt="">
+<p>הדיודה (Ideal) טוענת את $C$ עד השיא, ובלי עומס הקבל לא מתפרק: $v_o=V_p$. הניתוח המעריכי מראה שזה נכון גם באותות של כ-0.1V, ולכן כאן <b>המודל האידיאלי</b> מדויק יותר מ-CVD.</p>
+<h5>מיישר שיא עם עומס – איור 17 (מעגל), איור 17ב (השקול ל-dc)</h5>
+<img class="fig" src="fig/17-peak-rectifier.png" style="width:235pt" alt="">
+<p>עם עומס $R_L$ מקבלים $V_o\approx V_p-0.7$, וכאן CVD מדויק יותר. באיור 17ב רואים ש-$I_{dc}$ שזורם בעומס עובר גם בדיודה.</p>
+<h5>אדווה (ripple) – איור 18</h5>
+<img class="fig" src="fig/18-ripple.png" style="width:185pt" alt="">
+<p>הקבל מתפרק דרך העומס כמעט לאורך כל המחזור (הירידה של $v_o(t)$), ונטען מחדש בפולס זרם קצר $i_D(t)$, ברוחב $\Delta t$, ליד השיא של $v_s(t)$. גובה הירידה הוא האדווה $V_r$:</p>
+$$V_r\approx\frac{I_{dc}T}C=\frac{V_p}{fCR_L}\ \Rightarrow\ C_{min}=\frac{V_p}{fR_LV_r}$$
+<p>במיישר גל שלם מחליפים $f$ ב-$2f$.</p>
+</div>
+<div class="card" id="doubler">
+<h4>מכפיל מתח (איור 15)</h4>
+<img class="fig" src="fig/15-doubler.png" style="width:128pt" alt="">
+<h5>איור 15ב – השקול ל-ac; איור 15ג – השקול ל-dc</h5>
+<img class="fig" src="fig/15bc-doubler-eq.png" style="width:203pt" alt="">
+<p>הקבלים הם קצר ל-ac, ולכן באיור 15ב מקור ה-ac מופיע ישירות על כל אחת מהדיודות. בסוף הטעינה הזרמים $I_{dc1}$, $I_{dc2}$ מתאפסים, וכל דיודה רואה מתח הפוך $V_p$. מהשקול ל-dc (איור 15ג) מקבלים מוצא $2V_p$ (ללא עומס).</p>
+</div>
+<div class="card" id="clipper">
+<h4>מגביל (Clipping) ומהדק (Clamping)</h4>
+<h5>מגביל – איור 20</h5>
+<img class="fig" src="fig/20-clipper.png" style="width:106pt" alt="">
+<p>הדיודות אידיאליות, ומקורות המתח $V_H$, $V_L$ קובעים את הספים: $v_o=v_s$ בתחום $-V_L\lt v_s\lt V_H$. מעל $V_H$ מוליכה הדיודה שבטור ל-$V_H$ ו-$v_o=V_H$. מתחת ל-$-V_L$ מוליכה הדיודה שבטור ל-$V_L$ ו-$v_o=-V_L$. ב-CVD מוסיפים 0.7V לכל סף. אם יש מחלק בכניסה, מחליפים אותו בתבנין.</p>
+<h5>מהדק – איור 22</h5>
+<img class="fig" src="fig/22-clamper.png" alt="">
+<p>הקבל $C$ נטען למתח $V_p$ (בקוטביות שבאיור), ולכן כל הגל מוזז כלפי מעלה: $v_o(t)=v_s(t)+V_p$, והשיא השלילי מוצמד ל-0. דיודה הפוכה מצמידה את השיא החיובי: $v_o=v_s-V_p$.</p>
+<p><b>Varactor:</b> דיודה בממתח אחורי מתנהגת כקבל שערכו קטן כשהמתח האחורי גדל, $C(V)=\frac{C_0}{\sqrt{1+V/0.7}}$. משמשת במתנדים מבוקרי מתח (VCO).</p>
+</div>
+</div>
+
+<h2 id="bjt">טרנזיסטור ביפולרי (BJT)</h2>
+<div class="cols">
+<div class="card key" id="bjt-regions">
+<h4>אזורי עבודה (NPN; ב-PNP כל הקוטביות הפוכות)</h4>
+<img class="fig" src="fig/27-bjt-symbols.png" style="width:104pt" alt="">
+<p class="cap">איור 27: החץ מסמן את הפולט ואת כיוון הזרם בו.</p>
+<table class="t">
+<tr><th>אזור</th><th>צומת BE</th><th>צומת BC</th><th>משוואות</th></tr>
+<tr><td>קטעון</td><td>אחורי</td><td>אחורי</td><td>$I_C\approx I_B\approx0$: נתק בין C ל-E</td></tr>
+<tr><td>פעיל</td><td>קדמי</td><td>אחורי</td><td>$V_{BE}=0.7,\ I_C=\beta I_B,\ V_{CE}>0.2$</td></tr>
+<tr><td>רוויה</td><td>קדמי</td><td>קדמי</td><td>$V_{CE}\approx0.2,\ V_{BE}\approx0.8,\ I_C\lt\beta I_B$</td></tr>
+</table>
+$$I_C=I_se^{V_{BE}/V_T},\quad I_C=\alpha I_E=\beta I_B,\quad I_E=(\beta+1)I_B,\quad\alpha=\frac\beta{\beta+1}$$
+<p>בקטעון וברוויה ה-BJT פועל כמתג (נתק או קצר). מתח הפריצה של צומת BC הוא עשרות וולטים, ושל BE רק וולטים בודדים.</p>
+</div>
+<div class="card" id="ebers-moll">
+<h4>מודל אברס-מול (EM)</h4>
+$$\begin{aligned}I_E&=\tfrac{I_s}{\alpha_F}\left(e^{V_{BE}/V_T}-1\right)-I_s\left(e^{V_{BC}/V_T}-1\right)\\I_C&=I_s\left(e^{V_{BE}/V_T}-1\right)-\tfrac{I_s}{\alpha_R}\left(e^{V_{BC}/V_T}-1\right)\end{aligned}$$
+<p>באזור הפעיל צומת BC אחורית, ולכן מזניחים את האיברים שלה ומקבלים $I_C=I_se^{V_{BE}/V_T}$. ברוויה יוצא $V_{CE,sat}\approx0.2\,\mathrm V$.</p>
+</div>
+<div class="card key exam" id="bjt-q">
+<h4>סדר פעולות: נקודת עבודה dc</h4>
+<p><b>נקודת עבודה (Q):</b> ערכי ה-dc בלי אות: $I_B,I_C,I_E$, $V_B,V_C,V_E$ ו-$V_{CE}$</p>
+<ol class="s">
+<li>מחליפים את מחלק המתח שבבסיס בתבנין: $V_{BB}=V_{CC}\frac{R_2}{R_1+R_2}$, $R_B=R_1\parallel R_2$.</li>
+<li>מניחים אזור <b>פעיל</b>, ומ-KVL בלולאת בסיס-פולט:
+$$I_E=\frac{V_{BB}-0.7}{R_E+R_B/(\beta+1)}$$
+<span class="side">⚠ לטרנזיסטור <b>אחד</b> בלבד. זרם דרך כמה טרנזיסטורים (Darlington): ראו תיבה <a class="ref" href="#darlington"></a>.</span></li>
+<li>מחשבים $I_C,V_C,V_E,V_{CE}$. בתשובה: $Q=(V_{CE},I_C)$.</li>
+<li>בודקים ש-$V_{CE}>0.2$. אם לא, הטרנזיסטור <b>ברוויה</b>: מציבים $V_{CE}=0.2$ ו-$V_{BE}=0.8$, פותרים מחדש ומוודאים ש-$I_C\lt\beta I_B$.</li>
+<li>אם לא יכול לזרום זרם בסיס, הטרנזיסטור בקטעון.</li>
+</ol>
+<p><b>יציבות:</b> נקודת העבודה כמעט לא תלויה ב-$\beta$ כש-$R_E\gg R_B/(\beta+1)$. מקדום ללא $R_E$ אינו יציב, כי $\beta$ משתנה בין רכיבים ועם הטמפרטורה.</p>
+</div>
+<div class="card key exam" id="high-beta">
+<h4>במבחן: "β גבוה מאוד" ושרשרת של כמה טרנזיסטורים</h4>
+<ol class="s">
+<li>מזניחים את כל זרמי הבסיס: $I_C=I_E$, ומחלק מתח בבסיס לא מועמס. $V_{BE}=0.7\mathrm V$ בכל טרנזיסטור פעיל, ו-$r_o$ זניח ביחס לנגדי המעגל.</li>
+<li>מתחילים מטרנזיסטור שמתח הבסיס או הפולט שלו ידוע ישירות (בסיס באדמה דרך נגד, טרנזיסטור מחובר כדיודה, זנר פרוצה). משם מתקדמים צומת אחרי צומת עם KCL ו-KVL. הרמז "חשבו תחילה את זרם הקולט של..." מסמן את נקודת ההתחלה.</li>
+<li>כששני זרמים נכנסים לאותו נגד, כותבים את הזרם <b>הכולל</b> דרכו.</li>
+<li>טרנזיסטורים זהים עם אותו $V_{BE}$ (ראי, זוג דיפרנציאלי סימטרי) נושאים זרם שווה, ו-$I_{dc}$ של מקור הזרם מתחלק ביניהם חצי-חצי.</li>
+<li>עונים בצורה Q: $(V_{CE},I_C)$. ב-PNP כותבים ערכים מוחלטים. בסוף מוודאים $V_{CE}>0.2$ ומציינים שההנחה (פעיל) מתקיימת.</li>
+<li><b>"הראו שבקטעון":</b> מראים ש-$V_{BE}\lt0.7$ או שאין מסלול לזרם בסיס. <b>"הראו שברוויה":</b> מחשבים קודם את $I_B$ שזמין ומראים ש-$\beta I_B$ גדול מהזרם המקסימלי שהקולט יכול להעביר, $(V_{CC}-0.2)/R_C$.</li>
+</ol>
+</div>
+<div class="card" id="bias-mirror">
+<h4>תצורות מקדום וראי זרם</h4>
+<ul class="b">
+<li><b>נגד משוב מהקולט לבסיס:</b> כאן $V_C>V_B$ תמיד, ולכן הטרנזיסטור תמיד באזור הפעיל. $I_E=\frac{V_{CC}-0.7}{R_C+R_B/(\beta+1)}$.</li>
+<li><b>טמפרטורה:</b> $\beta$ משתנה עם $T$, ו-$V_{BE}$ יורד בכ-2mV למעלה. מחשבים את Q מחדש ומשווים.</li>
+<li><b>ראי זרם (איור 33ב):</b> הטרנזיסטור Q1 מחובר כדיודה, והטרנזיסטורים זהים, ולכן לשניהם אותו $I_b$ ואותו $I_c$. מ-KCL בצומת: $I_1=I_c+2I_b=I_c(1+2/\beta)$, ולכן:
+<img class="fig" src="fig/33b-current-mirror.png" style="width:112pt" alt="">
+$$I_1=\frac{V_{CC}-0.7}R,\qquad I_{dc}=I_c=\frac\beta{\beta+2}I_1\approx I_1$$
+מתאים רק למעגל משולב, שבו הטרנזיסטורים באמת זהים.</li>
+<li>טרנזיסטורים בטור: מתחי ה-$V_{BE}$ מסתכמים ($2\times0.7\,\mathrm V$).</li>
+</ul>
+</div>
+<div class="card key" id="bjt-params">
+<h4>פרמטרים לאות קטן</h4>
+$$g_m=\frac{I_C}{V_T},\quad r_\pi=\frac\beta{g_m},\quad r_e=\frac{V_T}{I_E}\approx\frac1{g_m},\quad r_o=\frac{V_A}{I_C}$$
+<ul class="b">
+<li>דוגמה: ב-$I_C=1\,\mathrm{mA}$ ו-$\beta=100$: $g_m\approx38.5\,\mathrm{mA/V}$, $r_e\approx26\Omega$, $r_\pi\approx2.6k\Omega$.</li>
+<li><b>אפקט ארלי:</b> כש-$V_{CE}$ גדל, הבסיס האפקטיבי מתקצר והזרם עולה מעט: $I_C=I_se^{V_{BE}/V_T}\left(1+\frac{V_{CE}}{V_A}\right)$. הוא מופיע כ-$r_o$ במקביל לעומס, ובדרך כלל זניח.</li>
+<li>תנאי אות קטן: $v_{be}\ll V_T$, בפועל פחות מ-10mV.</li>
+</ul>
+<img class="fig" src="fig/36-pi-model.png" style="width:159pt" alt="">
+<p class="note">איור 36: מודל π לתדר נמוך. $v_{be}$ על $r_\pi$ שולט במקור $g_mv_{be}$ (בטבלאות מסומן גם $v_\pi$), ו-$r_o$ במקביל אליו. למודל של MOSFET ראו איור 67 בתיבה <a class="ref" href="#mos-small"></a>.</p>
+</div>
+<div class="card" id="reflection">
+<h4>"השתקפות" התנגדויות – הקיצור השימושי ביותר</h4>
+<ul class="b">
+<li>נגד $R_E$ בפולט נראה מהבסיס גדול פי $(\beta+1)$: $R_{ib}=r_\pi+(\beta+1)R_E$.</li>
+<li>נגד $R_b$ בבסיס נראה מהפולט קטן פי $(\beta+1)$: $R_e=r_e+\frac{R_b}{\beta+1}$.</li>
+<li>ב-MOSFET: מהמקור רואים $1/g_m$, ומהשער אינסוף.</li>
+</ul>
+</div>
+<div class="card key wide" id="bjt-configs">
+<h4>טבלת תצורות BJT ($R_L'=R_C\parallel R_L$, $r_o$ מוזנח אלא אם צוין)</h4>
+<img class="fig" src="fig/29-bjt-configs.png" style="width:203pt" alt="">
+<p class="cap">איור 29: לאן נכנס האות (in) ומאיפה יוצא (out) בכל תצורה: ב – CE, ג – CB, ד – CC.</p>
+<table class="t">
+<tr><th>תצורה</th><th>$R_{in}$</th><th>$R_{out}$</th><th>$A_v=v_o/v_i$</th><th>אופי</th></tr>
+<tr><td>CE</td><td>$R_B\parallel r_\pi$</td><td>$R_C\parallel r_o$</td><td>$-g_m(R_C\parallel R_L\parallel r_o)$</td><td>הגבר גבוה עם היפוך</td></tr>
+<tr><td>CE + $R_E$</td><td>$R_B\parallel(\beta+1)(r_e+R_E)$</td><td>$\approx R_C$</td><td>$-\frac{\alpha R_L'}{r_e+R_E}\approx-\frac{R_L'}{R_E}$</td><td>הגבר נמוך יותר, אבל יציב וליניארי יותר</td></tr>
+<tr><td>CB</td><td>$R_E\parallel r_e$</td><td>$R_C$</td><td>$+g_mR_L'$</td><td>$R_{in}$ נמוכה, הגבר זרם $\approx\alpha$, בלי היפוך</td></tr>
+<tr><td>CC (עוקב פולט)</td><td>$R_B\parallel[r_\pi+(\beta+1)(R_E\parallel R_L)]$</td><td>$R_E\parallel\left[r_e+\frac{R_{sig}\parallel R_B}{\beta+1}\right]$</td><td>$\frac{(\beta+1)(R_E\parallel R_L)}{r_\pi+(\beta+1)(R_E\parallel R_L)}\approx1$</td><td>חוצץ (buffer): $R_{in}$ גבוהה ו-$R_{out}$ נמוכה</td></tr>
+</table>
+<p class="note">הגבר יחסית למקור: $A_{v,sig}=\frac{R_{in}}{R_{in}+R_{sig}}A_v$. ההתנגדות $R_{out}$ של CC שווה ל-$R_{in}$ של CB. כדי לקבל גם הגבר וגם יציבות ב-CE, מפצלים את $R_E$ ועוקפים חלק ממנו בקבל.</p>
+</div>
+<div class="card key exam" id="amp-steps">
+<h4>סדר פעולות: ניתוח מגבר לאות קטן</h4>
+<ol class="s">
+<li>מוצאים את נקודת העבודה ואת $I_C$ (ב-MOSFET מוודאים רוויה).</li>
+<li>מחשבים $g_m,r_\pi,r_e,r_o$.</li>
+<li>משרטטים שקול ac ומזהים את התצורה: לאן נכנס האות, מאיפה יוצא, ומה מחובר לאדמה ב-ac. <span class="side">(כללי השקול: תיבה <a class="ref" href="#small-signal"></a>)</span></li>
+<li>אם התצורה בטבלה, מציבים. אחרת משתמשים במודל π ו-KCL.</li>
+<li>חישוב $R_{in}$<b>:</b> מקור בדיקה בכניסה, $R_{in}=v_x/i_x$. חישוב $R_{out}$<b>:</b> מאפסים את $v_{sig}$ (משאירים $R_{sig}$), מסירים את $R_L$ ושמים מקור בדיקה במוצא.</li>
+<li>להגבר הכולל מכפילים במחלקי המתח שבכניסה ובמוצא.</li>
+<li>בדיקה: סימן, סדר גודל, $v_{be}\lt10\,\mathrm{mV}$, והמוצא לא מכניס את הטרנזיסטור לרוויה.</li>
+</ol>
+</div>
+<div class="card key" id="identify">
+<h4>במבחן: זיהוי תפקיד, תצורה ופאזה</h4>
+<ul class="b">
+<li><b>תצורה ב-ac:</b> בודקים איזה הדק מחובר לאדמה ב-ac (ישירות, דרך קבל עקיפה או דרך ספק). פולט באדמה = CE, בסיס באדמה = CB, קולט בספק = CC.</li>
+<li><b>טרנזיסטור שהבסיס שלו קבוע ב-ac</b> והמוצא שלו לא בשימוש פועל כ<b>מקור זרם dc</b>. ב-ac הוא נתק ונעלם מהשקול.</li>
+<li><b>תפקידי צמדים נפוצים:</b> טרנזיסטור מחובר כדיודה עם בסיסים משותפים הוא ראי זרם שקובע מקדום. פולטים מחוברים עם מקור זרם הם זוג דיפרנציאלי. CE שמזין CB הוא Cascode (מונע מילר ומשפר $f_H$). CC שמזין CB הוא זוג עם הגבר חיובי ו-$R_{in}$ גבוהה. CC שמזין CC הוא Darlington.</li>
+<li><b>פאזה φ של המוצא:</b> CE (וגם CS) הופך, ו-<bdi>CB, CC, CG</bdi> ו-CD לא הופכים. מונים את הדרגות ההופכות: מספר זוגי נותן <bdi>φ=0</bdi>, ואי-זוגי נותן <bdi>φ=180°</bdi>.</li>
+<li><b>הערכה מהירה של הגבר:</b> תצורת CC: $\approx1$. תצורת CE עם $R_E$ לא עקוף: $\approx-R_C'/R_E$. תצורת CE רגילה: $\approx-g_mR_C'$. תצורת CB: $\approx+g_mR_C'$. כש-β גבוה, נגד בפולט של CC משתקף לבסיס כ-$\beta R_E$, כלומר כמעט נתק, ולכן הוא לא מעמיס את הדרגה הקודמת.</li>
+<li><b>הגבר כולל:</b> כותבים כמכפלה $A_v=\frac{V_o}{V_x}\cdot\frac{V_x}{V_i}$, כשכל דרגה רואה את $R_{in}$ של הדרגה הבאה כעומס.</li>
+</ul>
+</div>
+<div class="card key" id="darlington">
+<h4>זרם דרך שני טרנזיסטורים בשרשרת (Darlington)</h4>
+<p><b>המבנה:</b> הפולט של Q1 מזין את הבסיס של Q2 (קולטים משותפים). זרם הפולט של Q1 הוא זרם הבסיס של Q2, ולכן הזרם מוגבר <b>פעמיים</b>: $I_{E2}=(\beta_1+1)(\beta_2+1)\,I_{B1}$, כמו טרנזיסטור אחד עם $\beta\approx\beta_1\beta_2$*.</p>
+<p><b>המטרה:</b> $R_{in}$ גבוהה מאוד, וזרם גדול בעומס.</p>
+<p><b>מה זה גורם:</b></p>
+<ul class="b">
+<li><b>מפל BE כפול:</b> מהבסיס של Q1 עד הפולט של Q2 יש שני צמתי BE, כ-1.4V. בכל KVL מחסרים $2\cdot0.7$.</li>
+<li><b>השתקפות כפולה:</b> נגד בפולט של Q2 נראה מבסיס Q1 גדול פי $(\beta_1+1)(\beta_2+1)$, ונגד בבסיס Q1 נראה מפולט Q2 קטן פי אותו גורם. נקודת העבודה:
+$$I_{E2}=\frac{V_{BB}-1.4}{R_E+R_B/[(\beta_1+1)(\beta_2+1)]}$$</li>
+<li><b>זרמים שונים מאוד:</b> $I_{E1}=I_{B2}=I_{E2}/(\beta_2+1)$. כמעט כל הזרם עובר ב-Q2, ולכן $g_m$, $r_\pi$ מחושבים <b>לכל טרנזיסטור מה-$I_C$ שלו</b>.</li>
+<li><b>אות קטן (CC שמזין CC):</b> הגבר מתח ≈ 1, הגבר זרם ≈ $\beta_1\beta_2$:
+$$R_{in}=r_{\pi1}+(\beta_1+1)\left[r_{\pi2}+(\beta_2+1)R_E\right]$$</li>
+</ul>
+<p class="note">* הביטוי $\beta_1\beta_2$ הוא קירוב. המדויק: $(\beta_1+1)(\beta_2+1)$.</p>
+</div>
+<div class="card" id="bjt-switch">
+<h4>BJT כמתג, Cascode ו-Darlington</h4>
+<ul class="b">
+<li><b>מתג "סגור"</b> = רוויה: $I_{C,sat}=\frac{V_{CC}-0.2}{R_C}$, ונדרש $I_B>I_{C,sat}/\beta$. <b>מתג "פתוח"</b> = קטעון.</li>
+<li><b>Darlington</b> (CC שמזין CC): מתנהג כטרנזיסטור עם $\beta\approx\beta_1\beta_2$, ולכן $R_{in}\approx\beta_1\beta_2R_E$. הגבר המתח $\approx1$, אבל הגבר ההספק גבוה. <span class="side">קירוב*</span></li>
+<li><b>Cascode</b> (CE שמזין CB): אותו הגבר כמו CE, אבל תגובת תדר טובה בהרבה (ראו תיבה <a class="ref" href="#cascode"></a>).</li>
+<li>טרנזיסטורי PNP ו-NPN באותה תצורה מקבלים אותו מודל לאות קטן ואותו הגבר.</li>
+</ul>
+</div>
+</div>
+
+<h2 id="mosfet">MOSFET</h2>
+<div class="cols">
+<div class="card key" id="mos-regions">
+<h4>סוגים ואופיין</h4>
+<p>הדקים: S (מקור), G (שער), D (שפך). השער מבודד, ולכן $I_G=0$ ו-$I_S=I_D$. ב-NMOS מסוג <b>חיזוק הולכה</b> $V_t>0$, ובסוג <b>החלשת הולכה</b> $V_t\lt0$.</p>
+<table class="t">
+<tr><th>אזור (NMOS)</th><th>תנאי</th><th>$I_D$</th></tr>
+<tr><td>קטעון</td><td>$V_{GS}\le V_t$</td><td>$0$</td></tr>
+<tr><td>טריודי (ליניארי)</td><td>$V_{GS}>V_t,\ V_{DS}\lt V_{GS}-V_t$</td><td>$k'\frac WL\left[(V_{GS}-V_t)V_{DS}-\frac{V_{DS}^2}2\right]$</td></tr>
+<tr><td>רוויה</td><td>$V_{GS}>V_t,\ V_{DS}\ge V_{GS}-V_t$</td><td>$\frac12k'\frac WL(V_{GS}-V_t)^2(1+\lambda V_{DS})$</td></tr>
+</table>
+<ul class="b">
+<li>מתח-היתר $V_{OV}=V_{GS}-V_t$. הגבול בין טריודי לרוויה הוא $V_{DS}=V_{OV}$.</li>
+<li>בתרגולים מסמנים $K=k'\frac WL$. יש שאלות שבהן ה-$\frac12$ כבר בתוך הקבוע, אז כדאי לבדוק את ההגדרה.</li>
+<li>בטריודי עם $V_{DS}$ קטן הטרנזיסטור מתנהג כנגד: $r_{DS}=\frac1{k'\frac WL(V_{GS}-V_t)}$.</li>
+<li><b>PMOS:</b> אותן משוואות, עם כל הקוטביות הפוכות ($V_{SG}$, $V_{SD}$, $|V_t|$).</li>
+<li><b>החלשת הולכה:</b> ברוויה $I_D=I_{DSS}\left(1-\frac{V_{GS}}{V_t}\right)^2$, כאשר $I_{DSS}$ הוא הזרם ב-$V_{GS}=0$.</li>
+<li><b>פריצה:</b> צומת שפך-מצע נפרץ בכ-20V (לא הרסני). תחמוצת השער נפרצת בכ-30V, וזה הרסני, בעיקר בגלל חשמל סטטי. לכן מוסיפים דיודות הגנה בכניסה.</li>
+<li>הפרמטר $\lambda=1/V_A$: כש-$V_{DS}$ גדל, הערוץ האפקטיבי מתקצר והזרם עולה מעט (כמו ארלי).</li>
+<li><b>המשמעות של $V_{OV}$:</b> רק המתח שמעל הסף "פותח" ערוץ, ולכן הזרם תלוי ב-$V_{OV}$ ולא ב-$V_{GS}$ עצמו. כש-$V_{DS}\ge V_{OV}$ הערוץ נצבט ליד השפך, והזרם מפסיק לגדול עם $V_{DS}$: זו הרוויה, ורק בה תקפה המשוואה הריבועית.</li>
+</ul>
+</div>
+<div class="card key exam" id="mos-q">
+<h4>סדר פעולות: dc ב-MOSFET</h4>
+<ol class="s">
+<li>מניחים <b>רוויה</b>. מ-KVL בלולאת השער, $V_{GS}=V_G-I_DR_S$, ומקבלים משוואה ריבועית.</li>
+<li><b>בוחרים שורש:</b> פוסלים שורש שנותן $V_{GS}\lt V_t$ (קטעון), או מפל על הנגדים שגדול מהספק.</li>
+<li>בודקים $V_{DS}\ge V_{OV}$. אם זה לא מתקיים, הטרנזיסטור ב<b>טריודי</b>: פותרים עם משוואת הטריודי יחד עם $V_{DS}=V_{DD}-I_DR_D$, ובודקים $V_{DS}\lt V_{OV}$.</li>
+<li>בשאלת תכנון, שבה $V_{GS}$ או $I_D$ נתון, מחשבים את השני ישירות ואז את הנגדים.</li>
+</ol>
+<p class="note">אין זרם שער, ולכן מחלק המתח בשער לא מועמס: $V_G=V_{DD}\frac{R_2}{R_1+R_2}$ בדיוק.</p>
+</div>
+<div class="card key exam" id="idss">
+<h4>במבחן: $I_{DSS}$, טרנזיסטורים זהים ותכונות שימושיות</h4>
+<ul class="b">
+<li>הזרם $I_{DSS}$ (טרנזיסטור החלשת הולכה, $V_t\lt0$) הוא זרם הרוויה כש-$V_{GS}=0$:
+$$I_{DSS}=\tfrac12k'\tfrac WL\,V_t^2$$
+בשאלה אחת מוצאים ממנו את $k'W/L$, ובשאלה אחרת מחשבים אותו מ-$k'W/L$.</li>
+<li>שער שמחובר למקור, או נגד גדול בשער שאין דרכו זרם: $V_{GS}=0$, ולכן $I_D=I_{DSS}$ ו-$g_m=2I_{DSS}/|V_t|$.</li>
+<li>"$V_{DD}$ לא ידוע אבל כל הטרנזיסטורים ברוויה": לא צריך את $V_{DD}$. עובדים רק עם שוויון זרמים (טרנזיסטורים בטור, ראי) ועם $V_{GS}$ שנקבע מהזרם.</li>
+<li>שני טרנזיסטורים זהים עם אותו זרם: אותו $V_{GS}$, אותו $V_{OV}$ ולכן אותו $g_m$.</li>
+<li><b>ב-ac:</b> טרנזיסטור מחובר כדיודה נראה כ-$1/g_m$. טרנזיסטור עם $V_{GS}$ קבוע (מקור זרם) נראה כ-$r_o=V_A/I_D$. אם $V_A$ לא נתון, $r_o$ הוא נתק.</li>
+<li>תצורת CS עם נגד מקור לא עקוף: $A_v\approx-R_D/R_S$. אם הנגדים שווים, ההגבר ≈ <bdi>−1</bdi> בלי לחשב $g_m$.</li>
+<li>כששני שורשים יוצאים מהמשוואה הריבועית, פוסלים את זה שנותן $V_{GS}\lt V_t$ או סותר את הרוויה, וכותבים למה.</li>
+<li><b>זרם שווה ב-$K$ שונה:</b> $V_{OV}\propto1/\sqrt K$, כלומר פי 4 ב-$K$ = חצי $V_{OV}$.</li>
+<li><b>מאיפה מתחילים:</b> מטרנזיסטור שמקורו באדמה, או מחובר כדיודה.</li>
+</ul>
+</div>
+<div class="card key" id="mos-small">
+<h4>אות קטן ותצורות</h4>
+<img class="fig" src="fig/67-mosfet-model.png" style="width:138pt" alt="">
+<p class="cap">איור 67: אין זרם שער (G פתוח), $v_{gs}$ שולט במקור $g_mv_{gs}$, ו-$r_o$ במקביל בין D ל-S.</p>
+$$g_m=k'\tfrac WLV_{OV}=\frac{2I_D}{V_{OV}}=\sqrt{2k'\tfrac WLI_D},\qquad r_o=\frac{V_A}{I_D}=\frac1{\lambda I_D}$$
+<p>תנאי אות קטן: $v_{gs}\ll2V_{OV}$. באותו זרם, $g_m$ של BJT ($I/V_T$) גדול בהרבה מזה של MOSFET ($2I/V_{OV}$), ולכן הגבר CS נמוך משמעותית מהגבר CE.</p>
+<table class="t">
+<tr><th>תצורה</th><th>$R_{in}$</th><th>$R_{out}$</th><th>$A_v$</th></tr>
+<tr><td>CS</td><td>$R_G$</td><td>$R_D\parallel r_o$</td><td>$-g_m(R_D\parallel R_L\parallel r_o)$</td></tr>
+<tr><td>CS + $R_S$</td><td>$R_G$</td><td>$\approx R_D$</td><td>$-\frac{g_mR_D'}{1+g_mR_S}\approx-\frac{R_D'}{R_S}$</td></tr>
+<tr><td>CG</td><td>$R_S\parallel\frac1{g_m}$</td><td>$R_D$</td><td>$+g_m(R_D\parallel R_L)$</td></tr>
+<tr><td>CD (עוקב מקור)</td><td>$R_G$</td><td>$R_S\parallel\frac1{g_m}$</td><td>$\frac{g_mR_S'}{1+g_mR_S'}\approx1$</td></tr>
+</table>
+<p class="note">מקור זרם dc שמזין את המקור הוא נתק ב-ac. טרנזיסטור שה-$v_{gs}$ שלו אפס ב-ac (למשל מקור זרם PMOS) נראה כנגד $r_o$ בלבד.</p>
+</div>
+<div class="card" id="mos-mirror">
+<h4>ראי זרם MOSFET</h4>
+<p>הטרנזיסטור Q1 מחובר כדיודה ($G=D$), ולכן הוא תמיד ברוויה. מ-$I_{ref}=\frac{V_{DD}-V_{GS}}R$ מקבלים משוואה ריבועית ב-$V_{GS}$.</p>
+$$I_o=I_{ref}\frac{(W/L)_2}{(W/L)_1}\cdot\frac{1+\lambda V_{DS2}}{1+\lambda V_{DS1}}$$
+<ul class="b">
+<li>הראי עובד רק כש-Q2 ברוויה: $V_{DS2}\ge V_{OV}$. מכאן מקבלים את התנגדות העומס המקסימלית.</li>
+<li>כדי להכפיל את $I_o$ אפשר להכפיל את $(W/L)_2$, להגדיל את $I_{ref}$ או לחבר טרנזיסטור נוסף במקביל.</li>
+</ul>
+</div>
+<div class="card key" id="miller">
+<h4>משפט מילר</h4>
+<img class="fig" src="fig/53-miller.png" alt="">
+<p>איור 53: אימפדנס $Z'$ שמחובר בין $V_1$ ל-$V_2$, כאשר $K=V_2/V_1$, שקול לשני אימפדנסים לאדמה, $Z_1$ בכניסה ו-$Z_2$ במוצא:</p>
+$$Z_1=\frac{Z'}{1-K},\qquad Z_2=\frac{Z'}{1-1/K}\ ;\qquad C_1=C(1-K),\ \ C_2\approx C$$
+<ul class="b">
+<li>המשפט תקף כש-$Z'$ לא משנה מהותית את $K$.</li>
+<li><b>במבחן (נגד משוב גדול, למשל 10MΩ או 47kΩ):</b> מחשבים קודם את $K$ בלי הנגד, ומראים ש-$|K|\gg1$. אז במוצא הנגד נשאר כמעט $Z'$ ולא משפיע, ובכניסה הוא קטן פי $1-K$. הנגד שמתקבל בכניסה יוצר מחלק מתח עם נגד המקור, או משמש עומס לדרגה הקודמת.</li>
+<li>תצורת CS עם נגד $R_G$ מהשפך לשער: $R_{in}=\frac{R_G}{1-A_v}$, והכניסה המקסימלית שעדיין משאירה את הטרנזיסטור ברוויה היא $\hat v_i=\frac{V_t}{1-A_v}$.</li>
+</ul>
+</div>
+<div class="card" id="mos-identify">
+<h4>זיהוי תצורות MOSFET, גם PMOS (משלים את <a class="ref" href="#mos-small"></a>)</h4>
+<div class="figs">
+<svg viewBox="0 0 76 52">
+<text class="h" x="38" y="7">CS</text>
+<line x1="31" y1="22" x2="31" y2="38"/><line x1="35" y1="20" x2="35" y2="40"/>
+<polyline points="35,22 44,22 44,14 62,14"/><circle cx="64" cy="14" r="1.8" fill="#fff"/>
+<polyline points="35,38 44,38 44,46"/><polyline points="38.5,36.2 41.5,38 38.5,39.8" style="fill:#000;stroke-width:0.4"/>
+<polyline points="31,30 14,30"/><circle cx="12" cy="30" r="1.8" fill="#fff"/>
+<line x1="14" y1="46" x2="62" y2="46"/><circle cx="12" cy="46" r="1.8" fill="#fff"/><circle cx="64" cy="46" r="1.8" fill="#fff"/><circle cx="44" cy="46" r="1.4" fill="#000"/>
+<text x="12" y="40">in</text><text x="64" y="24">out</text>
+</svg>
+<svg viewBox="0 0 76 52">
+<text class="h" x="38" y="7">CG</text>
+<line x1="26" y1="24" x2="50" y2="24"/><line x1="28" y1="28" x2="48" y2="28"/>
+<polyline points="29,24 29,16 14,16"/><circle cx="12" cy="16" r="1.8" fill="#fff"/>
+<polyline points="27.2,20.5 29,17.5 30.8,20.5" style="fill:#000;stroke-width:0.4"/>
+<polyline points="47,24 47,16 62,16"/><circle cx="64" cy="16" r="1.8" fill="#fff"/>
+<line x1="38" y1="28" x2="38" y2="46"/>
+<line x1="14" y1="46" x2="62" y2="46"/><circle cx="12" cy="46" r="1.8" fill="#fff"/><circle cx="64" cy="46" r="1.8" fill="#fff"/><circle cx="38" cy="46" r="1.4" fill="#000"/>
+<text x="16" y="34">in</text><text x="60" y="34">out</text>
+</svg>
+<svg viewBox="0 0 76 52">
+<text class="h" x="38" y="7">CD</text>
+<line x1="14" y1="12" x2="44" y2="12"/><circle cx="12" cy="12" r="1.8" fill="#fff"/><circle cx="44" cy="12" r="1.4" fill="#000"/>
+<line x1="31" y1="22" x2="31" y2="38"/><line x1="35" y1="20" x2="35" y2="40"/>
+<polyline points="35,22 44,22 44,12"/>
+<polyline points="35,38 44,38 44,46 62,46"/><polyline points="38.5,36.2 41.5,38 38.5,39.8" style="fill:#000;stroke-width:0.4"/><circle cx="64" cy="46" r="1.8" fill="#fff"/>
+<polyline points="31,30 14,30"/><circle cx="12" cy="30" r="1.8" fill="#fff"/>
+<text x="12" y="40">in</text><text x="60" y="38">out</text>
+</svg>
+</div>
+<table class="t">
+<tr><th>תצורה</th><th>אות נכנס ל-</th><th>מוצא מ-</th><th>משותף (ac)</th><th>אופי</th></tr>
+<tr><td>CS</td><td>שער</td><td>שפך</td><td>מקור</td><td>הגבר גבוה, הופך</td></tr>
+<tr><td>CG</td><td>מקור</td><td>שפך</td><td>שער</td><td>$R_{in}$ נמוכה, לא הופך</td></tr>
+<tr><td>CD</td><td>שער</td><td>מקור</td><td>שפך</td><td>חוצץ, הגבר ≈ 1</td></tr>
+</table>
+<p><b>עומס בשפך:</b> דיודה = $1/g_m$ (אז $A_v=-g_{m1}/g_{m2}$), מקור זרם = $r_o$.</p>
+</div>
+<div class="card" id="active-load">
+<h4>עומס אקטיבי ומהפך</h4>
+<ul class="b">
+<li><b>עומס אקטיבי:</b> במקום $R_D$ שמים ראי PMOS. ל-Q2 יש $V_{GS}$ קבוע, ולכן ב-ac הוא רק $r_{o2}$. מקבלים עומס גבוה בלי נגד גדול, מה שחוסך שטח במעגל משולב.
+$$A_v=-g_m(r_{o1}\parallel r_{o2})=-\frac{g_mr_o}2=-\frac{V_A}{V_{OV}}$$
+השוויון האחרון כשהטרנזיסטורים זהים. שני הטרנזיסטורים צריכים להיות ברוויה.</li>
+<li><b>מהפך NMOS עם עומס מחובר כדיודה:</b> $V_{OH}=V_{DD}-V_t$. את $V_{OL}$ מוצאים מהשוואת הזרמים: Q1 בטריודי ו-Q2 ברוויה, וזו משוואה ריבועית.</li>
+</ul>
+</div>
+</div>
+
+<h2 id="diff">זוג דיפרנציאלי</h2>
+<div class="cols">
+<div class="card key" id="diff-large">
+<h4>BJT – אות גדול ומגביל</h4>
+<img class="fig" src="fig/43-diff-pair.png" style="width:145pt" alt="">
+<p>באיור 43 שני הטרנזיסטורים מחלקים ביניהם את זרם המקדום $I_{dc}=I_k=i_1+i_2$, עם נגד $R$ בכל קולט. מסמנים $z=(v_1-v_2)/V_T$:</p>
+$$i_1=\frac{I_k}{1+e^{-z}},\qquad i_2=\frac{I_k}{1+e^z},\qquad i_1-i_2=I_k\tanh\frac z2$$
+<h5>איור 44 – $i_1/I_k$ ו-$i_2/I_k$ כפונקציה של $z$</h5>
+<img class="fig" src="fig/44-diff-curves.png" style="width:115pt" alt="">
+<table class="t">
+<tr><th>$v_1-v_2$</th><td>10mV</td><td>29mV</td><td>57mV</td><td>77mV</td></tr>
+<tr><th>$i_1/I_k$</th><td>0.6</td><td>0.75</td><td>0.9</td><td>0.95</td></tr>
+</table>
+<ul class="b">
+<li>התגובה ליניארית רק כש-$|v_{id}|\ll2V_T$.</li>
+<li>מ-$v_{id}\approx5V_T$ (כ-130mV) טרנזיסטור אחד מוליך כמעט את כל הזרם, והשני בקטעון. בעקומות של איור 44 רואים את הרוויה, והמוצא נתקע ב-$\pm I_kR$, כלומר המעגל פועל כ<b>מגביל (limiter)</b> או כמשווה.</li>
+<li><b>במבחן, "שרטטו את צורת הגל" או "מהו $V_s$ המקסימלי לאות קטן":</b> באות קטן המוצא הוא $A_dv_{id}$. כשהאמפליטודה גדלה, המוצא נחתך ב-$\pm I_kR$ (חצי הזרם עובר לצד אחד), ולכן מקבלים גל סינוס שנחתך לטרפז. את ה-$V_s$ המקסימלי מעריכים מ-$v_{id}\lesssim V_T$ או מ-$A_dV_s\lt I_kR/2$.</li>
+<li>היתרון: רעש שמופיע זהה על שני הקווים (common mode) מתבטל בחיסור, והאות מוכפל.</li>
+</ul>
+</div>
+<div class="card key" id="diff-small">
+<h4>אות קטן – שיטת חצי המעגל</h4>
+<p>באיור 43 כל טרנזיסטור מקבל $I_{dc}/2$. המוצא הדיפרנציאלי הוא $v_{od}=v_{o1}-v_{o2}$:</p>
+$$g_m=\frac{I_{dc}/2}{V_T},\qquad R_{id}=2r_\pi$$
+$$A_d=\frac{v_{od}}{v_1-v_2}=g_mR,\qquad A_{d,\mathrm{single}}=\frac{g_mR}2$$
+<ul class="b">
+<li>כל צד מקבל $\pm v_{id}/2$, והפולטים המשותפים הם אדמה וירטואלית. לכן כל צד הוא פשוט CE.</li>
+<li>במוצא לא מאוזן (מקולט אחד לאדמה) <b>מפסידים חצי מההגבר</b>.</li>
+<li>אם מחליפים את מקור הזרם בנגד $R$, בגלל הסימטריה אין דרכו זרם ac, ולכן הוא לא משפיע על ההגבר הדיפרנציאלי.</li>
+<li><b>בקרת הגבר אוטומטית (AGC):</b> $A_v=g_mR=\frac{I_{dc}}{2V_T}R$. ההגבר פרופורציוני לזרם המקדום, ואת הזרם קובעים במתח בקרה.</li>
+</ul>
+<p><b>אדמה וירטואלית:</b> צומת שלא מחובר לאדמה, אבל מתח ה-ac שלו נשאר 0, ולכן בשקול ac מקצרים אותו לאדמה. כאן: כמה שצד אחד מושך יותר זרם, השני מושך פחות. דורש כניסה דיפרנציאלית וזוג כניסה זהה. קבל לאדמה מבטיח זאת תמיד.</p>
+</div>
+<div class="card" id="mos-pair">
+<h4>זוג MOSFET</h4>
+<p>כל טרנזיסטור מקבל $I/2$, ולכן $g_m=\frac{2(I/2)}{V_{OV}}=\frac I{V_{OV}}$. ההגבר $A_d=g_mR_D$, ובמוצא יחיד $g_mR_D/2$.</p>
+<h5>זוג MOSFET עם ראי זרם כעומס – איור 72ב</h5>
+<img class="fig" src="fig/72b-mosfet-pair.png" style="width:177pt" alt="">
+<p>ראי ה-PMOS למעלה מעתיק את $i_{D1}$ לצד השני, ולכן דרך $R$ זורם $i_{D2}-i_{D1}$. כך מקבלים מוצא $v_{out}$ לא מאוזן (יחסית לאדמה) <b>בלי</b> להפסיד חצי מההגבר:</p>
+$$v_{out}=(i_{D2}-i_{D1})R\ \Rightarrow\ A_{vd}=\frac{v_{out}}{v_{id}}=-g_mR$$
+<p><b>במבחן, "הראו ש-$V_{dc}=0$":</b> מסימטריה כל צד מקבל $I_{dc}/2$. הראי מעתיק את הזרם של צד אחד לצד השני, ולכן ההפרש שזורם בנגד המוצא הוא אפס, ו-$V_{dc}=0$. אחרי שמוצאים את $V_{dc}$, ידוע גם מתח השפך של הזוג, וממנו נקודת העבודה. אם דרגה שנייה (CS עם נגד מקור) מזינה את הזוג, מכפילים ב-$-R_D/R_S$ שלה.</p>
+<p><b>עומס אקטיבי:</b> ב-CS, ההגבר הוא $-g_m$ כפול מה שבין השפך לאדמה ב-ac. טרנזיסטור מחובר כדיודה שם הוא $1/g_{m,L}$, אז $A_v=-g_m/g_{m,L}$. מקור זרם שם הוא $r_o$.</p>
+<p><b>התנגדות $R_{in}$ דיפרנציאלית:</b> הזרם נכנס בכניסה אחת ויוצא מהשנייה, אז רואים את שתי הכניסות בטור. ב-MOSFET (אין זרם שער): $R_{in}=R_{G1}+R_{G2}$.</p>
+</div>
+</div>
+
+<h2 id="freq">תגובת תדר וקיבולים פנימיים</h2>
+<div class="cols">
+<div class="card" id="rc-bode">
+<h4>מעגל RC בודד ודיאגרמת Bode</h4>
+<table class="t">
+<tr><th></th><th>מעביר נמוכים</th><th>מעביר גבוהים</th></tr>
+<tr><td>$H(j\omega)$</td><td>$\frac K{1+j\omega/\omega_0}$</td><td>$\frac K{1-j\omega_0/\omega}$</td></tr>
+<tr><td>גודל</td><td>יורד ב-20dB לדקדה מעל $\omega_0$</td><td>עולה ב-20dB לדקדה מתחת ל-$\omega_0$</td></tr>
+<tr><td>פאזה ב-$\omega_0$</td><td><bdi>−45°</bdi></td><td><bdi>+45°</bdi></td></tr>
+</table>
+<p>תדר הברך $\omega_0=1/(R_{eq}C)$, כאשר $R_{eq}$ היא ההתנגדות שהקבל "רואה" כשהמקורות מאופסים. ב-$\omega_0$ הגודל יורד ב-3dB. $f=\omega/2\pi$.</p>
+</div>
+<div class="card key" id="freq-ranges">
+<h4>שלושה תחומי תדר</h4>
+<ul class="b">
+<li><b>תדר נמוך:</b> קבלי הצימוד והעקיפה כבר לא קצר, והם קובעים את הברך התחתונה $f_L$.</li>
+<li><b>תדרי ביניים (midband):</b> הקבלים החיצוניים קצר והפנימיים נתק, וההגבר קבוע, $A_M$.</li>
+<li><b>תדר גבוה:</b> הקיבולים הפנימיים ($C_\pi,C_\mu$ או $C_{gs},C_{gd}$) קובעים את הברך העליונה $f_H$.</li>
+<li>רוחב הפס: $BW=f_H-f_L$.</li>
+</ul>
+</div>
+<div class="card" id="pi-high">
+<h4>מודל π לתדר גבוה ו-$f_T$</h4>
+<img class="fig" src="fig/48-pi-high-freq.png" style="width:224pt" alt="">
+<ul class="b">
+<li><b>איור 48 (BJT):</b> $C_\pi$ מקביל ל-$r_\pi$ בין B' ל-E. זה קיבול הדיפוזיה של צומת BE, והוא יחסי ל-$I_C$. הקיבול $C_\mu$ מחובר בין B' ל-C. זה קיבול צומת CB, והוא קטן בהרבה. $r_x$ הוא ההתנגדות בין הדק הבסיס B לבסיס הפנימי B', ובדרך כלל זניח.</li>
+<li>הגבר הזרם יורד עם התדר:
+$$h_{fe}(\omega)=\frac\beta{1+j\omega r_\pi(C_\pi+C_\mu)},\qquad\omega_T=\frac{g_m}{C_\pi+C_\mu}=\beta\,\omega_\beta$$
+התדר $f_T$ הוא התדר שבו $|h_{fe}|=1$.</li>
+<li><b>MOSFET</b> ברוויה: $C_{gs}\approx\frac23WLC_{ox}$, $C_{gd}\approx0.075C_{gs}$, ו-$f_T=\frac{g_m}{2\pi(C_{gs}+C_{gd})}$.</li>
+</ul>
+</div>
+<div class="card key" id="miller-ce">
+<h4><bdi>CE / CS</bdi> בתדר גבוה – אפקט מילר</h4>
+<img class="fig" src="fig/52-miller-ce.png" style="width:140pt" alt="">
+<p>איור 52: $C_\mu$ (או $C_{gd}$) מחובר בין הכניסה $v_\pi$ למוצא $v_o$, וההגבר ביניהם הוא $K=-g_mR_L'$ עם $R_L'=r_o\parallel R_C\parallel R_L$. לפי מילר הוא נראה בכניסה מוגדל:</p>
+$$C_{tot}=C_\pi+C_\mu(1+g_mR_L'),\qquad f_H=\frac1{2\pi C_{tot}R_{sig}'}$$
+$$\frac{v_o}{v_{sig}}=\frac{v_{sig}'}{v_{sig}}\cdot\frac{-g_mR_L'}{1+j\omega C_{tot}R_{sig}'}$$
+<p>ב-BJT: $R_{sig}'=R_{sig}\parallel R_B\parallel r_\pi$. ב-MOSFET: $C_{gs},C_{gd}$ ו-$R_{sig}'=R_{sig}\parallel R_G$. את הקיבול שמילר מוסיף במוצא מזניחים.</p>
+</div>
+<div class="card key" id="low-freq">
+<h4>ברכי תדר נמוך (CE/CS)</h4>
+<table class="t">
+<tr><th>קבל</th><th>$f_L$</th></tr>
+<tr><td>עקיפת פולט $C_E$</td><td>$\frac1{2\pi C_Er_e}\approx\frac{g_m}{2\pi C_E}$</td></tr>
+<tr><td>עקיפת מקור $C_S$</td><td>$\frac{g_m}{2\pi C_S}$</td></tr>
+<tr><td>צימוד בכניסה $C_c$</td><td>$\frac1{2\pi C_c(R_B\parallel r_\pi+R_{sig})}$</td></tr>
+<tr><td>צימוד במוצא $C_c$</td><td>$\frac1{2\pi C_c(R_C+R_L)}$</td></tr>
+<tr><td>קבל עומס $C_L$ (ברך <b>עליונה</b>)</td><td>$\frac1{2\pi C_L(R_C\parallel R_L)}$</td></tr>
+</table>
+<p class="note">בדרך כלל קבל העקיפה קובע את $f_L$, כי הוא רואה את ההתנגדות הקטנה ביותר (בערך $r_e$).</p>
+</div>
+<div class="card exam" id="freq-exam">
+<h4>במבחן: חישוב $f_H$ או $f_L$ לקבל בודד</h4>
+<ol class="s">
+<li>מזהים איזה קבל קובע את הברך. קבל צימוד או עקיפה קובע את $f_L$, וקבל קטן (<bdi>pF–nF</bdi>) במקביל לעומס או פנימי קובע את $f_H$.</li>
+<li>מאפסים את מקורות האות ומחשבים את ההתנגדות $R_{eq}$ שהקבל רואה בין שני הדקיו. מקור זרם (קולט, שפך) הוא נתק, וצד שעובר דרך בסיס עם β גבוה משתקף.</li>
+<li>אם הקבל מחובר בין כניסה למוצא של דרגה מגבירה, מעבירים אותו לכניסה עם מילר: $C(1-K)$.</li>
+<li>הברך: $f=\frac1{2\pi R_{eq}C}$. קבל במקביל לנגד הקולט: $Z=\frac R{1+j\omega RC}$, ולכן $f_H=\frac1{2\pi RC}$.</li>
+<li>רוחב סרט: $BW=f_H-f_L\approx f_H$. בשרטוט Bode ב-dB מסמנים $20\log|A_M|$, ירידה של 3dB בברך ושיפוע של 20dB לדקדה.</li>
+</ol>
+</div>
+<div class="card" id="cascode">
+<h4>Cascode</h4>
+<p>תצורת CE (Q1) שמזינה CB (Q2). הטרנזיסטור Q1 רואה עומס של $r_e$ בלבד, ולכן ההגבר שלו בערך $-1$ ואפקט מילר כמעט נעלם:</p>
+$$C_{tot}=C_\pi+2C_\mu$$
+<p>ההגבר הכולל זהה ל-CE ($-g_mR_C$), אבל $f_H$ גדל פי $\frac{C_\pi+C_\mu(1+g_mR_C)}{C_\pi+2C_\mu}$. בדוגמה בחוברת זה פי 4.45.</p>
+</div>
+</div>
+
+<h2 id="osc">מתנדים</h2>
+<div class="cols">
+<div class="card key" id="barkhausen">
+<h4>קריטריון ברקהאוזן</h4>
+<p>מתנד בנוי ממגבר $A$ ומרשת משוב $\beta(\omega)$. ההגבר $A$ יורד כשהאמפליטודה גדלה. התנאי לתנודות בתדר $\omega_0$:</p>
+$$\mathrm{Im}\{\beta(\omega_0)A\}=0,\qquad\mathrm{Re}\{\beta(\omega_0)A(V_0)\}=1$$
+<ul class="b">
+<li>התנאי על החלק המדומה קובע את <b>התדר</b>, והתנאי על החלק הממשי קובע את <b>האמפליטודה</b>.</li>
+<li><b>תשובה מלאה לשאלת "הסבירו את קריטריון ברקהאוזן":</b> משרטטים מגבר ומשוב עם מפסק פתוח, כותבים $V_F=\beta AV_i$, סוגרים את המפסק ודורשים $V_F=V_i$ עם $V_i\ne0$. מקבלים $\beta(\omega_0)A(V_0)=1$, ומפרקים לשני התנאים למעלה, כל אחד עם מה שהוא קובע.</li>
+<li>התנודות מתחילות מהרעש התרמי. לשם כך צריך $\beta A>1$ באות קטן. האות גדל עד שההגבר יורד ו-$\beta A$ שווה בדיוק 1.</li>
+<li><b>מנגנון התייצבות האמפליטודה</b> (שאלה שחוזרת): מכל פרוסות הרעש רק התדר $\omega_0$, שבו $\beta A$ ממשי וגדול מ-1, חוזר לכניסה באותה צורה ומוגבר בכל סיבוב. ככל שהאות גדל, האי-ליניאריות של המגבר (רוויה, קטעון, דיודות) מקטינה את $A(V)$, עד ש-$\beta A=1$ והאמפליטודה מפסיקה לגדול.</li>
+</ul>
+</div>
+<div class="card key exam" id="osc-steps">
+<h4>סדר פעולות: ניתוח מתנד</h4>
+<ol class="s">
+<li>מזהים את המגבר ואת רשת המשוב: מאיפה נדגם המוצא ולאן מוחזר האות.</li>
+<li>מחשבים $A$ ו-$\beta(j\omega)$, או שוברים את הלולאה ומחשבים $A\beta$.</li>
+<li>מהתנאי $\mathrm{Im}\{A\beta\}=0$ מוצאים את $\omega_0$.</li>
+<li>מהתנאי $A\beta(\omega_0)\ge1$ מקבלים דרישה על הנגדים או על $g_m$.</li>
+<li>בתכנון עם טולרנס בודקים את המקרה הגרוע כדי להבטיח התנעה, אבל לא מגזימים: הגבר גבוה מדי גורם לרוויה ולעיוות.</li>
+</ol>
+</div>
+<div class="card key" id="wien">
+<h4>מתנד גשר וין (Wien)</h4>
+<img class="fig" src="fig/102-wien.png" style="width:121pt" alt="">
+<p>איור 102: המגבר לא הופך, $v_2=\left(1+\frac{R_2}{R_1}\right)v_1$. ברשת המשוב $Z_1=R\parallel\frac1{j\omega C}$ לאדמה ו-$Z_2=R+\frac1{j\omega C}$ מהמוצא $v_2$. המשוב הוא מחלק מתח אל $v_1$:</p>
+$$\beta(\omega)=\frac{v_1}{v_2}=\frac{Z_1}{Z_1+Z_2}=\frac1{3+j\left(\omega RC-\frac1{\omega RC}\right)}$$
+$$\omega_0=\frac1{RC},\qquad\beta(\omega_0)=\frac13$$
+<ul class="b">
+<li>להתנעה צריך $\frac{R_2}{R_1}>2$. עם טולרנס $\pm\delta$ בוחרים $\frac{R_2}{R_1}=2\frac{1+\delta}{1-\delta}$, למשל 2.45 ב-10%.</li>
+<li>אמפליטודת המוצא מגיעה בקירוב למתח הרוויה של המגבר.</li>
+</ul>
+</div>
+<div class="card" id="colpitts">
+<h4>מתנד Colpitts</h4>
+<h5>המעגל</h5>
+<img class="fig" src="fig/colpitts.png" style="width:98pt" alt="">
+<h5>המעגל השקול עם מודל π</h5>
+<img class="fig" src="fig/colpitts-eq.png" style="width:190pt" alt="">
+<p>טרנזיסטור BJT, עם $L$ בין B ל-C, $C_V$ בין B ל-E ו-$C_I$ בין C ל-E. במעגל השקול המוצא הוא $v_{out}$ (על $C_I$), והמשוב $v_F$ (על $C_V$) הוא הכניסה $v_{in}$ של הטרנזיסטור:</p>
+$$\omega_0=\frac1{\sqrt{LC_T}},\ \ C_T=\frac{C_IC_V}{C_I+C_V};\qquad A=-g_mr_o,\ \ \beta=-\frac{C_I}{C_V}$$
+<ul class="b">
+<li>תנאי התנעה: $g_m\ge\frac{C_V}{C_Ir_o}$.</li>
+<li>אמפליטודה: $V_{in}=2I_{dc}r_o\frac{C_I}{C_V}$.</li>
+<li>עם מגבר לא הופך $A$: $\beta=\frac{C_1}{C_1+C_2}=\frac1A$, ולכן $C_2=(A-1)C_1$.</li>
+</ul>
+</div>
+<div class="card" id="bubba">
+<h4>BUBBA ומתנדי גל מרובע ומשולש</h4>
+<ul class="b">
+<li><b>BUBBA:</b> ארבע רשתות RC עם חוצצים. ב-$\omega_0=1/RC$ כל רשת מזיזה את הפאזה ב-<bdi>45°</bdi> ומנחיתה פי $\sqrt2$, כך שבסך הכול מקבלים <bdi>180°</bdi> והנחתה של 4. הדרגה האחרונה הופכת ומגבירה פי 4. המעגל נותן סינוס וקוסינוס.</li>
+<li><b>גל מרובע:</b>
+<h5>איור 106 (מעגל) ואיור 107 (צורות גל)</h5>
+<div class="figs"><img src="fig/107-square-wave-plots.png" style="width:94pt" alt=""><img src="fig/106-square-wave.png" style="width:106pt" alt=""></div>
+המחלק $R_1$, $R_2$ מחזיר חלק מ-$v_o=\pm V$ לכניסה <bdi>(+)</bdi>, ולכן $v_x=\pm V\frac{R_2}{R_1+R_2}$. הקבל $C$ נטען דרך $R$, ו-$v_C$ עולה ויורד בין שני הספים האלה (איור 107). בכל פעם ש-$v_C$ חוצה את $v_x$, המוצא מתהפך. המחזור $T$:
+$$T=2RC\ln\left(1+\frac{2R_2}{R_1}\right)$$
+המחזור לא תלוי במתח ההספקה. טעינת קבל:
+$$v_C(t)=v_C(\infty)+[v_C(0)-v_C(\infty)]e^{-t/RC}$$</li>
+<li>בגרסה עם דיודות במקום $R_1$: $T=2RC\ln\left(\frac{2V_{DC}}{0.7}-1\right)$. כאן המחזור כן תלוי בהספקה.</li>
+<li><b>גל משולש:</b> מעבירים גל מרובע דרך אינטגרטור, והשיפוע הוא $\pm\frac V{RC}$.</li>
+</ul>
+</div>
+</div>
+
+<h2 id="power">מגברי הספק</h2>
+<div class="cols">
+<div class="card key" id="classes">
+<h4>סיווג לפי זווית ההולכה</h4>
+<img class="fig" src="fig/112-class-b-ab.png" style="width:216pt" alt="">
+<p class="cap">איור 112א: Class B. איור 112ב: Class AB, עם שתי דיודות ונגדי $R_B$ שמחזיקים את הטרנזיסטורים על סף הולכה.</p>
+<table class="t">
+<tr><th>Class</th><th>מוליך במשך</th><th>$\eta_{max}$</th><th>הערות</th></tr>
+<tr><td>A</td><td>כל המחזור</td><td>25%</td><td>ליניארי; כל מגברי האות הקטן שלמדנו</td></tr>
+<tr><td><bdi>B (push-pull)</bdi></td><td>חצי מחזור לכל טרנזיסטור</td><td>78.5%</td><td>עיוות מעבר (crossover) ליד האפס</td></tr>
+<tr><td>AB</td><td>קצת יותר מחצי</td><td>בין A ל-B</td><td>שתי דיודות (כ-0.5V כל אחת) מחזיקות את הטרנזיסטורים על סף הולכה ומבטלות את עיוות המעבר</td></tr>
+<tr><td>C</td><td>פחות מחצי</td><td>כמעט 100%</td><td>לא ליניארי; מתאים לאות באמפליטודה קבועה (FM)</td></tr>
+</table>
+<p>נצילות: $\eta=\frac{P_{ac}}{P_{dc}}$. כל השאר הופך לחום: $P_h=P_{dc}-P_{ac}$. ב-<bdi>push-pull</bdi> ה-NPN מטפל בחצי החיובי וה-PNP בשלילי, וכל אחד מהם עובד כעוקב פולט.</p>
+</div>
+<div class="card key" id="power-formulas">
+<h4>נוסחאות (מזניחים $V_{CE,sat}$)</h4>
+<ul class="b">
+<li><b>Class A</b> (CE עם $R$, נקודת עבודה באמצע: $V_{CEQ}=\frac{V_{CC}}2$):
+$$P_{ac,max}=\frac{V_{CC}^2}{8R},\quad P_{dc}=\frac{V_{CC}^2}{2R},\quad\eta_{max}=25\%$$</li>
+<li><b>Class B</b> (ספק $\pm V_{CC}$, עומס $R$, שיא מוצא $V_o$). כל טרנזיסטור מושך זרם ממוצע $I_{dc}=\frac{V_o}{\pi R}$:
+$$P_{dc}=\frac{2V_{CC}V_o}{\pi R},\quad P_{ac}=\frac{V_o^2}{2R},\quad\eta=\frac\pi4\cdot\frac{V_o}{V_{CC}}$$
+המקסימום מתקבל ב-$V_o=V_{CC}$: $\eta=78.5\%$. אם צריך רק $V_o$ קטן, משפרים את הנצילות כשמורידים את $V_{CC}$.</li>
+<li><b>ספק יחיד:</b> קבל גדול (כ-500μF) בטור לעומס משמש כ"ספק שלילי" בחצי המחזור של ה-PNP. נגד $R_T$ בין הבסיסים מחזיק את שני הטרנזיסטורים על סף הולכה.</li>
+<li><b><bdi>push-pull</bdi> בתוך לולאת <bdi>op-amp</bdi></b> (במבחן): המשוב נלקח מהמוצא של ה-<bdi>push-pull</bdi>, ולכן הקצר הווירטואלי כופה $v_o=v_s$ בדיוק. מוצא ה-<bdi>op-amp</bdi> $v_x$ קופץ ב-$\pm0.7\mathrm V$ ליד האפס כדי לפתוח את הטרנזיסטור המתאים, ועיוות המעבר נעלם. ב-$v_s$ של כמה mV, $v_x\approx\pm0.7\mathrm V$ ו-$v_o=v_s$.</li>
+<li><b>ניסוי המעבדה:</b> $I_{Cq}=\frac{V_{CC}-0.7}R$, ו-$v_o\approx v_i-V_T\ln\frac{v_o}{I_{Cq}R_L}$. פותרים באיטרציית נקודת שבת.</li>
+</ul>
+</div>
+</div>
+
+<h2 id="opamp">מגבר שרת (Op-Amp)</h2>
+<div class="cols">
+<div class="card key" id="opamp-basics">
+<h4>תכונות ומשוב</h4>
+<img class="fig" src="fig/83-op-amp.png" style="width:232pt" alt="">
+<p>איור 83: $v_{out}=A_{diff}(v_+-v_-)$, כאשר $A_{diff}$ בסביבות $10^5$. $R_+$, $R_-$ הן התנגדויות הכניסה ו-$R_{out}$ התנגדות המוצא. במגבר האידיאלי (83ב) $A_{diff}$, $R_+$, $R_-$ אינסופיים ו-$R_{out}=0$.</p>
+<ul class="b">
+<li><b>קצר וירטואלי:</b> כשיש משוב שלילי, $v_+=v_-$, ואין זרם לכניסות.</li>
+<li>מגבר ליניארי עובד תמיד עם משוב שלילי. משווה (comparator) עובד בלי משוב, ומתנד עם משוב חיובי.</li>
+<li>אם $A_{diff}$ סופי, מנתחים כמשוב עם $\beta=\frac{R_1}{R_1+R_2}$. במגבר לא הופך: $G=\frac{A_{diff}}{1+A_{diff}\beta}$. כש-$A_{diff}\beta\gg1$ חוזרים לתוצאה האידיאלית.</li>
+<li>המשוב מקטין את העיוותים פי $1+|\beta A|$, ואת התנגדות המוצא של חוצץ בערך פי $1+A_{diff}$.</li>
+</ul>
+</div>
+<div class="card key" id="opamp-configs">
+<h4>תצורות</h4>
+<table class="t">
+<tr><th>תצורה</th><th>$v_o$</th></tr>
+<tr><td>הופך</td><td>$-\frac{R_2}{R_1}v_1$, $R_{in}=R_1$</td></tr>
+<tr><td>לא הופך</td><td>$\left(1+\frac{R_2}{R_1}\right)v_1$, $R_{in}=\infty$</td></tr>
+<tr><td>מחבר הופך (כל הנגדים $R$)</td><td>$-(v_1+v_2+v_3)$</td></tr>
+<tr><td>מגבר הפרש (4 נגדים $R$)</td><td>$v_+-v_-$</td></tr>
+<tr><td>דוחף מאוזן (2 <bdi>op-amps</bdi>)</td><td>$\left(\frac{R_3+R_4}{R_4}+\frac{R_5}{R_4}\right)\frac{R_2}{R_1+R_2}v$; עם $R_5=2R$ והשאר $R$: $2v$</td></tr>
+<tr><td>מוצא צף (לא הופך + הופך)</td><td>$A_v=2\left(1+\frac{R_2}{R_1}\right)$</td></tr>
+<tr><td>אינטגרטור</td><td>$v_o(t)=v_o(t_0)-\frac1{RC}\int v_i\,d\tau$; עם $R_c$ במקביל ל-C: $H=\frac{-R_c/R}{1+j\omega R_cC}$</td></tr>
+<tr><td>מגזר</td><td>$v_o=-RC\frac{dv_i}{dt}$; עם $R_c$ בטור ל-C: $H=\frac{-j\omega RC}{1+j\omega R_cC}$</td></tr>
+</table>
+<p class="note">אות מאוזן: רעש שמגיע זהה לשני הגידים מתבטל בחיסור, והאות מוכפל: $(v+v_n)-(-v+v_n)=2v$. בצד הקולט משתמשים במגבר הפרש.</p>
+</div>
+<div class="card key exam" id="opamp-steps">
+<h4>סדר פעולות: מעגלי <bdi>op-amp</bdi></h4>
+<ol class="s">
+<li>מוודאים שיש משוב שלילי (מהמוצא לכניסה ההופכת), ואז $v_+=v_-$.</li>
+<li>מחשבים את $v_+$ ממחלק המתח שלו (אין זרם לכניסה).</li>
+<li>כותבים KCL בצומת $v_-$: כל הזרם עובר דרך נגד המשוב. מכאן מקבלים את $v_o$.</li>
+<li>כשיש כמה כניסות, משתמשים בסופרפוזיציה ומאפסים כל מקור בתורו.</li>
+</ol>
+</div>
+<div class="card key exam" id="opamp-exam">
+<h4>במבחן: מעגלי <bdi>op-amp</bdi> מורכבים</h4>
+<ul class="b">
+<li><b>"הראו שהמעגל שקול לתצורה פשוטה":</b> נגד בין שני צמתים שהקצר הווירטואלי משווה ביניהם לא מעביר זרם. נגד מכניסה הפוכה לאדמה כשהכניסה הלא-הופכת באדמה (אדמה וירטואלית) לא משפיע. נגד בטור לכניסה הלא-הופכת לא משפיע, כי אין זרם כניסה.</li>
+<li><b>סופרפוזיציה עם תצורות:</b> מאפסים את כל המקורות חוץ מאחד. מקור שנכנס דרך הכניסה ההופכת מקבל $-R_f/R$, ומקור שמגיע לכניסה הלא-הופכת (אחרי מחלק המתח שלו) מקבל $1+R_f/R$. בסוף מצמצמים לביטוי הפשוט ביותר.</li>
+<li><b>תבנין על זוג נגדים:</b> מחליפים מחלק מתח שמזין צומת בנגד אחד ובמקור אחד, וחוזרים לתצורה מוכרת.</li>
+<li><b>מפסקים:</b> פותרים כל מצב בנפרד. מפסק סגור הוא קצר שעשוי לבטל נגד או קבל, ומפסק פתוח מנתק ענף.</li>
+<li><b>תלות בתדר:</b> כותבים $Z=R\parallel\frac1{j\omega C}$ או $R+\frac1{j\omega C}$ במקום נגד, ומשתמשים באותן נוסחאות.</li>
+<li><b>דיודות או זנר במשוב:</b> מניחים מצב (נתק, מוליכה ב-0.7V, פרוצה ב-$V_z$), פותרים ובודקים. בגבולות בין המצבים מקבלים מגביל.</li>
+<li><b>דיודה במשוב (לוגריתמי):</b> $I=V_i/R$ עובר בדיודה, ולכן $V_o=-V_T\ln\frac{V_i}{RI_s}$.</li>
+<li><b>טרנזיסטור בתוך לולאת המשוב:</b> הקצר הווירטואלי עדיין מתקיים, וה-<bdi>op-amp</bdi> "מזיז" את המוצא שלו כמה שצריך (למשל $\pm0.7\mathrm V$ על $V_{BE}$).</li>
+<li><b>מקור זרם שלא תלוי ב-$R_L$:</b> מראים ש-$V_-$ נקבע רק מ-$V_1$ והנגדים הקבועים, ולכן $I_L=V/R$ לא תלוי ב-$R_L$.</li>
+</ul>
+</div>
+</div>
+
+<h2 id="tips">השוואות, מלכודות וטיפים</h2>
+<div class="cols">
+<div class="card" id="bjt-vs-mos">
+<h4>BJT מול MOSFET</h4>
+<table class="t">
+<tr><th></th><th>BJT</th><th>MOSFET</th></tr>
+<tr><td>אופיין</td><td>$I_C=I_se^{V_{BE}/V_T}$ (מעריכי)</td><td>$I_D=\frac12k'\frac WLV_{OV}^2$ (ריבועי)</td></tr>
+<tr><td>זרם כניסה</td><td>$I_B=I_C/\beta$</td><td>0</td></tr>
+<tr><td>אזור ההגבר</td><td>פעיל: $V_{CE}>0.2$</td><td>רוויה: $V_{DS}\ge V_{OV}$</td></tr>
+<tr><td>$g_m$</td><td>$I_C/V_T$</td><td>$2I_D/V_{OV}$</td></tr>
+<tr><td>$R_{in}$ של CE/CS</td><td>$r_\pi$</td><td>$\infty$</td></tr>
+<tr><td>$r_o$</td><td>$V_A/I_C$</td><td>$V_A/I_D$</td></tr>
+<tr><td>תצורות</td><td><bdi>CE / CB / CC</bdi></td><td><bdi>CS / CG / CD</bdi></td></tr>
+</table>
+</div>
+<div class="card key" id="exam-structure">
+<h4>מבנה המבחן ואיך לגשת לכל שאלה</h4>
+<ul class="b">
+<li><b>שאלה 1 (BJT, "β גבוה מאוד"):</b> תפקיד ותצורה, נקודת עבודה, הגבר, ולפעמים $f_H$ או $f_L$, $R_{in}$ עם מילר או מצב רוויה/קטעון. ראו את התיבות "במבחן" <a class="ref" href="#high-beta"></a> ו-<a class="ref" href="#identify"></a>.</li>
+<li><b>שאלה 2 (MOSFET, "כולם ברוויה"):</b> $I_{DSS}$ ו-$k'W/L$, נקודת עבודה, הגבר, טיעון סימטריה או מילר. ראו <a class="ref" href="#miller"></a>, <a class="ref" href="#idss"></a> ו-<a class="ref" href="#mos-pair"></a>.</li>
+<li><b>שאלה 3 (<bdi>op-amp</bdi> ותיאוריה):</b> מעגל <bdi>op-amp</bdi> אידיאלי עם סופרפוזיציה, ועוד סעיף הסבר: ברקהאוזן, התייצבות אמפליטודה או סוגי מגברי הספק.</li>
+<li>הסעיפים בנויים בשרשרת. אם לא הצלחתם סעיף, הניחו ערך סביר, כתבו שהנחתם, והמשיכו.</li>
+<li><b>"מבלי לחשב" או "העריכו לפי התצורה":</b> מספיק נימוק במשפט, כמו <bdi>CC ≈ 1</bdi> או $-R_D/R_S$.</li>
+<li><b>"הסבירו":</b> משפט על המנגנון ונוסחה שתומכת בו. "נמקו כל שלב" אומר לכתוב כל הנחה ולבדוק אותה בסוף.</li>
+</ul>
+</div>
+<div class="card trap" id="traps">
+<h4>מלכודות נפוצות</h4>
+<ul class="b">
+<li>לא לבלבל בין $r_\pi$ (מהבסיס, $\beta/g_m$) לבין $r_e$ (מהפולט, בערך $1/g_m$).</li>
+<li>כשמשקפים $R_E$ לבסיס מכפילים ב-$(\beta+1)$, לא ב-$\beta$.</li>
+<li>את $g_m$ מחשבים מהזרם של נקודת העבודה, לא מזרם ה-ac.</li>
+<li>אחרי כל חישוב בודקים את אזור העבודה: $V_{CE}>0.2$ ב-BJT, $V_{DS}\ge V_{OV}$ ב-MOSFET.</li>
+<li>ב-PNP וב-PMOS כל הקוטביות הפוכות ($V_{EB}$, $V_{EC}$, $V_{SG}$).</li>
+<li>שימו לב אם מבקשים $A_v$ או $A_{v,sig}$, כלומר הגבר יחסית למקור עם $R_{sig}$.</li>
+<li>במוצא לא מאוזן של זוג דיפרנציאלי ההגבר הוא חצי.</li>
+<li>ב-MOSFET בוחרים את השורש הנכון, ובודקים אם $K$ מוגדר עם $\frac12$ או בלי.</li>
+<li>ערך dB של הספק הוא $10\log$, ושל מתח או זרם $20\log$.</li>
+<li>את תנאי האות הקטן בודקים על המתח שעל הצומת ($v_{be}$, $v_d$), לא על $v_{in}$.</li>
+<li><b>בדיקות שפיות בסוף כל סעיף:</b> אף מתח לא מעל הספק. CC/CD נותנים הגבר קצת מתחת ל-1, ו-CE/CS הגבר שלילי. מציבים את השורש בחזרה במשוואה. כותבים יחידות בכל תוצאה (<bdi>V = mA·kΩ</bdi>).</li>
+<li>בנגד פולט עובר $I_E$, ובנגד קולט עובר $I_C$.</li>
+</ul>
+</div>
+<div class="card" id="tips-tutorials">
+<h4>טיפים מהתרגולים</h4>
+<ul class="b">
+<li>מקור עם התנגדות פנימית $R_s$: ב-dc מקטינים בהתאם את הנגד כדי לשמור על נקודת העבודה. ב-ac ה-$R_s$ מקטין את ההגבר.</li>
+<li>עומס $R_L$ שמחובר דרך קבל צימוד לא משנה את נקודת העבודה. ב-ac הוא במקביל ל-$R_C$ או ל-$R_D$.</li>
+<li>כשכמה טרנזיסטורים זהים מחוברים באותו אופן ונושאים אותו זרם, המתח מתחלק ביניהם שווה בשווה.</li>
+<li>את $r_o$ משאירים רק כשהעומס גדול (עשרות kΩ ומעלה) או כשיש עומס אקטיבי.</li>
+<li>אפשר לבדוק פתרון בסימולציית SPICE, כמו שהחוברת עושה לנקודת עבודה של דיודה.</li>
+</ul>
+</div>
+</div>

@@ -1,0 +1,21 @@
+/* מעגלים אנלוגיים: שרשטוטים, מספרי תיבות, תיבת מלכודות */
+.fig { display: block; margin: 0.8mm auto; max-width: 100%; }
+.figs { display: flex; direction: ltr; justify-content: space-around; align-items: center; }
+.figs svg { width: 68pt; height: 46.5pt; overflow: visible; }
+.figs line, .figs polyline { stroke: #000; stroke-width: .8; fill: none; }
+.figs circle { stroke: #000; stroke-width: .8; }
+.figs text { font-family: "Times New Roman", "Liberation Serif", serif; font-style: italic; font-size: 7.5px; text-anchor: middle; }
+.figs text.h { font-size: 9px; }
+.card h5 { margin: 0.8mm 0 0.4mm; color: var(--blue); font-size: 8.6pt; font-weight: 700; text-align: center; }
+.cap { font-size: 7.7pt; color: #444; text-align: center; margin: 0.3mm 0; }
+.side { color: var(--blue2); font-size: 7.7pt; }
+.trap { background: #fdf0ee; border-color: #c0392b; }
+.trap h4 { color: #c0392b; }
+.trap .cn { background: #c0392b; }
+table.t td, table.t th { text-align: right; }
+table.t td:first-child { white-space: normal; }
+/* צפיפות: הדף מוגבל ל-10 עמודים */
+@page { margin: 7mm 7mm 9mm 7mm; }
+body { line-height: 1.31; }
+.card { margin-bottom: 1.8mm; padding: 1mm 2mm 1.1mm; }
+h2 { margin: 1.6mm 0 1.6mm; padding: .7mm 3mm; }
