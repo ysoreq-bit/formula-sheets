@@ -1,0 +1,501 @@
+<!-- number-cards -->
+<header class="title">
+<h1>דף נוסחאות לפי סדר עבודה – מבוא לתהליכים אקראיים (361.1.3061)</h1>
+<div class="sub">מעודכן עד הרצאה 9 ותרגול 10. <b>חלק א – מושגים:</b> הגדרות, תכונות ומשפטים. <b>חלק ב – שיטות:</b> מה עושים, לפי מה שמבקשים. <b>חלק ג – אקסטרה:</b> טבלאות, דוגמאות מוכרות, ותוצאות שלא נלמדו. כל דבר כתוב במקום אחד, ומשאר המקומות מפנים אליו במספר תיבה: <b>7.3</b> = עמוד 7, תיבה 3.
+<br>★ ומסגרת עבה = נושא מרכזי. רקע תכלת = סדר פעולות. אדום "דרישות" = תנאים לשימוש. ירוק "כותבים" = הנימוק שמעתיקים לבחינה (תוצאה מההרצאה מותר לצטט בלי הוכחה). <span class="ext"></span> = נכון, אבל לא נמצא בסיכומי ההרצאות 1–9 והתרגולים 1–10: במבחן מוסיפים הוכחה קצרה ולא מצטטים. מוסכמות: $\mathcal F\{g\}(f)=\int g(t)e^{-j2\pi ft}dt$, $\mathrm{sinc}(x)=\frac{\sin\pi x}{\pi x}$, $\delta[0]=1$.</div>
+</header>
+
+<div class="idxh">מה מבקשים בשאלה?</div>
+<table class="idx">
+<tr><th>בשאלה כתוב</th><th>הצעד הראשון</th><th>שיטה</th><th>מושגים</th></tr>
+<tr><td class="q">"אפיינו את..." (משתנה, וקטור, תהליך)</td><td>מזהים סוג ומשפחה, ונותנים כל מה שקובע אותם לחלוטין</td><td><a class="ref" href="#char"></a></td><td><a class="ref" href="#dist"></a></td></tr>
+<tr><td class="q">משתנה אקראי שמופיע בכמה מקומות (פאזה, מטבע, זמן שירות)</td><td>מקפיאים $\theta=a$, מחשבים מותנה, ממצעים; בודקים אם התוצאה תלויה ב־$a$</td><td><a class="ref" href="#freeze"></a></td><td><a class="ref" href="#cexp"></a></td></tr>
+<tr><td class="q">פילוג של פונקציה, max/min, משתנה מעורב בדיד־רציף</td><td>$F_Y(y)=P(g(X)\le y)$ לפי תחומים, או הסתברות שלמה ואז גזירה</td><td><a class="ref" href="#cdf"></a></td><td><a class="ref" href="#rv"></a>, <a class="ref" href="#joint"></a></td></tr>
+<tr><td class="q">פילוג משותף של טרנספורמציה, סכום או יחס</td><td>יעקוביאן עם משתנה עזר, או אינטגרל על השוליים</td><td><a class="ref" href="#joint"></a></td><td><a class="ref" href="#xrv"></a></td></tr>
+<tr><td class="q">מומנט, הסתברות זנב או חסם</td><td>אינדיקטורים, זוגיות; מרקוב, צ'בישב או צ'רנוף</td><td><a class="ref" href="#short"></a></td><td><a class="ref" href="#exp"></a>, <a class="ref" href="#ineq"></a></td></tr>
+<tr><td class="q">סכום בלתי תלויים, או מספר אקראי של איברים</td><td>פונקציה אופיינית; לסכום אקראי — נוסחת התוחלת והשונות</td><td><a class="ref" href="#cdf"></a></td><td><a class="ref" href="#phi"></a>, <a class="ref" href="#xrv"></a></td></tr>
+<tr><td class="q">מטריצת קווריאנס, צירוף ליניארי, הלבנה, PSD</td><td>$R_Y=AR_XA^T$; לכסון; $\underline a^TM\underline a\ge0$</td><td><a class="ref" href="#covm"></a>, <a class="ref" href="#diag"></a>, <a class="ref" href="#ppsd"></a></td><td><a class="ref" href="#vec"></a></td></tr>
+<tr><td class="q">האם ב"ת? האם גאוסי?</td><td>פירוק הצפיפות; ק"ל דטרמיניסטית של גאוסיים במשותף; להפרכה — מומנט רביעי או התניה</td><td><a class="ref" href="#pind"></a>, <a class="ref" href="#pgauss"></a>, <a class="ref" href="#ngauss"></a></td><td><a class="ref" href="#ind"></a>, <a class="ref" href="#gvec"></a>, <a class="ref" href="#gproc"></a></td></tr>
+<tr><td class="q">תוחלת מותנית, הוכח או הפרך</td><td>אורתוגונליות, החלקה, הוצאת הידוע; דוגמה נגדית אחת ששומרת את כל ההנחות</td><td><a class="ref" href="#pcexp"></a>, <a class="ref" href="#counter"></a></td><td><a class="ref" href="#cexp"></a></td></tr>
+<tr><td class="q">האם WSS / JWSS / SSS?</td><td>$\mu(t)$ ו־$R(t,t+\tau)$ לפני מעבר להפרש</td><td><a class="ref" href="#pwss"></a></td><td><a class="ref" href="#wss"></a></td></tr>
+<tr><td class="q">$R(T)=R(0)$, מחזוריות, חסמים על $R$</td><td>הזהות $E[(x(t+\tau)\mp x(t))^2]$</td><td><a class="ref" href="#xproc"></a></td><td><a class="ref" href="#wss"></a></td></tr>
+<tr><td class="q">ספקטרום, הספק או קורלציה במוצא מערכת</td><td>להראות WSS, לבדוק את מוסכמת $R_{xy}$, $S_y=|H|^2S_x$</td><td><a class="ref" href="#decomp"></a></td><td><a class="ref" href="#lti"></a>, <a class="ref" href="#psd"></a>, <a class="ref" href="#conv"></a></td></tr>
+<tr><td class="q">פרמטר אקראי משותף לכל המסלול (פאזה, אמפליטודה, מסנן)</td><td>מתנים באותו פרמטר בשני הזמנים וממצעים $R$ או $S$</td><td><a class="ref" href="#param"></a></td><td><a class="ref" href="#exproc"></a></td></tr>
+<tr><td class="q">אינטגרל של רעש, שונות מוצא של מסנן</td><td>ה־δ ממוטט את האינטגרל הכפול; לבדוק נרמול $N_0$</td><td><a class="ref" href="#nint"></a>, <a class="ref" href="#cint"></a></td><td><a class="ref" href="#white"></a>, <a class="ref" href="#dsum"></a></td></tr>
+<tr><td class="q">תוספות על קטעים זרים או חופפים; ערך עתידי בפואסון או בווינר</td><td>מפרקים להפרש + עבר; חופפים — מקדם × אורך החפיפה</td><td><a class="ref" href="#future"></a>, <a class="ref" href="#xincr"></a></td><td><a class="ref" href="#incr"></a>, <a class="ref" href="#wien"></a>, <a class="ref" href="#pois"></a></td></tr>
+<tr><td class="q">הוכחה שתהליך הוא וינר</td><td>בודקים את שלושת התנאים בהגדרה השקולה</td><td><a class="ref" href="#wien"></a></td><td></td></tr>
+<tr><td class="q">פואסון: ספירה נתונה או זמן הגעה נתון</td><td>בספירה — בינומי/אחיד; בזמן — סופרים מחדש מאותו רגע</td><td><a class="ref" href="#xpois"></a></td><td><a class="ref" href="#pois"></a></td></tr>
+<tr><td class="q">האם מרקובי, מטריצת מעברים, כמה צעדים</td><td>$X_{n+1}=f(X_n,W_{n+1})$; שורות סוכמות ל־1; $G^n$</td><td><a class="ref" href="#pmark"></a>, <a class="ref" href="#xmark"></a></td><td><a class="ref" href="#mark"></a>, <a class="ref" href="#markp"></a></td></tr>
+<tr><td class="q">משערך אופטימלי או ליניארי, השוואת שגיאות</td><td>כל פונקציה — $E[X|Y]$; אפינית — הנוסחה הליניארית; גאוסי — שתיהן</td><td><a class="ref" href="#est"></a>, <a class="ref" href="#guess"></a></td><td><a class="ref" href="#mmse"></a>, <a class="ref" href="#lin"></a>, <a class="ref" href="#gest"></a></td></tr>
+<tr><td class="q">לשחזר אות מתצפית רועשת, או לבחור פרמטר של מסנן</td><td>להגדיר מטרה ותצפית; וינר, או $\int S_e$ בצורה סגורה וגזירה</td><td><a class="ref" href="#family"></a>, <a class="ref" href="#min"></a></td><td><a class="ref" href="#wfilt"></a>, <a class="ref" href="#ferr"></a></td></tr>
+<tr><td class="q">גילוי אות ידוע, SNR</td><td>מסנן מותאם; מתאם וסף עם פונקציית $Q$</td><td><a class="ref" href="#match"></a></td><td><a class="ref" href="#detect"></a>, <a class="ref" href="#xfilt"></a></td></tr>
+<tr><td class="q">מעבר זמן–תדר, אינטגרל של ספקטרום</td><td>טבלאות פורייה ולורנץ; לא לערבב צורת $f$ וצורת $t$</td><td><a class="ref" href="#four"></a>, <a class="ref" href="#lor"></a></td><td><a class="ref" href="#trig"></a>, <a class="ref" href="#tint"></a></td></tr>
+</table>
+<div class="toc"><b>חלק א · מושגים והגדרות:</b> <a href="#notation-ch">1. סימונים ומוסכמות</a> · <a href="#rv-ch">2. משתנה אקראי</a> · <a href="#vec-ch">3. זוגות משתנים ווקטורים</a> · <a href="#cexp-ch">4. תוחלת מותנית</a> · <a href="#gauss-ch">5. וקטור גאוסי</a> · <a href="#est-ch">6. משערכים</a> · <a href="#proc-ch">7. תהליך אקראי וסטציונריות</a> · <a href="#lti-ch">8. ספקטרום ומערכות LTI</a> · <a href="#spec-ch">9. תהליכים מיוחדים: רעש לבן, וינר, פואסון, מרקוב</a> · <a href="#filt-ch">10. סינון וגילוי</a><br><b>חלק ב · שיטות:</b> <a href="#start-ch">11. לכל שאלה</a> · <a href="#find-ch">12. למצוא פילוג, מומנט או מטריצה</a> · <a href="#prove-ch">13. להוכיח או להפריך תכונה</a> · <a href="#calc-ch">14. חישובים בתהליכים</a> · <a href="#mest-ch">15. לבנות משערך או מסנן</a><br><b>חלק ג · אקסטרה:</b> <a href="#tab-ch">16. טבלאות ואינטגרלים</a> · <a href="#ex-ch">17. דוגמאות מוכרות</a> · <a href="#ext-ch">18. תוצאות שלא נלמדו</a></div>
+
+<div class="part pa">חלק א · מושגים והגדרות</div>
+<h2 id="notation-ch" class="pa"><span class="num">1.</span> סימונים ומוסכמות</h2>
+<div class="cols">
+<div class="card" id="notation"><h4>קיצורים וסימונים</h4>
+<ul class="b"><li><b>WSS</b> = סמ"ר · <b>SSS</b> = סטציונרי במובן הצר · <b>JWSS</b> = סמ"ר במשותף · <b>GWN</b> = רעש לבן גאוסי · <b>PSD</b> = צפיפות הספק ספקטרלית (אצל מטריצה: חיובית למחצה, $M\succeq0$) · <b>MMSE</b> = שגיאה ריבועית ממוצעת מינימלית.</li><li><b>שווה פילוג</b> ($F_{X_n}$ לא תלוי ב־$n$) ≠ פילוג אחיד.</li><li><b>i.i.d</b> = <b>בלתי תלויים</b> (כל אוסף סופי, לא רק זוגות) <b>ושווי פילוג</b>: $F_{X_1,\dots,X_n}(x_1,\dots,x_n)=\prod_iF_X(x_i)$. מה זה נותן:
+<ul class="b">
+<li>לכולם אותם $\mu,\sigma^2,\Phi_X$, אבל הערכים עצמם בדרך כלל שונים.</li>
+<li>מכפלה: $E\big[\prod_{i=1}^nX_i\big]=\mu^n$. סכום: $E[S_n]=n\mu$, $\mathrm{Var}S_n=n\sigma^2$, $\Phi_{S_n}=\Phi_X^n$.</li>
+<li>איבר חדש ב"ת בכל העבר ובכל פונקציה שלו.<div class="why">"$X_n$ ב"ת ב־$X_1,\dots,X_{n-1}$ (i.i.d), ולכן גם בכל פונקציה שלהם"</div></li>
+<li>כתהליך: SSS ומרקובי הומוגני.</li>
+</ul></li></ul>
+</div>
+<div class="card key" id="conv"><h4>שתי מוסכמות שצריך לבדוק בכל שאלה</h4>
+<ul class="b"><li><b>קורלציה מצטלבת:</b> בהרצאות 5, 8: $R_{xy}(\tau)=E[x_ty_{t+\tau}]$, ולכן $S_{xy}=HS_x$. בתרגולים ובהרצאה 7: $R_{XY}(\tau)=E[X(t+\tau)Y(t)]$, ולכן $S_{XY}=S_XH^*$, $S_{YX}=S_XH$. בכל מקרה $S_Y=|H|^2S_X$, $\mu_Y=\mu_XH(0)$.</li><li><b>נרמול רעש לבן:</b> $R_N=\frac{N_0}2\delta$ או $R_N=N_0\delta$ — לבדוק בשאלה, ולהציב $K$ המתאים בכל נוסחה (בתיבות <a class="ref" href="#white"></a>, <a class="ref" href="#nint"></a> כתוב עם $K$).</li></ul>
+</div>
+</div>
+
+<h2 id="rv-ch" class="pa"><span class="num">2.</span> משתנה אקראי</h2>
+<div class="cols">
+<div class="card" id="prob"><h4>מרחב הסתברות וכללי חישוב</h4>
+<ul class="b"><li><b>מרחב:</b> $(\Omega,\mathcal F,P)$. σ־אלגברה: $\emptyset\in\mathcal F$, סגורה למשלים ולאיחוד בן־מנייה.</li><li><b>אקסיומות:</b> $P(\Omega)=1$, $P(\bigcup A_i)=\sum P(A_i)$<div class="req">המאורעות $A_i$ זרים בזוגות</div></li><li><b>איחוד ומשלים:</b> $P(A\cup B)=P(A)+P(B)-P(A\cap B)$, $P(A^c)=1-P(A)$.</li><li><b>מותנית:</b> $P(A|B)=\frac{P(A\cap B)}{P(B)}$. <b>שרשרת:</b> $P(A_1\cap\dots\cap A_n)=P(A_1)P(A_2|A_1)\cdots$</li><li><b>הסתברות שלמה:</b> $P(B)=\sum_iP(B|A_i)P(A_i)$; רציף: $\int P(B|\theta=a)f_\theta(a)\,da$.<div class="req">$\{A_i\}$ חלוקה של $\Omega$ (זרים, ואיחודם $\Omega$)</div></li><li><b>בייס:</b> $P(A_i|B)=\dfrac{P(B|A_i)P(A_i)}{\sum_jP(B|A_j)P(A_j)}$<div class="req">$\{A_j\}$ חלוקה של $\Omega$</div></li></ul>
+</div>
+<div class="card" id="rv"><h4>פילוג, צפיפות ופונקציה של מ"א</h4>
+<ul class="b"><li><b>CDF:</b> $F_X(a)=P(X\le a)$ — לא יורדת, רציפה מימין, $F(-\infty)=0$, $F(\infty)=1$.</li><li><b>נקודתי:</b> $P(X=x)=F(x)-F(x^-)$ (גובה הקפיצה); $P(X>x)=1-F(x)$.</li><li><b>PDF:</b> $f=F'\ge0$, $\int f=1$, $P(x_1\lt X\le x_2)=\int_{x_1}^{x_2}f$. $f$ אינה הסתברות.</li><li><b>★ $Y=g(X)$:</b> $\displaystyle f_Y(y)=\sum_{\hat x:\,g(\hat x)=y}\frac{f_X(\hat x)}{|g'(\hat x)|}$<div class="req">$X$ רציף, $g'(\hat x)\neq0$ בכל השורשים</div>לפעמים קל יותר דרך $F_Y(y)=P(g(X)\le y)$ (תיבה <a class="ref" href="#cdf"></a>).</li></ul>
+</div>
+<div class="card key" id="exp"><h4>תוחלת ושונות</h4>
+<ul class="b"><li><b>תוחלת:</b> $E[X]=\sum\alpha_iP(X=\alpha_i)$ או $\int xf_X(x)dx$. <b>של פונקציה:</b> $E[g(X)]=\int g(x)f_X(x)dx$ (בלי הצפיפות של $g(X)$).</li><li><b>ליניאריות ומונוטוניות:</b> $E[aX+b]=aE[X]+b$; $X\le Y\Rightarrow EX\le EY$.</li><li><b>אינדיקטור:</b> $E[\mathbb 1_A]=P(A)$, $\mathrm{Var}(\mathbb 1_A)=P(A)(1-P(A))$.</li><li><b>שונות:</b> $\mathrm{Var}X=E[X^2]-(EX)^2\ge0$, $\mathrm{Var}(aX+b)=a^2\mathrm{Var}X$.</li><li><b>סכום:</b> $\mathrm{Var}(X+Y)=\mathrm{Var}X+\mathrm{Var}Y+2\mathrm{cov}(X,Y)$ — איבר ה־cov נעלם כשחסרי קורלציה.</li><li><b>קבוע אופטימלי:</b> $\arg\min_aE[(X-a)^2]=E[X]$, והמינימום $\mathrm{Var}(X)$.</li></ul>
+</div>
+<div class="card" id="phi"><h4>יוצרת מומנטים ופונקציה אופיינית</h4>
+<ul class="b"><li><b>יוצרת מומנטים:</b> $M_X(t)=E[e^{tX}]$, $E[X^n]=M_X^{(n)}(0)$ (לא תמיד קיימת).</li><li><b>★ פונקציה אופיינית:</b> $\Phi_X(\alpha)=E[e^{i\alpha X}]$ — תמיד קיימת, $|\Phi|\le1$, $\Phi(0)=1$, ומזהה את הפילוג.</li><li><b>מומנטים:</b> $E[X^k]=\frac1{i^k}\Phi_X^{(k)}(0)$. $X$ סימטרי ⟸ $\Phi$ ממשית וזוגית.</li><li><b>אפיני:</b> $\Phi_{aX+b}(\omega)=e^{j\omega b}\Phi_X(a\omega)$ (בתרגול $j$ במקום $i$).</li><li><b>היפוך:</b> $f_X(x)=\frac1{2\pi}\int\Phi_X(\omega)e^{-j\omega x}d\omega$.</li><li><b>וקטור:</b> $\Phi_{\underline X}(\underline v)=E[e^{i\underline v^T\underline X}]$; $E[X_iX_j]=\frac1{i^2}\partial^2_{v_iv_j}\Phi|_0$; $\underline Y=A\underline X\Rightarrow\Phi_{\underline Y}(\underline v)=\Phi_{\underline X}(A^T\underline v)$.</li></ul>
+</div>
+<div class="card" id="ineq"><h4>אי־שוויונות</h4>
+<ul class="b"><li><b>ינסן:</b> $E[f(X)]\ge f(E[X])$, למשל $E[X^2]\ge(EX)^2$.<div class="req">$f$ קמורה (לקעורה — הפוך)</div></li><li><b>משפט כללי:</b> $E[g(|X|)]\ge g(\varepsilon)P(|X|>\varepsilon)$ — כל השאר מקרים פרטיים.<div class="req">$g\ge0$ ועולה, $\varepsilon>0$</div></li><li><b>מרקוב:</b> $P(|X|>\varepsilon)\le\frac{E|X|}{\varepsilon}$.</li><li><b>צ'בישב:</b> $P(|X-EX|>\varepsilon)\le\frac{\mathrm{Var}X}{\varepsilon^2}$; גם $P(|X|>\varepsilon)\le\frac{E[X^2]}{\varepsilon^2}$.</li>
+<li><b>אקספוננציאלי (צ'רנוף):</b> $P(X\ge\varepsilon)\le E[e^{aX}]e^{-a\varepsilon}$, וממזערים את המעריך על $a$. מקור: $\mathbb 1\{X\ge\varepsilon\}\le e^{a(X-\varepsilon)}$. חישוב: $E[e^{aX}]=\Phi_X(-ja)$; לגאוסי $e^{a\mu+a^2\sigma^2/2}$.<div class="req">$a\ge0$</div></li>
+<li><b>★ קושי־שוורץ:</b> $(E[UV])^2\le E[U^2]E[V^2]$, שוויון ⟺ $V=cU$. משמש להוכחת $|R(\tau)|\le R(0)$ ומחזוריות $R$.</li><li><b>חסם איחוד:</b> $P(\bigcup A_i)\le\sum P(A_i)$ — למשל להראות שמאורע "רע" באחד מ־$1/\Delta$ קטעים זניח.</li></ul>
+</div>
+</div>
+
+<h2 id="vec-ch" class="pa"><span class="num">3.</span> זוגות משתנים ווקטורים</h2>
+<div class="cols">
+<div class="card" id="joint"><h4>פילוג משותף ושולי</h4>
+<ul class="b"><li><b>משותף:</b> $F_{X,Y}(\alpha,\beta)=P(X\le\alpha,Y\le\beta)$, $f_{X,Y}=\partial^2_{\alpha\beta}F$, $P((X,Y)\in D)=\iint_Df$.</li><li><b>שולי:</b> $F_X(x)=F_{X,Y}(x,\infty)$, $f_X=\int f_{X,Y}\,dy$.</li><li><b>★ טרנספורמציה דו־ממדית:</b> $\displaystyle f_{Z,W}(z,w)=\sum\frac{f_{X,Y}(x,y)}{|J(x,y)|},\ J=\det\begin{pmatrix}g_x&g_y\\h_x&h_y\end{pmatrix}$<div class="req">סכום על כל הפתרונות של $g(x,y)=z,\ h(x,y)=w$, עם $J\neq0$</div>לפעמים מוסיפים משתנה עזר $W=X$.</li><li><b>max / min:</b> $F_{\max}=F_X^N$, $f_{\max}=NF_X^{N-1}f_X$; $F_{\min}=1-(1-F_X)^N$, $f_{\min}=N(1-F_X)^{N-1}f_X$. מקור: $\{\max\le a\}=\bigcap\{X_i\le a\}$, $\{\min>a\}=\bigcap\{X_i>a\}$, ואז אי־תלות.<div class="req">$X_1,\dots,X_N$ i.i.d</div></li></ul>
+</div>
+<div class="card key" id="ind"><h4>בלתי תלויים, חסרי קורלציה, אורתוגונליים</h4>
+<p><b>הגדרה:</b> $F_{X_1..X_n}=\prod F_{X_i}$; שקול: $f=\prod f_{X_i}$ (בבדיד $P=\prod P$), $\Phi=\prod\Phi_{X_i}$, $E[\prod g_i(X_i)]=\prod E[g_i(X_i)]$. מאורעות: $P(\bigcap_{i\in S}A_i)=\prod_{i\in S}P(A_i)$ לכל תת־קבוצה $S$. תהליכים: כל מסרק סופי של האחד ב"ת בכל מסרק של השני.</p>
+<ul class="b"><li><b>קווריאנס:</b> $\mathrm{cov}(X,Y)=E[XY]-E[X]E[Y]$; <b>מתאם:</b> $\rho=\frac{\mathrm{cov}}{\sigma_X\sigma_Y}$, $|\rho|\le1$, ו־$|\rho|=1$ ⟺ קשר ליניארי מדויק.</li><li><b>חסרי קורלציה:</b> $\mathrm{cov}(X,Y)=0$. עם תוחלת 0 — זהה לאורתוגונליים.</li><li><b>אורתוגונליים:</b> $E[XY]=0$ (לתהליכים: $R_{XY}(t,s)=0\ \forall t,s$).</li><li><b>בלתי תלויים</b> גורר חסרי קורלציה, תמיד. ההפך — רק לגאוסיים במשותף.</li>
+<li><b>מה אי־תלות נותנת:</b> $E[g(X)h(Y)]=E[g]E[h]$ (בפרט $E[XY]=E[X]E[Y]$), $E[X|Y]=E[X]$, $\mathrm{Var}(\sum X_i)=\sum\mathrm{Var}X_i$, $\Phi_{X+Y}=\Phi_X\Phi_Y$, $f_{X+Y}=f_X*f_Y$.<div class="why">"$X_i$ ב"ת, ולכן השונויות מתחברות" (לשונות מספיק חסרי קורלציה); "ב"ת, ולכן התוחלת מתפרקת למכפלה"</div></li>
+<li class="warn"><b>מתי מותר לפרק:</b> $E[UV]=E[U]E[V]$ רק כש־$U\perp V$. $E[\sin(a+\theta)\cos(b+\theta)]$ — אותו $\theta$, <b>אסור</b>. מפרקים רק את הגורמים הב"ת: $E[N_1N_2g(\theta)]=E[N_1]E[N_2]E[g(\theta)]$.</li><li><b>למה $|\rho|\le1$:</b> $\mathrm{Var}\big(\frac X{\sigma_X}\pm\frac Y{\sigma_Y}\big)=2\pm2\rho\ge0$ ⟸ $|\rho|\le1$; שוויון ⟺ קשר ליניארי.</li></ul>
+<p class="note">איך מוכיחים אי־תלות: תיבה <a class="ref" href="#pind"></a>. דוגמאות נגדיות: תיבה <a class="ref" href="#counter"></a>.</p>
+</div>
+<div class="card key" id="vec"><h4>וקטור אקראי ומטריצות R ו־C</h4>
+$$\begin{gathered}R=E[\underline X\underline X^T],\qquad R_{ij}=E[X_iX_j]\\C=E[(\underline X-\underline\mu)(\underline X-\underline\mu)^T]=R-\underline\mu\underline\mu^T,\qquad C_{ij}=\mathrm{cov}(X_i,X_j)\end{gathered}$$
+<ul class="b">
+<li><b>תוחלת:</b> רכיב־רכיב. $R$ ו־$C$ סימטריות; על האלכסון של $C$ השונויות.</li>
+<li class="warn"><b>סימון:</b> בנוסחאות הבאות ובווקטור גאוסי, $R_X$ או $\Sigma_X$ היא מטריצת ה<b>קווריאנס</b> $C$, ו־$M=E[\underline X\underline X^T]$ היא האוטוקורלציה.</li>
+<li><b>★ אפיני $\underline Y=A\underline X+\underline b$:</b> $E\underline Y=AE\underline X+\underline b$, $R_Y=AR_XA^T$, $\mathrm{cov}(\underline X,\underline Y)=R_XA^T$ (כל פילוג; $\underline b$ לא משפיע).</li><li><b>מומנטים של $\underline Y$:</b> $E[\underline Y\underline Y^T]=AMA^T+AE\underline X\underline b^T+\underline bE\underline X^TA^T+\underline b\underline b^T$.</li><li><b>אי־תלות ליניארית:</b> $E(\sum a_iX_i)^2=\underline a^TM\underline a>0\ \forall\underline a\neq0$ ⟺ $M$ הפיכה.<div class="req">תוחלות 0</div></li>
+<li><b>הגדרה:</b> $M$ סימטרית היא PSD ($M\succeq0$) אם $\underline a^TM\underline a\ge0$ <b>לכל</b> וקטור $\underline a$. PD ($M\succ0$): $>0$ לכל $\underline a\neq\underline0$, ואז $M$ הפיכה.<br>כל מטריצת קווריאנס או אוטוקורלציה היא PSD. הוכחות והפרכות: תיבה <a class="ref" href="#ppsd"></a>.</li>
+</ul>
+</div>
+</div>
+
+<h2 id="cexp-ch" class="pa"><span class="num">4.</span> תוחלת מותנית</h2>
+<div class="cols">
+<div class="card" id="cprob"><h4>הסתברות וצפיפות מותנות</h4>
+<ul class="b"><li><b>מותנה במאורע:</b> $F_X(x|M)=\frac{P(\{X\le x\}\cap M)}{P(M)}$ — פילוג לכל דבר.</li><li><b>במשתנה רציף:</b> $P(A|X=\beta)=\lim_{\varepsilon\to0}P(A|\beta\le X\le\beta+\varepsilon)$.</li><li><b>צפיפות מותנית:</b> $f_{Y|X}(y|x)=\frac{f_{X,Y}(x,y)}{f_X(x)}$. בווקטור גאוסי כל המותנים גאוסיים.</li><li><b>בייס לצפיפויות:</b> $f_{X|Y}(x|y)=\frac{f_{Y|X}(y|x)f_X(x)}{f_Y(y)}$; מעורב ($Y$ בדיד): $P(Y=\beta|X=\alpha)=\frac{f_{X|Y}(\alpha|\beta)P(Y=\beta)}{f_X(\alpha)}$.</li></ul>
+</div>
+<div class="card key" id="cexp"><h4>תוחלת מותנית — כללי חישוב</h4>
+<ul class="b"><li><b>הגדרה:</b> $E[X|Y=y]=\int xf_{X|Y}(x|y)dx=\frac{\int xf_X(x)f_{Y|X}(y|x)dx}{\int f_X(x)f_{Y|X}(y|x)dx}$; $E[X|Y]=g(Y)$ הוא מ"א. בדיד: $\sum_ig(x_i)P(X=x_i|Y=\beta)$.</li><li><b>ליניאריות</b> (רק לפני הקו!): $E[\alpha X_1+\beta X_2|Y]=\alpha E[X_1|Y]+\beta E[X_2|Y]$.</li><li><b>הוצאת הידוע:</b> $E[h(Y)g(X,Y)|Y]=h(Y)E[g(X,Y)|Y]$, $E[g(Y)|Y]=g(Y)$.<div class="why">"$h(Y)$ ידוע בהינתן $Y$, ולכן יוצא מהתוחלת"; "לפי החלקה $E[E[X|Y]]=E[X]$"; "$X\perp Y$, ולכן $E[X|Y]=E[X]$"</div></li><li><b>החלקה:</b> $E[E[X|Y]]=E[X]$; מורחבת: $E[X|Y]=E[E[X|Y,Z]|Y]$ (הגסה מנצחת).</li><li><b>אי־תלות:</b> $X\perp Y\Rightarrow E[X|Y]=E[X]$ — ההפך <b>לא</b> נכון (תיבה <a class="ref" href="#counter"></a>).</li>
+<li><b>שונות מותנית:</b> $\mathrm{Var}(X|Y)=E[X^2|Y]-(E[X|Y])^2$; שונות שלמה: $\mathrm{Var}X=E[\mathrm{Var}(X|Y)]+\mathrm{Var}(E[X|Y])$.</li>
+<li><b>פונקציה הפיכה:</b> $h(Y)=h(g^{-1}(g(Y)))$ — $Y$ ו־$g(Y)$ נושאים אותו מידע.</li><li class="warn">$E[X|Y_1,Y_2]\neq E[X|Y_1]+E[X|Y_2]$, וגם $E[X|Y_1+Y_2]\neq E[X|Y_1]+E[X|Y_2]$.</li></ul>
+</div>
+</div>
+
+<h2 id="gauss-ch" class="pa"><span class="num">5.</span> וקטור גאוסי</h2>
+<div class="cols">
+<div class="card key" id="gvec"><h4>וקטור גאוסי = גאוסיים במשותף</h4>
+<p><b>הגדרה:</b> $X_1,\dots,X_n$ גאוסיים במשותף ⟺ הווקטור $(X_1,\dots,X_n)$ גאוסי. כל אחד מאלה שקול (מספיק להראות אחד):</p>
+<ol class="s"><li>$\sum_ia_iX_i$ גאוסי לכל $a_1,\dots,a_n$ דטרמיניסטיים (קבוע, $\sigma=0$, נחשב גאוסי).</li>
+<li>$\underline X=A\underline Z+\underline b$ עם $\underline Z$ גאוסיים ב"ת (למשל i.i.d $N(0,1)$). בפרט: רכיבים ב"ת $X_i\sim N(\mu_i,\sigma_i^2)$ ⟸ וקטור גאוסי.</li>
+<li>$\Phi_{\underline X}(\underline v)=e^{i\underline v^T\underline\mu-\frac12\underline v^TC\underline v}$, כלומר התוחלת והקווריאנס קובעים את כל הפילוג.</li>
+</ol>
+<ul class="b"><li><b>צפיפות:</b> $f(\underline x)=\frac{1}{\sqrt{(2\pi)^n|R_X|}}e^{-\frac12(\underline x-\underline m)^TR_X^{-1}(\underline x-\underline m)}$<div class="req">$R_X$ הפיכה</div></li><li><b>סקלרי:</b> $\Phi_X(v)=e^{-\frac{\sigma^2v^2}2+i\mu v}$; $\sigma=0$ (קבוע) גם גאוסי.</li><li><b>גאוסי מנוון:</b> שונות 0 ⟸ קבוע בהסתברות 1 (למשל מסנן שחותך את כל הספקטרום ⟸ $Y\equiv0$).</li></ul>
+<p>לשתי קבוצות או לשני תהליכים: הווקטור המשורשר של <b>כל</b> הדגימות משניהם גאוסי.</p>
+<p class="warn">לא מספיק שכל רכיב גאוסי. איך מוכיחים ומפריכים: תיבות <a class="ref" href="#pgauss"></a>, <a class="ref" href="#ngauss"></a>.</p>
+</div>
+<div class="card key" id="gprop"><h4>תכונות של וקטור גאוסי</h4>
+<ul class="b"><li><b>אפיני:</b> $A\underline X+\underline b$ גאוסי, וגם $(\underline X,A\underline X+\underline b)$ גאוסיים במשותף.<div class="req">$\underline X$ וקטור גאוסי</div><div class="why">"$\underline Y=A\underline X+\underline b$ מעבר ליניארי של וקטור גאוסי, ולכן גאוסי עם $E\underline Y=AE\underline X+\underline b$, $\Sigma_Y=A\Sigma_XA^T$"; לרכיבים: "$W_i$ ב"ת וגאוסיים, ולכן וקטור גאוסי"</div><p class="note"><b>מקור:</b> הרצאה 3. <b>מתי:</b> כשהווקטור החדש הוא מטריצה קבועה כפול וקטור שכבר ידוע שהוא גאוסי, ועוד קבוע. למשל אות ידוע ועוד רעש גאוסי ($\underline Y=I\underline N+\underline s$), או התמרה $A\underline Y$. הוספת קבוע מזיזה רק את התוחלת.</p></li><li><b>חסרי קורלציה ⟸ ב"ת:</b> $R_X$ אלכסונית ⟸ $X_i$ בלתי תלויים.<div class="req">$\underline X$ <b>וקטור</b> גאוסי (גאוסיים במשותף), לא רק כל רכיב גאוסי</div><div class="why">"גאוסיים במשותף וחסרי קורלציה, ולכן ב"ת"</div></li>
+<li><b>התניה:</b> $\underline X|\underline Y$ גאוסי, התוחלת ליניארית והשונות קבועה: תיבה <a class="ref" href="#gest"></a>.</li>
+<li><b>גבוהים:</b> $E[X^n]=1\cdot3\cdots(n-1)\sigma^n$ ($n$ זוגי), 0 ($n$ אי־זוגי); $E[X^4]=3\sigma^4$; $E|X|=\sigma\sqrt{2/\pi}$.<div class="req">תוחלת 0</div></li><li><b>איסרליס:</b> $E[XYZW]=E[XY]E[ZW]+E[XZ]E[YW]+E[XW]E[YZ]$.<div class="req">גאוסיים במשותף, תוחלת 0</div></li></ul>
+</div>
+</div>
+
+<h2 id="est-ch" class="pa"><span class="num">6.</span> משערכים</h2>
+<div class="cols">
+<div class="card key" id="mmse"><h4>משערך MMSE</h4>
+<ul class="b"><li><b>מושגים:</b> $\hat X=g(\underline Y)$, $e=X-\hat X$, $\mathrm{MSE}=E[e^2]$. חסר הטיה: $E[\hat X]=E[X]$, ואז $\mathrm{MSE}=\mathrm{Var}(e)$.</li><li><b>האופטימלי:</b> $\hat X=\arg\min_fE[(X-f(\underline Y))^2]=E[X|\underline Y]$ — יחיד, תמיד חסר הטיה.</li>
+<li><b>עקרון האורתוגונליות:</b> $\hat X=E[X|\underline Y]\iff E[(X-\hat X)g(\underline Y)]=0$ לכל $g$ (הוצאת הידוע + החלקה). מספיקה $g$ אחת עם $\neq0$ כדי להראות שהמשערך לא אופטימלי.<div class="req">$\hat X$ עצמו פונקציה של $\underline Y$</div><div class="why">"לפי עקרון האורתוגונליות, השגיאה $X-\hat X$ ניצבת לכל פונקציה של $\underline Y$" — לכתוב מה ניצב למה, אחרת "מה המשמעות?" = 2 נק'</div></li>
+<li><b>פיתגורס:</b> $E[(X-\tilde X)^2]=E[(X-\hat X)^2]+E[(\hat X-\tilde X)^2]$ לכל $\tilde X(\underline Y)$.</li>
+<li><b>השגיאה:</b> $E[(X-E[X|Y])^2]=E[X^2]-E[(E[X|Y])^2]=E[\mathrm{Var}(X|Y)]$ (לא לשכוח את הריבוע ב־$E[\hat X^2]$).</li>
+</ul>
+</div>
+<div class="card key" id="lin"><h4>המשערך הליניארי האופטימלי (כל פילוג)</h4>
+$$\begin{gathered}\hat X_{\rm lin}=E[X]+\frac{\mathrm{cov}(X,Y)}{\mathrm{Var}(Y)}(Y-E[Y])\\\mathrm{MSE}=\mathrm{Var}X-\frac{\mathrm{cov}^2}{\mathrm{Var}Y}=\mathrm{Var}X(1-\rho^2)\end{gathered}$$<div class="req">$\mathrm{Var}(Y)>0$ (אם $Y$ קבוע: $\hat X=E[X]$)</div>$$\begin{gathered}\hat{\underline X}_{\rm lin}=E\underline X+\Sigma_{XY}\Sigma_{YY}^{-1}(\underline Y-E\underline Y)\\E[ee^T]=\Sigma_{XX}-\Sigma_{XY}\Sigma_{YY}^{-1}\Sigma_{YX}\end{gathered}$$<div class="req">$\Sigma_{YY}$ הפיכה (אחרת — להשמיט מדידות מיותרות). לא נדרשת גאוסיות</div>
+<ul class="b"><li><b>תוחלת 0:</b> $\hat X=E[X\underline Y^T](E[\underline Y\underline Y^T])^{-1}\underline Y$; סקלרי $\frac{E[XY]}{E[Y^2]}Y$, למשל $Y=X+N$: $\frac{\sigma_X^2}{\sigma_X^2+\sigma_N^2}Y$.</li><li><b>אורתוגונליות ליניארית:</b> אופטימלי ⟺ $E[(X-\hat X)Y_i]=0\ \forall i$ ו־$E[X-\hat X]=0$; וקטורי: $E[(\underline X-\hat{\underline X})(A\underline Y+\underline b)^T]=0$.<div class="why">"המשערך הליניארי האופטימלי: $\hat X=EX+\Sigma_{XY}\Sigma_Y^{-1}(Y-EY)$; השגיאה ניצבת לכל $Y_i$ ולקבוע". נימוק ממרקוביות או מ־$E[X|Y]$ לא חל כאן</div></li><li><b>שגיאה דרך ניצבות:</b> $E[(\underline X-\hat{\underline X})\underline X^T]=E[ee^T]$.</li><li><b>MSE כולל</b> = עקבת מטריצת השגיאה. $\mathrm{cov}=0$ ⟸ $\hat X_{\rm lin}=E[X]$ גם כשתלויים.</li></ul>
+</div>
+<div class="card key" id="gest"><h4>גאוסיים במשותף: התניה ומשערך</h4>
+<p><b>המותנה גאוסי, והמשערך הליניארי הוא גם האופטימלי:</b></p>
+$$\begin{gathered}X|Y=\beta\ \sim\ N\Big(\mu_X+\frac{\mathrm{cov}(X,Y)}{\sigma_Y^2}(\beta-\mu_Y),\ \sigma_X^2(1-\rho^2)\Big)\\\underline X|\underline Y\ \sim\ N\big(\hat{\underline X}_{\rm lin},\ \Sigma_{X|Y}\big),\qquad E[\underline X|\underline Y]=\hat{\underline X}_{\rm lin},\quad\Sigma_{X|Y}=E[ee^T]\end{gathered}$$
+<div class="req">$(\underline X,\underline Y)$ גאוסיים במשותף, $\Sigma_Y$ הפיכה</div>
+<p>$\hat{\underline X}_{\rm lin}$ ו־$E[ee^T]$ — הנוסחאות מתיבה <a class="ref" href="#lin"></a>. השונות המותנית לא תלויה בערך $\beta$ שנמדד.</p>
+<div class="why">"$(X,Y)$ גאוסיים במשותף, ולכן $E[X|Y]$ אפיני ושווה למשערך הליניארי, והמותנה גאוסי"</div>
+</div>
+<div class="card" id="order"><h4>סדר בין שגיאות</h4>
+<ul class="b"><li><b>סדר:</b> $\mathrm{MSE}(E[X|\underline Y])\le\mathrm{MSE}(\hat X_{\rm lin})\le\mathrm{MSE}(E[X])=\mathrm{Var}X$. כל משערך <b>במחלקה</b> חוסם מלמעלה את האופטימלי שלה.</li><li><b>דחיסת מדידות:</b> $Z=f(\underline Y)$ ⟸ $\mathrm{MSE}(\hat X(\underline Y))\le\mathrm{MSE}(\hat X(Z))$ (בליניארי: $Z=\underline a^T\underline Y$).</li></ul><p class="note">גאומטרית: ליניארי = היטל על $\mathrm{span}\{1,Y_i\}$; $E[X|Y]$ = היטל על כל הפונקציות של $Y$. מדידה חסרת קורלציה (למשל $Y^2$ עם $Y$ סימטרי) — הליניארי מחמיץ הכול; לא ליניארי יכול להגיע ל־0.</p>
+</div>
+</div>
+
+<h2 id="proc-ch" class="pa"><span class="num">7.</span> תהליך אקראי וסטציונריות</h2>
+<div class="cols">
+<div class="card" id="pdef"><h4>הגדרות בסיס</h4>
+<ul class="b"><li><b>תהליך:</b> $X:\mathbb Z\times\Omega\to\mathbb R$ או $\mathbb R\times\Omega\to\mathbb R$. $\omega$ קבוע — פונקציית מדגם; $t$ קבוע — מ"א.</li><li><b>חוק הפילוג:</b> כל הפילוגים $F_{X_{n_1},\dots,X_{n_k}}$ של מסרקים סופיים, קונסיסטנטיים ($\alpha_k=\infty$ מוחק רכיב).</li><li><b>תוחלת ואוטוקורלציה:</b> $\mu_x(t)=E[x(t)]$, $R_x(t_1,t_2)=E[x(t_1)x(t_2)]$, $C_x=R_x-\mu_x(t_1)\mu_x(t_2)$. מספיק פילוג מסדר 1 ו־2.</li><li><b>קורלציה מצטלבת:</b> $R_{XY}(t,s)=E[X(t)Y(s)]$. תהליכים ב"ת ⟸ $R_{XY}=\mu_X(t)\mu_Y(s)$.</li><li><b>ב"ת:</b> $R_{X+aY}=R_X+a^2R_Y+2a\mu_X\mu_Y$, $R_{X\cdot Y}=R_XR_Y$, <span class="ext"></span> $R_{X+aY,\,X\cdot Y}=\mu_YR_X+a\mu_XR_Y$.<div class="req">$X\perp Y$, כל אחד WSS</div></li></ul>
+</div>
+<div class="card key" id="wss"><h4>SSS, WSS ו־JWSS</h4>
+<ul class="b"><li><b>SSS:</b> $F_{X_{n_1},\dots,X_{n_k}}=F_{X_{n_1+m},\dots,X_{n_k+m}}$ לכל מסרק ולכל הזזה $m$.</li><li><b>WSS:</b> $\mu_x(t)=\mu$ קבוע <b>וגם</b> $R_x(t_1,t_2)=R_x(t_1-t_2)$. SSS (עם מומנט שני סופי) ⟸ WSS; ההפך לא.<div class="why">"$\mu$ קבוע ו־$R(t,t+\tau)$ תלוי רק ב־$\tau$, ולכן WSS"; "גאוסי ו־WSS, ולכן SSS". לשלילה: ערך אחד של $t$ שבו זה תלוי ב־$t$</div></li><li><b>סימון:</b> $R_x(\tau)=E[x(t+\tau)x(t)]$ — פונקציה של $\tau$ (של מ"א בודד: מספר $E[X^2]$).</li><li><b>תכונות:</b> $R_x(\tau)=R_x(-\tau)$, $R_x(0)=E[x^2]\ge0$, $|R_x(\tau)|\le R_x(0)$.</li><li><b>JWSS:</b> $R_{XY}(t,s)=R_{XY}(t-s)$.<div class="req">בנוסף $X$ ו־$Y$ כל אחד WSS</div></li><li><b>תכונות $R_{XY}$:</b> $R_{XY}(\tau)=R_{YX}(-\tau)$, $R_{XY}^2(\tau)\le R_X(0)R_Y(0)$; <b>לא</b> בהכרח זוגית או מקסימלית ב־0.</li>
+<li><b>זהות ההפרש:</b> $E\big[(x(t+\tau)\mp x(t))^2\big]=2R_x(0)\mp2R_x(\tau)$. שימוש למחזוריות: תיבה <a class="ref" href="#xproc"></a>.<div class="req">$x$ WSS</div></li>
+</ul>
+</div>
+<div class="card key" id="gproc"><h4>תהליך גאוסי</h4>
+<ul class="b"><li><b>הגדרה:</b> $(X_{t_1},\dots,X_{t_n})$ וקטור גאוסי לכל מסרק ⟺ כל ק"ל סופית גאוסית. בפרט כל דגימה גאוסית.</li><li><b>$\mu,R$ קובעים הכול:</b> $E[Y_i]=\mu_x(t_i)$, $E[Y_iY_j]=R_x(t_i,t_j)$.</li><li><b>תהליך גאוסי שהוא WSS הוא גם SSS.</b> הכיוון ההפוך, SSS גורר WSS, נכון לכל תהליך עם מומנט שני סופי, גם בלי גאוסיות.</li><li><b>גאוסיים במשותף:</b> $(X_{t_1..t_n},Y_{s_1..s_m})$ וקטור גאוסי. אם בנוסף הם JWSS, אז הם סטציונריים במשותף <b>במובן הצר</b> (JSSS): כל הפילוג המשותף לא משתנה בהזזה, לא רק התוחלות והקורלציות.</li><li><b>מערכת ליניארית:</b> $Y_t=\int h(t,s)x(s)ds$ גאוסי, ו־$(x,Y)$ גאוסיים במשותף (כולל דגימה $Y(nT)$).<div class="req">$x$ גאוסי</div></li><li><b>ק"ל של תהליכים ב"ת:</b> $\sum_i(a_iN_1[n_i]+b_iN_2[n_i])$ גאוסי.<div class="req">$N_1,N_2$ גאוסיים; מקדמים $a_i,b_i$ דטרמיניסטיים</div></li></ul>
+</div>
+</div>
+
+<h2 id="lti-ch" class="pa"><span class="num">8.</span> ספקטרום ומערכות LTI</h2>
+<div class="cols">
+<div class="card key" id="psd"><h4>צפיפות הספק ספקטרלית (PSD)</h4>
+<ul class="b"><li><b>הגדרה:</b> $S_x(f)=\int R_x(\tau)e^{-j2\pi f\tau}d\tau$ — ממשית, זוגית, $\ge0$.<div class="req">$x$ WSS (אחרת אין $S_x$). להוכחת קיום: להראות WSS ולתת ביטוי</div></li><li><b>הספק:</b> $E[x^2]=R_x(0)=\int S_x(f)df$ (בלי $\frac1{2\pi}$ בתדר $f$).</li><li><b>מצטלב:</b> $S_{XY}=\mathcal F\{R_{XY}\}$, $S_{XY}=S_{YX}^*$, לא בהכרח ממשי.<div class="req">JWSS</div></li><li><b>סכום חסרי קורלציה:</b> $S_{x_1+x_2}=S_{x_1}+S_{x_2}$ (אחרת איברים מצטלבים).<div class="req">$x_1,x_2$ WSS, ולפחות אחד בתוחלת 0</div></li><li><b>דגימה:</b> $Y[n]=Y(nT)$: $\mu$ זהה, $R_{Y[\cdot]}[k]=R_Y(kT)$; גאוסי נשאר גאוסי.<div class="req">$Y$ WSS</div></li><li><b>קיטוע:</b> $E[|\hat x_T(f)|^2/2T]\to S_x(f)$ — אסור להתמיר את $x_t$ עצמו.</li>
+<li><b>האם $R_X(\tau)$ חוקית?</b> לתהליך WSS: $R_X(\tau)$ היא אוטוקורלציה חוקית ⟺ כל המטריצות $[R_X(t_i-t_j)]$ הן PSD ⟺ $S_X(f)\ge0$ לכל $f$. כך בודקים מהר אם פונקציה נתונה יכולה להיות $R_X$.</li></ul>
+</div>
+<div class="card key" id="lti"><h4>תהליך דרך מערכת ליניארית</h4>
+<ul class="b"><li><b>כללי:</b> $E[y_t]=\int h(t,s)\mu_x(s)ds$, $R_y(t,s)=\iint h(t,\tau)h(s,\theta)R_x(\tau,\theta)d\tau d\theta$ (כל כניסה).</li><li><b>LTI + כניסה WSS:</b> $\mu_y=\mu_xH(0)$, $R_y=\check h*h*R_x$ ($\check h(t)=h(-t)$), $S_y=|H|^2S_x$ ($|H|^2=HH^*$, לא $H^2$); המוצא WSS ו־JWSS עם הכניסה.<div class="why">"$X$ WSS ו־$H$ ליניארית וקבועה בזמן, ולכן $Y$ WSS ו־$S_Y=|H|^2S_X$"; כניסה גאוסית: "מעבר ליניארי של תהליך גאוסי, ולכן $Y$ גאוסי"</div></li><li><b>כניסה־מוצא (הרצאה):</b> $R_{xy}=h*R_x$, $S_{xy}=HS_x$ — זיהוי מערכת $H=S_{xy}/S_x$.<div class="req">$x$ WSS</div></li><li><b>בדיד + רעש לבן:</b> $X[n]=\sum_mh[m]N[n-m]$ ⟸ $R_X[k]=\sigma^2\sum_mh[m]h[m+k]$.<div class="req">$R_N[k]=\sigma^2\delta[k]$</div></li><li><b>כפל בפונקציה דטרמיניסטית:</b> $Y=c(t)X(t)$ — ליניארית אך לא TI: שומרת גאוסיות, לא שומרת WSS.</li><li><b>מד"ר:</b> $av'+bv=cw$ ⟸ $H(f)=\frac{c}{b+j2\pi fa}$ (על המערכת, לא על התהליך).</li></ul>
+</div>
+</div>
+
+<h2 id="spec-ch" class="pa"><span class="num">9.</span> תהליכים מיוחדים: רעש לבן, וינר, פואסון, מרקוב</h2>
+<div class="cols">
+<div class="card key" id="white"><h4>רעש לבן</h4>
+<ul class="b"><li><b>בדיד:</b> $R_x[n]=\sigma^2\delta[n]$, $\mathrm{Var}(x[n])=\sigma^2$ ($\delta[0]=1$); ספקטרום שטוח. בסכום כפול ה־δ משאיר את $n=m$, ולכן התוצאה אינה 0.</li><li><b>רציף:</b> $R_x(\tau)=K\delta(\tau)$, $S_x=K$ ($K=\frac{N_0}2$ או $N_0$). אין זיכרון, הספק אינסופי.</li><li><b>כגבול:</b> $\frac1{2c}e^{-|\tau|/c}\leftrightarrow\frac1{1+c^2\omega^2}$, $c\to0$.</li><li><b>גאוסי:</b> ערכים בזמנים שונים ב"ת — המקבילה הרציפה של i.i.d.</li><li><b>דרך מסנן:</b> $\mathrm{Var}Y=K\int h^2$, $S_Y=K|H|^2$ (למשל $h=3e^{-4t}u(t)$, $K=2$: $\frac94$).</li><li class="warn"><b>$\delta(0)$ אינו מספר:</b> ל־$n(t)$ רציף אין שונות סופית — אסור לכתוב $\mathrm{Var}(n(t))=K$. רק אינטגרלים / מסננים של $n$ הם מ"א עם שונות סופית.</li></ul>
+</div>
+<div class="card" id="incr"><h4>תוספות (הפרשים)</h4>
+<ul class="b"><li><b>תוספות (הפרשים) ב"ת:</b> לכל אוסף קטעים לא חופפים, ההפרשים $X_{t_{2i+1}}-X_{t_{2i}}$ ב"ת במשותף. פואסון ווינר: ב"ת וגם סטציונריות.</li><li><b>תוספות סטציונריות:</b> הפילוג של $X_{t+s}-X_t$ לא תלוי ב־$t$ (פואסון, בראוני, הילוך שיכור) — התהליך עצמו עדיין לא סטציונרי.</li><li><b>תוספות ב"ת ⟸ מרקובי.</b><div class="req">$X_0$ קבוע (בפואסון ובווינר $X_0=0$)</div><div class="why">"$X_s=X_r+(X_s-X_r)$, והתוספת ב"ת בכל העבר עד $r$, ולכן בהינתן $X_r$ שאר העבר לא משנה: מרקובי"</div></li>
+<li class="warn">תוספות ב"ת לא הופכות את ערכי התהליך עצמם לב"ת: $W_t$ ו־$W_s$ תלויים.</li></ul>
+</div>
+<div class="card key" id="wien"><h4>תהליך וינר (תנועה בראונית)</h4>
+<ul class="b"><li><b>הגדרה:</b> $W_t=\int_0^tn(s)ds$, $W_0=0$, $E[W_t]=0$; גאוסי. "רעש לבן = נגזרת של בראוני".<div class="req">$n$ רעש לבן גאוסי, $R_n=\frac{N_0}2\delta$</div></li><li><b>הגדרה שקולה, וכך מוכיחים שתהליך הוא וינר:</b> (1) $W_0=0$; (2) תהליך גאוסי; (3) $E[W_t]=0$ ו־$R_W(t,s)=\sigma^2\min(t,s)$. כאן $\sigma^2=\frac{N_0}2$; "סטנדרטי": $\sigma^2=1$.<div class="why">"גאוסי, ולכן התוחלת והאוטוקורלציה קובעות את כל הפילוג; הן של וינר, ולכן זה תהליך וינר"</div></li><li><b>שונות:</b> $E[(W_{t_1}-W_{t_2})^2]=\frac{N_0}2|t_1-t_2|$, $\mathrm{Var}W_t=\frac{N_0}2t$ — לא סטציונרי.</li><li><b>תוספות ב"ת:</b> $\mathrm{cov}=\frac{N_0}2\int\mathbb 1_{[t_1,t_2]}\mathbb 1_{[t_3,t_4]}=0$, ו־$W_t-W_s\sim N(0,\frac{N_0}2(t-s))$.<div class="req">קטעים זרים; גאוסיות</div><div class="why">"$W_t-W_s$ ב"ת ב־$\{W_u\}_{u\le s}$ (תוספות ב"ת על קטעים זרים), ולכן $E[W_tW_s]=E[W_s^2]+E[(W_t-W_s)W_s]=cs$"</div></li><li><b>סימן אקראי:</b> $X_t=ZW_t$ הוא שוב תהליך וינר עם אותו $\sigma^2$, <b>וב"ת ב־$Z$</b>: בהינתן $Z=1$ מקבלים $W$, בהינתן $Z=-1$ מקבלים $-W$, ולשניהם אותו פילוג. אבל $X$ ו־$W$ <b>יחד</b> לא גאוסיים במשותף ולא ב"ת.<div class="req">$Z=\pm1$ ב"ת ב־$\{W_t\}$</div></li></ul>
+</div>
+<div class="card key" id="pois"><h4>תהליך פואסון</h4>
+<ul class="b"><li><b>הגדרה:</b> בקטע באורך $\Delta$: קפיצה אחת $\lambda\Delta+o(\Delta)$, אפס $1-\lambda\Delta+o(\Delta)$, שתיים ויותר $o(\Delta)$.<div class="req">תהליך מנייה פשוט (שלם, אי־שלילי, קבוע למקוטעין, עולה ב־1 בכל קפיצה), $N_0=0$, ספירות ב"ת בקטעים זרים</div></li><li><b>הגדרה שקולה:</b> אותן דרישות, ובמקום ההסתברויות לקטע קטן: $N_{t+\tau}-N_t\sim\mathrm{Pois}(\lambda\tau)$ לכל $t,\tau$.</li><li><b>אין קפיצות כפולות:</b> חסם איחוד על $1/\Delta$ קטעים: $\le\frac1\Delta o(\Delta)\to0$ — בהסתברות 1 כל הקפיצות בגובה 1.</li><li><b>פילוג:</b> $P(N_t=k)=e^{-\lambda t}\frac{(\lambda t)^k}{k!}$, $E=\mathrm{Var}=\lambda t$, $E[N_t^2]=\lambda t+\lambda^2t^2$. מתקבל כגבול בינומי: $t/\Delta$ קטעים, בכל אחד קפיצה בהסתברות $\lambda\Delta$.</li><li><b>תוספות:</b> $N_{t+s}-N_t\sim\mathrm{Pois}(\lambda s)$ — תלוי רק באורך הקטע (תוספות סטציונריות); $N_t$ עצמו לא סטציונרי.<div class="why">"$N_t-N_s$ ב"ת ב־$N_s$ (קטעים זרים) ו־$\sim\mathrm{Pois}(\lambda(t-s))$ (תוספות סטציונריות)" — בכל מקום שמפרקים להפרש + עבר</div></li><li><b>פילוג משותף:</b> עוברים לתוספות על קטעים זרים:
+$$P(N_{t_1}=k_1,\dots,N_{t_m}=k_m)=\prod_{j=1}^m\frac{\big(\lambda(t_j-t_{j-1})\big)^{k_j-k_{j-1}}}{(k_j-k_{j-1})!}e^{-\lambda(t_j-t_{j-1})}$$
+<div class="req">$0=t_0\lt t_1\lt\dots\lt t_m$, $k_0=0$, $k_1\le k_2\le\dots$ (אחרת ההסתברות 0)</div></li><li><b>התניה בעבר:</b> $N_t\mid N_s=k\sim k+\mathrm{Pois}(\lambda(t-s))$, כלומר
+$$P(N_t=n\mid N_s=k)=\begin{cases}\dfrac{(\lambda(t-s))^{n-k}}{(n-k)!}e^{-\lambda(t-s)},&n\ge k\\0,&n\lt k\end{cases}$$
+<div class="req">$t>s$</div><div class="why">"$N_t-N_s$ ב"ת ב־$N_s=N_s-N_0$ (קטעים זרים), ופילוגו תלוי רק באורך הקטע"</div></li><li><b>זמן הגעה ואוטוקורלציה:</b> $P(T_1>t)=e^{-\lambda t}$; $R_N(t,s)=E[N_t^2]+E[N_t]E[N_s-N_t]=\lambda\min(t,s)+\lambda^2ts$ ($s\ge t$), $C_N=\lambda\min(t,s)$ — לא סטציונרי.</li></ul>
+<p class="note">זמני הגעה, התניה בספירה, דילול ואיחוד: תיבה <a class="ref" href="#xpois"></a>.</p>
+</div>
+<div class="card key" id="mark"><h4>תהליך מרקוב — הגדרה ומושגים</h4>
+<ul class="b"><li><b>מרקוב:</b> $P(X_n\le x\mid X_{n-1},X_{n-2},\dots)=P(X_n\le x\mid X_{n-1})$ — העתיד תלוי בעבר רק דרך ההווה. גם $P(X_n\mid X_{n-3},X_{n-4},\dots)=P(X_n\mid X_{n-3})$.</li><li class="warn"><b>רק כלפי העבר:</b> $P(X_n\mid X_{n-1},X_{n+1})\neq P(X_n\mid X_{n-1})$ בדרך כלל — התניה בעתיד כן מוסיפה מידע.</li><li><b>מצב:</b> הערך $X_n$. <b>מרחב מצבים:</b> כל הערכים ש־$X_n$ יכול לקבל.</li><li><b>מטריצת מעברים:</b> $G(n,z,x)=P(X_n=x\mid X_{n-1}=z)$ — שורה $z$ = המצב הנוכחי, עמודה $x$ = המצב הבא. מרחב בן מנייה — מטריצה אינסופית.</li><li><b>סטוכסטית:</b> $0\le G(n,z,x)\le1$, $\sum_xG(n,z,x)=1$ לכל שורה.</li><li><b>הומוגני:</b> $G(n,z,x)=G(z,x)$ לא תלויה ב־$n$.</li></ul>
+</div>
+<div class="card key" id="markp"><h4>מרקוב — תכונות</h4>
+<ul class="b"><li><b>עבר ועתיד ב"ת בהינתן ההווה:</b> $P(x_{n+1},x_{n-1}\mid x_n)=P(x_{n+1}\mid x_n)\,P(x_{n-1}\mid x_n)$ (גדרת מותנית, ואז מוחקים את $x_{n-1}$ מ־$P(x_{n+1}|x_n,x_{n-1})$).</li><li><b>פילוג משותף:</b> $P(x_0,x_1,\dots,x_n)=P(x_0)\prod_{m=1}^nG(m,x_{m-1},x_m)$ (כלל השרשרת + מרקוב).</li><li><b>$n$ צעדים:</b> $P(X_n=y\mid X_0=x)=\sum_kG(n,k,y)\,P(X_{n-1}=k\mid X_0=x)$ (הסתברות שלמה על $X_{n-1}$ + מרקוב).</li></ul>
+<p class="note">כתיב מטריצי $G^n$, פילוג בזמן $n$, שני מצבים: תיבות <a class="ref" href="#xmark"></a>, <a class="ref" href="#xtwo"></a>.</p>
+</div>
+</div>
+
+<h2 id="filt-ch" class="pa"><span class="num">10.</span> סינון וגילוי</h2>
+<div class="cols">
+<div class="card key" id="ferr"><h4>שגיאת סינון בתדר</h4>
+$$e=(h-\delta)*X+h*n:\quad S_e=S_n|H|^2+S_X|H-1|^2,\qquad E[e^2]=\int S_e\,df$$<div class="req">$Y=X+n$; $X,n$ WSS, חסרי קורלציה; מסנן LTI</div><p>עם עיוות $Y=h_1*X+n$: $S_e=S_n|H|^2+S_X|H_1H-1|^2$.</p>
+</div>
+<div class="card key" id="wfilt"><h4>מסנן וינר</h4>
+<ul class="b"><li><b>$Y=X+n$:</b> $H=\frac{S_X}{S_X+S_n}$, $S_e=\frac{S_XS_n}{S_X+S_n}$, $\mathrm{MMSE}=\int\frac{S_XS_n}{S_X+S_n}df$ — חסם תחתון לכל מסנן מאולץ.<div class="req">חסרי קורלציה, WSS; מסנן <b>לא סיבתי</b> על כל הציר</div></li><li><b>כללי:</b> $E[(X_t-\hat X_t)Y_s]=0\ \forall s$ ⟸ $H=\frac{S_{xy}}{S_y}$ (מוסכמת התרגול), $\mathrm{MMSE}=\int(S_x-\frac{|S_{xy}|^2}{S_y})df$.<div class="req">$X,Y$ JWSS</div><div class="why">"$X,Y$ JWSS עם תוחלת 0, ולכן מסנן וינר הלא סיבתי $H=S_{xy}/S_y$" — ואז לחשב את $S_{xy},S_y$ ולהציב (הנוסחה לבד = 3/8)</div></li><li><b>לפני וינר:</b> להראות JWSS ותוחלות 0 (אז אין איבר קבוע $b(t)$). מערכת הפיכה $Y=g*X$ ללא רעש ⟸ $H=1/G$, שגיאה 0. $R_{XY}\equiv0$ ⟸ $\hat X=E[X]$.<div class="why">אם התוחלת לא נתונה: "נניח תוחלת 0; אחרת מחסירים קודם את התוחלת (הקבועה)"</div></li><li><b>רעש עם קורלציה לאות</b> ($Y=X+Z$, JWSS): $H=\frac{S_X+S_{XZ}}{S_X+S_Z+2\mathrm{Re}S_{XZ}}$, $\mathrm{MMSE}=\int\frac{S_XS_Z-|S_{XZ}|^2}{S_X+S_Z+2\mathrm{Re}S_{XZ}}df$ (מוסכמת התרגול). חסרי קורלציה ⟸ $S_{XZ}=0$ והמקרה הרגיל.</li><li><b>ספקטרומים בעיוות (מוסכמת הרצאה 5):</b> $S_{XY}=S_XH_1$, $S_Y=S_X|H_1|^2+S_n$, ולוינר $S_{YX}=S_XH_1^*$.<div class="req">$X\perp n$, תוחלת 0, WSS</div></li><li><b>מסנן FIR</b> (מספר מקדמים מוגבל, או רק עבר והווה): $y_i=Y[n-i]$, $R_{ij}=E[y_iy_j]$, $p_i=E[y_iD[n]]$ ⟸ $R\underline w=\underline p$, $J_{\min}=E[D^2]-\underline w^T\underline p$ (ניצבות לכל דגימה מותרת).<div class="req">תוחלות 0</div></li></ul>
+<p class="note">פתרון סגור עם עיוות, מטרה מסוננת, דוגמה: תיבה <a class="ref" href="#xfilt"></a>.</p>
+</div>
+<div class="card key" id="match"><h4>מסנן מותאם (גילוי אות ידוע ברעש לבן)</h4>
+<ul class="b"><li><b>SNR בזמן $t_0$:</b> $\frac{|y_s(t_0)|^2}{E[y_n^2]}=\frac{|\int SHe^{j2\pi ft_0}df|^2}{\int S_n|H|^2df}$.</li><li><b>קושי־שוורץ:</b> $|\int AB|^2\le\int|A|^2\int|B|^2$, שוויון ⟺ $B=kA^*$.</li><li><b>המסנן:</b> $H=kS^*(f)e^{-j2\pi ft_0}$, $h(\tau)=ks(t_0-\tau)$ — האות הפוך בזמן ומוזז.<div class="req">אות ידוע $s$, רעש <b>לבן</b></div></li><li><b>SNR מקסימלי:</b> $\frac{E_s}{\sigma^2}$ ($S_n=\sigma^2$) $=\frac{2E_s}{N_0}$ ($S_n=\frac{N_0}2$), $E_s=\int s^2=\int|S|^2$ — לא תלוי בצורה.</li><li><b>קשר למתאם:</b> $y(t_0)=k\int r(\alpha)s(\alpha)d\alpha$.</li></ul>
+</div>
+<div class="card" id="detect"><h4>גילוי אות בינארי ב־GWN</h4>
+<ul class="b"><li><b>מודל:</b> $r=s_i+n$, $i\in\{0,1\}$. <b>מתאם:</b> $x=\int_0^Trs_0=\int s_is_0+N(0,\frac{N_0}2\int s_0^2)$.</li><li><b>אותות הפוכים באנרגיה 1:</b> $x=\pm1+N(0,\frac{N_0}2)$; מתאם אחד מספיק.</li></ul>
+<p class="note">כלל ההחלטה ו־$P_e$: תיבה <a class="ref" href="#xfilt"></a>.</p>
+</div>
+</div>
+
+<div class="part pb">חלק ב · שיטות: מה עושים כשמבקשים...</div>
+<h2 id="start-ch" class="pb"><span class="num">11.</span> לכל שאלה</h2>
+<div class="cols">
+<div class="card exam" id="approach"><h4>גישה כללית לשאלה</h4>
+<ol class="s"><li>לזהות מה מבקשים: פילוג? מומנטים? סטציונריות? גאוסיות? משערך? לכל אחד יש תיבה בחלק הזה.</li><li>לרשום מה בלתי תלוי במה, ומה דטרמיניסטי. זה קובע מה מותר לפרק ומה מותר להוציא מתוחלת.</li>
+<li>משתנה אקראי שמופיע בכמה מקומות — מקפיאים אותו (תיבה <a class="ref" href="#freeze"></a>).</li>
+<li>תוחלת של מכפלה: לפתוח, להוציא דטרמיניסטיים, לפרק רק גורמים בלתי תלויים, ולמוטט סכומים/אינטגרלים כפולים עם δ.</li><li>בסוף: לבדוק את ההנחות, יחידות/סימן, ומקרי קצה (למשל $\tau=0$ נותן $R(0)=E[X^2]\ge0$).</li></ol>
+</div>
+<div class="card key exam" id="write"><h4>כתיבת תשובה: "כי" ותקציב זמן</h4>
+<ul class="b"><li><b>תקציב:</b> ~1.8 דק' לנקודה (3 שעות, 100 נק'): 4 נק' ≈ 7 דק', 8 נק' ≈ 14 דק', 12 נק' ≈ 20 דק'. עבר הזמן — כותבים את הנוסחה וההקמה (שוות ~3–4 מ־8) וממשיכים.</li><li><b>מבנה:</b> שורת כלי (מה מפעילים ולמה הוא חל) ⟵ החישוב, עם מילה מעל כל "=" לא טריוויאלי (ב"ת, ליניאריות, WSS, מרקוביות) ⟵ תשובה במסגרת. 3–6 שורות מספיקות ל־8/8.</li><li><b>ההורדה הנפוצה (2 נק'):</b> צעד מפתח בלי "כי" — מטריצה בלי "למה מרקובי", אורתוגונליות בלי "מה ניצב למה", תוספות בלי "ב"ת בעבר", פילוג בלי "ב"ת וגאוסיים".</li><li class="warn"><b>נימוק נכון למקרה הנכון:</b> "מרקובי ולכן רק הדגימה האחרונה" נכון ל־$E[X|Y]$, <b>לא</b> למשערך הליניארי.</li><li>לכתוב צמצומים במפורש (למשל $\frac{1-k}{1-k^2}=\frac1{1+k}$).</li></ul>
+</div>
+<div class="card key exam" id="char"><h4>"אפיינו את..." — מה צריך לתת</h4>
+<p><b>אפיון מלא = כל המידע שקובע את האובייקט לחלוטין.</b> מה שצריך לתת תלוי בסוג האובייקט, לא בשאלה:</p><table class="t">
+<tr><th>מה מאפיינים</th><th>מה קובע אותו לחלוטין</th></tr>
+<tr><td>גודל דטרמיניסטי</td><td>הערך או הפונקציה עצמה. אין פילוג.</td></tr>
+<tr><td>משתנה אקראי</td><td>שם הפילוג + הפרמטרים; אם אין שם: $F_X$, $f_X$ (או $P(X=k)$) עם התומך, או $\Phi_X$</td></tr>
+<tr><td>וקטור אקראי כללי</td><td>הפילוג <b>המשותף</b>. השוליים לבדם לא מספיקים.</td></tr>
+<tr><td>וקטור עם רכיבים ב"ת</td><td>הפילוג של כל רכיב, והמשפט "הרכיבים ב"ת"</td></tr>
+<tr><td>וקטור גאוסי</td><td>$\underline\mu$ ו־$\Sigma$ (תיבה <a class="ref" href="#gvec"></a>)</td></tr>
+<tr><td>תהליך כללי</td><td>הפילוג המשותף של כל מסרק זמנים סופי</td></tr>
+<tr><td>תהליך i.i.d</td><td>הפילוג של דגימה אחת</td></tr>
+<tr><td>תהליך גאוסי</td><td>$\mu(t)$ ו־$R(t,s)$; ב־WSS: $\mu$ ו־$R(\tau)$</td></tr>
+<tr><td>שרשרת מרקוב הומוגנית</td><td>מרחב מצבים, פילוג התחלתי ומטריצת מעברים</td></tr>
+<tr><td>תהליך פואסון</td><td>הקצב $\lambda$</td></tr>
+<tr><td>מערכת LTI</td><td>$h(t)$ או $H(f)$</td></tr>
+</table>
+<ol class="s"><li><b>סוג:</b> דטרמיניסטי או אקראי? משתנה, וקטור או תהליך?</li><li><b>משפחה + "כי":</b> לזהות את הפילוג או את המבנה ולנמק (למשל "סכום משתני ברנולי ב"ת, ולכן בינומי").</li><li><b>פרמטרים:</b> לחשב בדיוק את מה שבטבלה. בווקטור ובתהליך — גם את הקשר בין הרכיבים.</li><li><b>שורת סיכום</b> אחת, למשל $X\sim B(n,p)$ או $\underline X\sim N(\underline\mu,\Sigma)$.</li></ol><p class="warn">תוחלת וקווריאנס הם אפיון מלא <b>רק</b> כשידוע שהאובייקט גאוסי. בלי זה הם רק שני המומנטים הראשונים.</p>
+</div>
+<div class="card key exam" id="freeze"><h4>הקפאת משתנה אקראי (התניה) והחלקה</h4>
+<p><b>מתי:</b> משתנה אקראי $\theta$ מופיע בכמה מקומות — פאזה, אמפליטודה, רוחב פס, מטבע שבוחר בין מקרים, מספר אקראי של איברים, זמן שירות אקראי.</p>
+<ol class="s"><li><b>מקפיאים:</b> מתנים ב־$\theta=a$ ומציבים $a$ כקבוע.<div class="req">$\theta$ בלתי תלוי בשאר המשתנים (אחרת צריך את הפילוג המותנה שלהם)</div></li><li><b>מחשבים כאילו דטרמיניסטי</b> את מה שצריך, כפונקציה של $a$: $E[\cdot|\theta=a]$, $F(\cdot|\theta=a)$, $\Phi(\omega|\theta=a)$, $R(\tau|\theta=a)$, $S(f|\theta=a)$ — עם מומנטים <b>מותנים</b>.</li><li><b>ממצעים:</b> $E[g]=E\big[E[g|\theta]\big]=\int E[g|\theta=a]\,f_\theta(a)\,da$ (בבדיד: $\sum_aP(\theta=a)E[g|\theta=a]$).</li><li><b>בודקים תלות ב־$a$:</b> אם התוצאה המותנית לא תלויה ב־$a$ — היא גם התוצאה הלא מותנית, ובלי לחשב אינטגרל.</li></ol>
+$$F_X(x)=\int F_{X|\theta}(x|a)\,f_\theta(a)\,da;\qquad F_{X|\theta}(\cdot|a)=F_0\ \forall a\ \Rightarrow\ F_X=F_0$$
+<ul class="b"><li><b>פילוג מותנה לא תלוי ב־$a$</b> ⟸ אותו פילוג בלי התניה, <b>וגם</b> המשתנה בלתי תלוי ב־$\theta$.</li><li><b>שונות מותנית תלויה ב־$a$</b> ⟸ תערובת — בדרך כלל לא גאוסי, למרות שכל מותנה גאוסי.</li><li><b>שימושים טיפוסיים:</b> $E[\underline Y]$ וקווריאנס של וקטור ש"בוחר" בין $X_1,X_2$ לפי מטבע; $R$ ו־$S$ של תהליך עם פרמטר אקראי; $\Phi_X(\omega)=E\big[\Phi_{X|\theta}(\omega)\big]$ להוכחת אי־גאוסיות; הסתברות $P(A)=E_t\big[P(A|t)\big]$ כש־$t$ זמן אקראי (תור, תיבה <a class="ref" href="#exmark"></a>).</li>
+<li class="warn">אחרי ההתניה, איבר מצטלב מתאפס מסיבה <b>מותנית</b> (ב"ת ותוחלת 0), לא כי "$R_{XY}=0$".</li></ul>
+</div>
+</div>
+
+<h2 id="find-ch" class="pb"><span class="num">12.</span> למצוא פילוג, מומנט או מטריצה</h2>
+<div class="cols">
+<div class="card key" id="cdf"><h4>פילוג דרך הסתברות שלמה וגזירה</h4>
+<p><b>מתי:</b> משתנה שמורכב ממשתנה בדיד ורציף ($Y=A+X$, $Y=BX$, "אם יצא עץ…"), או פונקציה לא חד־חד־ערכית.</p>
+<ol class="s"><li>$F_Y(y)=\sum_aP(A=a)\,P(Y\le y\mid A=a)$; בתוך ההתניה מציבים $A=a$ ומשתמשים באי־תלות: $P(X\le y-a)=F_X(y-a)$.</li><li>גוזרים: $f_Y(y)=\sum_aP(A=a)f_X(y-a)$ — תערובת. לבדוק אם רציף / בדיד / מעורב (קפיצה ב־$F$ = מסה נקודתית).</li><li>לפונקציה $Y=g(X)$: $F_Y(y)=P(g(X)\le y)$, לפרק לפי תחומים של $y$ (לשים לב לקצוות ולמסות).</li></ol>
+<ul class="b"><li><b>סכום ב"ת:</b> קל יותר דרך $\Phi$: מכפילים פונקציות אופייניות ומזהים את הפילוג (למשל סכום גאוסיים ב"ת גאוסי).</li></ul>
+</div>
+<div class="card" id="short"><h4>קיצורי דרך לתוחלת: אינדיקטורים וסימטריה</h4>
+<ul class="b">
+<li><b>ספירה:</b> $X=\sum_i\mathbb 1_{A_i}$ ⟸ $E[X]=\sum P(A_i)$.</li>
+<li><b>החלקה עם אינדיקטור:</b> $E[g(X)\mathbb 1\{Y\le\beta\}]=E\big[E[g(X)|Y]\mathbb 1\{Y\le\beta\}\big]$ — כך עוברים מ"תוחלת מותנית" לפילוג משותף.</li><li><b>אינטגרנד אי־זוגי</b> מתאפס: $E[X(t)X'(t)]=\int j2\pi f\,S_X(f)\,df=0$ ($S_X$ זוגית).</li><li><b>משתנה סימטרי</b> ($X\overset{d}{=}-X$): כל פונקציה אי־זוגית בתוחלת 0 — $E[X^3]=0$, $E[XY^2]=0$ ל־$Y$ סימטרי ב"ת, $E[\mathrm{sign}X]=0$.</li><li><b>פאזה אחידה:</b> הזזה של $\phi$ לא משנה את הפילוג ⟸ $E$ של כל פונקציה מחזורית לא תלויה ב־$c$ (ומכאן SSS של סינוס עם פאזה אחידה).</li><li><b>הזזת פילוג:</b> $X,-X$ שווי פילוג ⟸ $P(-z_2\le X\le-z_1)=P(z_1\le X\le z_2)$.</li><li><b>פירוק לגורמים בלתי תלויים:</b> $X=\mathrm{sign}(X)\cdot|X|$ (ב"ת ל־$X$ גאוסי בתוחלת 0) ⟸ $E[X\,|\,|X|]=|X|E[\mathrm{sign}X]=0$, $E[X|\mathrm{sign}X]=\mathrm{sign}(X)\,\sigma\sqrt{2/\pi}$.</li></ul>
+</div>
+<div class="card key exam" id="covm"><h4>מטריצת R ו־C — איך מחשבים</h4>
+<ol class="s"><li>תוחלות $\mu_i=E[X_i]$.</li><li>אלכסון: $R_{ii}=E[X_i^2]$, $C_{ii}=\mathrm{Var}X_i$.</li><li>מחוץ לאלכסון: $E[X_iX_j]$ — רק מעל האלכסון, המטריצה סימטרית.</li><li>$C=R-\underline\mu\underline\mu^T$ (בתוחלת 0: $C=R$). אם $\underline X=A\underline Z+\underline b$: ישר $C_X=AC_ZA^T$.</li><li>בדיקה: סימטרית, אלכסון $\ge0$, $|C_{ij}|\le\sqrt{C_{ii}C_{jj}}$, PSD.</li></ol>
+<p><b>דוגמה:</b> $Z_1,Z_2$ ב"ת, תוחלת 0, שונות 1; $X_1=Z_1+1$, $X_2=Z_1+Z_2$. אז $\underline\mu=(1,0)$, $E[X_1^2]=2$, $E[X_2^2]=2$, $E[X_1X_2]=E[Z_1^2]=1$:</p>$$R=\begin{pmatrix}2&1\\1&2\end{pmatrix},\quad C=R-\begin{pmatrix}1&0\\0&0\end{pmatrix}=\begin{pmatrix}1&1\\1&2\end{pmatrix}=AA^T,\ A=\begin{pmatrix}1&0\\1&1\end{pmatrix}$$<p>מתאם: $\rho=\frac{C_{12}}{\sqrt{C_{11}C_{22}}}=\frac1{\sqrt2}$.</p><p><b>דגימות של תהליך:</b> $R_{ij}=R_X(t_i,t_j)$; ב־WSS $R_{ij}=R_X(t_i-t_j)$ — קבוע לאורך כל אלכסון (טפליץ). למשל $R_X(\tau)=e^{-|\tau|}$ ב־$t=0,1,2$:</p>$$R=\begin{pmatrix}1&e^{-1}&e^{-2}\\e^{-1}&1&e^{-1}\\e^{-2}&e^{-1}&1\end{pmatrix}$$
+<ul class="b"><li><b>סכום מצטבר:</b> $Y_k=\sum_{i\le k}X_i$ = מטריצה משולשת תחתונה כפול $\underline X$ ⟸ $R_Y=AR_XA^T$; או ישירות $E[Y_kY_l]=\sigma^2\min(k,l)$.</li></ul>
+</div>
+<div class="card" id="diag"><h4>לכסון והלבנה</h4>
+<ul class="b">
+<li><b>לכסון:</b> $\Sigma=P\Lambda P^T$, $P^T=P^{-1}$, $\det(\Sigma-\lambda I)=0$.<div class="req">$\Sigma$ סימטרית; עמודות $P$ = וקטורים עצמיים <b>מנורמלים</b></div></li>
+<li><b>ביטול קורלציה:</b> $\underline Y=P^T(\underline X-\underline\mu)$ ⟸ $\Sigma_{YY}=\Lambda$. הרכיבים ב"ת רק אם $\underline X$ גאוסי.</li>
+<li><b>הלבנה:</b> $\underline Y=\Lambda^{-1/2}P^T(\underline X-\underline\mu)$ ⟸ $E\underline Y=\underline0$, $\Sigma_Y=I$.</li>
+<li><b>התמרה כללית:</b> $\Sigma_{YY}=\Gamma\Sigma\Gamma^T$, $\Sigma_{XY}=\Sigma\Gamma^T$.</li>
+<li><b>תבנית ריבועית:</b> $\underline y=P^T\underline x$ ⟸ $\underline x^T\Sigma\underline x=\sum\lambda_iy_i^2$; $\det\Sigma=\prod\lambda_i$, $\mathrm{tr}\Sigma=\sum\lambda_i$.</li>
+</ul>
+</div>
+</div>
+
+<h2 id="prove-ch" class="pb"><span class="num">13.</span> להוכיח או להפריך תכונה</h2>
+<div class="cols">
+<div class="card key exam" id="pind"><h4>בלתי תלויים?</h4>
+<ol class="s"><li><b>פירוק:</b> $f_{X,Y}(x,y)=g(x)h(y)$ לכל $x,y$ — כולל תומך שהוא "מלבן" (מכפלת תחומים).</li><li><b>מותנה:</b> $f_{X|Y}(x|y)$ (או $P(X=x|Y=y)$) לא תלוי ב־$y$.</li><li><b>בנייה:</b> $g(X_1..X_k)\perp h(X_{k+1}..X_n)$ — פונקציות של קבוצות זרות של משתנים ב"ת.</li><li><b>טרנספורמציה:</b> יעקוביאן לצפיפות של $(U,V)$, ואז פירוק (למשל $\mathrm{sign}X\perp|X|$).</li><li><b>גאוסיים במשותף</b> וחסרי קורלציה.</li></ol>
+<p><b>להפרכה:</b> מאורע אחד עם $P(A\cap B)\neq P(A)P(B)$ — למשל $P(A\cap B)=0$ אבל $P(A)P(B)>0$, ובפרט תומך שאינו מלבן; מותנה שתלוי ב־$y$; או $\mathrm{cov}\neq0$.</p>
+</div>
+<div class="card key exam" id="pgauss"><h4>גאוסי, גם במשותף או תהליך? להוכחה</h4>
+<ol class="s"><li><b>לכתוב כצירוף של גאוסיים ב"ת:</b> למשל $X=N_1+N_2$, $Y=N_1-2N_2$ עם $N_1\perp N_2$ גאוסיים — זו צורה 2 בתיבה <a class="ref" href="#gvec"></a>, ולכן גאוסיים במשותף.</li><li><b>לבנות ממשהו שכבר גאוסי במשותף:</b> אפיני של וקטור גאוסי; מסנן, אינטגרל, דגימה או נגזרת של תהליך גאוסי — <b>יחד</b> עם התהליך עצמו; שרשור של וקטורים גאוסיים ב"ת זה בזה.</li>
+<li><b>ישירות לפי ההגדרה:</b> כל ק"ל סופית עם מקדמים <b>דטרמיניסטיים</b> ($aX+bY$, ובתהליך $\sum\alpha_\ell X(t_\ell)$) היא ק"ל, או גבול כמו אינטגרל, של גאוסיים במשותף. בסכום נע — מקדם $c_m$ לכל $N[m]$.</li>
+<li><b>גאוסי × גורם אקראי ב"ת</b> ($N\cdot g(\theta)$), או כל פרמטר אקראי: מתנים ב־$\theta=a$ ומחשבים תוחלת וקווריאנס <b>מותנים</b>. $\underline\mu,C$ לא תלויים ב־$a$ ⟸ אותו פילוג $N(\underline\mu,C)$ גם בלי התניה, גאוסי במשותף. תלויים ב־$a$ ⟸ תערובת, בדרך כלל לא גאוסי.</li>
+<li><span class="ext"></span> <b>דרך ההתניה:</b> $Y$ גאוסי ו־$X\mid Y=y\sim N(\alpha+\beta y,\ s^2)$ עם $s^2$ שלא תלוי ב־$y$ ⟸ $W=X-\alpha-\beta Y\sim N(0,s^2)$ ב"ת ב־$Y$, ולכן $(X,Y)$ גאוסיים במשותף.</li></ol>
+</div>
+<div class="card key exam" id="ngauss"><h4>גאוסי? להפרכה</h4>
+<p><b>מה לא מספיק:</b> שכל אחד גאוסי; שכל אחד גאוסי וחסרי קורלציה; שכל <b>זוג</b> גאוסי במשותף (לשלושה זה לא מבטיח). פעולה לא ליניארית ($X^2$, $|X|$, $\max$, כפל בסימן אקראי) שוברת משותפות.</p>
+<ul class="b">
+<li><b>דגימה אחת לא גאוסית מספיקה:</b> $F_X$ עם קפיצה או תומך חסום; $\Phi_X(\omega)=E[\Phi_{X|\theta}(\omega)]$ שאינה מהצורה $e^{-\sigma^2\omega^2/2+j\mu\omega}$ (למשל $E_\theta[e^{-c\theta\omega^2}]$); או המומנט הרביעי:</li>
+<li><span class="ext"></span> <b>★ מבחן המומנט הרביעי:</b> $X$ גאוסי ⟸ $E[X^4]=3(E[X^2])^2$. להפרכה: אם לא שווה — $X$ אינו גאוסי (שוויון לא מוכיח גאוסיות).<div class="req">$E[X]=0$</div></li>
+<li><b>כל אחד גאוסי, אבל לא במשותף:</b> למצוא $a,b$ שבהם $aX+bY$ לא גאוסי — מסה נקודתית ($P(X+Y=0)=\frac12$), תומך חסום, או מומנט רביעי; או ש־$X\mid Y=y$ לא גאוסי, או ששונותו תלויה ב־$y$.</li>
+</ul>
+</div>
+<div class="card key exam" id="ppsd"><h4>מטריצה PSD (חיובית למחצה)?</h4>
+<p><b>להוכחה, לפי מה שנתון:</b></p>
+<ol class="s"><li><b>$M$ היא מטריצת קווריאנס / אוטוקורלציה של משהו</b> (הדרך הנפוצה בקורס): $\underline a^TC\underline a=\mathrm{Var}(\underline a^T\underline X)\ge0$, $\underline a^TR\underline a=E[(\underline a^T\underline X)^2]\ge0$. כך גם $[R_X(t_i-t_j)]_{ij}$ של תהליך: $\underline a^TR\underline a=E\big[(\sum_ia_iX(t_i))^2\big]\ge0$.</li><li><b>לכתוב $M=BB^T$:</b> $\underline a^TM\underline a=\|B^T\underline a\|^2\ge0$. למשל $AC_XA^T$, $A^TA$.</li><li><b>לפתוח ולהשלים לריבוע:</b> לכתוב $\underline a^TM\underline a=\sum_{i,j}m_{ij}a_ia_j$ כסכום ריבועים.</li>
+<li><b>ערכים עצמיים:</b> $M\succeq0\iff$ כל $\lambda_i\ge0$ (מהלכסון, תיבה <a class="ref" href="#diag"></a>).</li>
+<li><b>2×2:</b> $M\succeq0\iff m_{11}\ge0,\ m_{22}\ge0,\ \det M\ge0$; $M\succ0\iff m_{11}>0,\ \det M>0$.</li><li><b>סגירות:</b> סכום של PSD, $cM$ עם $c\ge0$, ו־$AMA^T$ — כולם PSD.</li></ol>
+<p><b>להפרכה</b> (וגם: "זו לא יכולה להיות מטריצת קווריאנס"): וקטור אחד עם $\underline a^TM\underline a\lt0$; איבר אלכסון שלילי ($\underline a=\underline e_i$); לא סימטרית; או תת־מטריצה 2×2 עם $\det\lt0$, כלומר $|m_{ij}|>\sqrt{m_{ii}m_{jj}}$.</p><p class="warn"><span class="ext"></span> ב־3×3 ומעלה לא מספיק לבדוק אלכסון ודטרמיננטה: ל־PD צריך שכל המינורים המובילים (הפינה השמאלית העליונה $1\times1,2\times2,\dots$) יהיו $>0$; ל־PSD צריך שכל המינורים הראשיים יהיו $\ge0$, לא רק המובילים.</p><p><b>דוגמאות:</b> $\begin{pmatrix}2&1\\1&2\end{pmatrix}$: $2a_1^2+2a_1a_2+2a_2^2=(a_1+a_2)^2+a_1^2+a_2^2\ge0$, ושווה 0 רק ב־$\underline a=\underline0$ — PD ($\lambda=3,1$). לעומתה $\begin{pmatrix}1&2\\2&1\end{pmatrix}$ עם $\underline a=(1,-1)$: $1-4+1=-2\lt0$ — לא PSD ($\det=-3$), ולכן לא מטריצת קווריאנס.</p>
+</div>
+<div class="card key exam" id="pwss"><h4>WSS / JWSS / SSS?</h4>
+<ol class="s"><li><b>WSS:</b> לחשב $\mu_x(t)$ — קבוע? לחשב $R_x(t,t+\tau)$ (בבדיד $R_x[n,m]$) — תלוי רק ב־$\tau$ ($n-m$)? אם אחד נכשל — לא WSS ולא SSS.</li><li><b>JWSS:</b> כל אחד WSS + $R_{XY}(t,t+\tau)$ תלוי רק ב־$\tau$. סכום: $R_{X,X+Y}=R_X+R_{XY}$.</li><li><b>SSS — לא:</b> מספיק שאינו שווה פילוג או שאינו WSS.</li><li><b>SSS — כן:</b> גאוסי + WSS; או להראות שכל מסרק לא משתנה בהזזה (i.i.d, פאזה אחידה מוזזת נשארת אחידה); או תהליך קבוע $x(t)=x(0)$ בהסתברות 1.</li></ol>
+<ul class="b">
+<li><b>עם פרמטר אקראי</b> $\theta$: המומנטים דרך החלקה, תיבה <a class="ref" href="#freeze"></a>.</li>
+<li><b>לא WSS:</b> לחשב $E[x[1]]\neq E[x[2]]$, או $R$ בשני זוגות עם אותו הפרש וערכים שונים.</li><li><b>לא SSS:</b> $P(x[1]=1)\neq P(x[2]=1)$ — דגימה אחת שמשנה פילוג.</li><li><b>WSS בלי פילוג:</b> כשנתונים רק $\mu$ ו־$R$ — אי אפשר לקבוע SSS (אלא אם ידוע שגאוסי).</li></ul>
+</div>
+<div class="card exam" id="pmark"><h4>מרקובי? מטריצת מעברים</h4>
+<ol class="s"><li>לשאול: בהינתן $X_n$, מה עוד משפיע על $X_{n+1}$? אם $X_{n+1}=f(X_n,W_{n+1})$ כש־$W_{n+1}$ ב"ת בכל העבר — מרקובי.<div class="why">"$X_{n+1}=f(X_n,W_{n+1})$ ו־$W_{n+1}$ ב"ת ב־$X_0,\dots,X_n$, ולכן $P(X_{n+1}=j|X_n,\dots,X_0)=P(X_{n+1}=j|X_n)$: מרקובי. $f$ ופילוג $W$ לא תלויים ב־$n$: הומוגני." בלי השורה הזו מטריצה נכונה = 6/8</div></li><li><b>קיצור:</b> תוספות ב"ת ו־$X_0$ קבוע ⟸ מרקובי (פואסון, וינר, הילוך שיכור). פירוט: תיבה <a class="ref" href="#incr"></a>.</li><li>לחשב $G$ לפי מקרים של המצב הנוכחי (למשל תור ריק $z=0$ מול $z\ge1$), עם הקפאת משתנה אקראי והחלקה.</li><li>לכתוב במפורש את המעברים הבלתי אפשריים (הסתברות 0), ולבדוק שכל שורה סוכמת ל־1.</li><li><b>להפרכה:</b> למצוא ערכים שבהם $P(X_n=x\mid X_{n-1}=z,X_{n-2}=w)$ משתנה כשמשנים את $w$ בלבד.</li></ol>
+</div>
+<div class="card exam" id="pcexp"><h4>טענה על תוחלת מותנית</h4>
+<ol class="s"><li><b>להוכחה:</b> עקרון האורתוגונליות (גם בכיוון "מתקיים לכל $h$ ⟸ זה $E[X|Y]$"), הוצאת הידוע, החלקה, ובחירת $g$ חכמה — אינדיקטור, או הביטוי עצמו.</li><li><b>טריק $g$ = הביטוי:</b> אם $A=a(Y)$ ו־$E[A\,g(Y)]=0$ לכל $g$, בוחרים $g=a$: $E[A^2]=0$ ⟸ $A=0$ בהסתברות 1.</li><li><b>להפרכה:</b> דוגמה קטנה — משתנים בדידים עם 2–3 ערכים, $X=Y\cdot Z$ עם $Z$ סימטרי ב"ת, או זוג $N(0,1)$ ב"ת.</li><li>"אם ורק אם" — כל כיוון לחוד.</li><li><b>טענות אופייניות:</b> $E[X|Y]=E[X]$ ⇍ ב"ת; $E[g(X)|Y]=E[g(X)]\ \forall g$ ⟸ ב"ת; $E[X^2|Y]\neq(E[X|Y])^2$ בדרך כלל; $g$ הפיכה ⟸ $E[X|g(Y)]$ ו־$E[X|Y]$ על אותו מידע.</li></ol>
+</div>
+<div class="card exam" id="counter"><h4>דוגמאות נגדיות מוכנות</h4>
+<p class="warn">חסרי קורלציה ⇍ ב"ת; ב"ת בזוגות ⇍ ב"ת יחד; ב"ת בהינתן $\theta$ ⇍ ב"ת (פרמטר משותף).</p>
+<ul class="b"><li class="warn"><b>חסרי קורלציה ⇍ בלתי תלויים:</b> $\phi\sim U[0,2\pi]$: $\cos\phi,\sin\phi$ חסרי קורלציה אך תלויים. ולהפך — פונקציות של אותו משתנה <b>יכולות</b> להיות ב"ת: $X\sim N(0,\sigma^2)$: $\mathrm{sign}(X)\perp|X|$.</li><li><b>חסרי קורלציה ⇍ ב"ת:</b> $X\sim U[-1,1]$, $Y=X^2$: $\mathrm{cov}=E[X^3]=0$, אבל $Y$ נקבע לגמרי מ־$X$.</li><li><b>ב"ת בזוגות ⇍ ב"ת:</b> $X,Y$ ביטים הוגנים ב"ת, $Z=X\oplus Y$ — כל זוג ב"ת, השלושה לא.</li>
+<li><b>כל אחד גאוסי ⇍ גאוסיים במשותף:</b> $X\sim N(0,1)$, $B=\pm1$ ב"ת, $Y=BX$: חסרי קורלציה, אבל תלויים ולא גאוסיים במשותף ($X+Y=0$ בהסתברות ½). גם $\max,\min$ של גאוסיים אינם גאוסיים במשותף.</li>
+<li><b>WSS לא גורר SSS:</b> סדרה ב"ת עם $N(0,1)$ באינדקסים זוגיים ו־$\pm1$ הוגן באי־זוגיים: $\mu=0$, $R[k]=\delta[k]$, אבל הפילוג השולי משתנה.</li></ul>
+</div>
+</div>
+
+<h2 id="calc-ch" class="pb"><span class="num">14.</span> חישובים בתהליכים</h2>
+<div class="cols">
+<div class="card key" id="param"><h4>תהליך עם פרמטר אקראי משותף</h4>
+$$R_Y(\tau)=E_\theta\big[R_{Y_\theta}(\tau)\big]=\int R_{Y_a}(\tau)f_\theta(a)\,da,\qquad S_Y(f)=\int S_{Y_a}(f)f_\theta(a)\,da$$<div class="req">$\theta\perp$ הכניסה; לכל $a$ קבוע $Y_a$ WSS ו־$E[Y_a]$ לא תלוי ב־$a$</div>
+<p>$\mathcal F$ ליניארית, ולכן מחליפים סדר עם $\int da$. בדרך כלל $Y$ אינו גאוסי (תערובת).</p>
+<ul class="b">
+<li><b>רוחב פס אקראי</b> $\theta\sim U[0,1]$: $\int_0^1\mathbb 1\{|f|\le a\}da=(1-|f|)\mathbb 1\{|f|\le1\}$ (כי $\mathbb 1\{|f|\le a\}=\mathbb 1\{a\ge|f|\}$).</li>
+<li><b>מערכת שנבחרת פעם אחת:</b> $S_Y=E\big[|H_\theta|^2\big]S_X$, $S_{YX}=E[H_\theta]\,S_X$ (מוסכמת התרגול) — ממצעים את $|H|^2$, לא את $H$.<div class="req">$\theta$ בלתי תלוי בכניסה</div></li></ul>
+</div>
+<div class="card" id="decomp"><h4>פירוק לבעיה מוכרת</h4>
+<ul class="b">
+<li><b>דטרמיניסטי + WSS:</b> כניסה $X=x_{\det}+X_2$ (למשל $c\sin(2\pi f_0t)+N(t)$) ⟸ $Y=h*x_{\det}+Y_2$ (סופרפוזיציה). את החלק הדטרמיניסטי מעבירים כפונקציה, ואת ה־WSS עם $S_{Y_2}=|H|^2S_{X_2}$; $\mathrm{Var}Y=R_{Y_2}(0)$.<div class="req">$X_2$ WSS עם תוחלת 0</div></li>
+<li><b>הגדרה מחדש:</b> מטרה מורכבת ← בעיה סטנדרטית. למשל $e_1+7e_2$ עם $e_i=X-(X+N_i)*h$ ⟸ $\tilde X=8X$, $\tilde N=N_1+7N_2$, ואז וינר רגיל.</li></ul>
+</div>
+<div class="card key" id="nint"><h4>אינטגרלים של רעש לבן</h4>
+$$x=\int_0^Th\,n,\ y=\int_0^Tg\,n:\quad E[x^2]=K\!\int_0^T\!h^2,\quad E[xy]=K\!\int_0^T\!hg$$<div class="req">$R_n=K\delta$, תוחלת 0; $h,g$ דטרמיניסטיות</div>
+<ul class="b"><li><b>אינטגרל כפול:</b> $\int_0^T\!\!\int_0^Tg(t)h(s)K\delta(t-s)dtds=K\int_0^Tgh$ — "רק $s=t$ שורד", כי $\int g(s')\delta(s-s')ds'=g(s)$.</li><li><b>אי־תלות:</b> $\int_0^Thg=0$ ⟸ חסרי קורלציה ⟸ ב"ת, למשל $\sin,\cos$ על מחזור שלם.<div class="req">$n$ <b>גאוסי</b> (ואז $(x,y)$ גאוסיים במשותף, כי $ax+by=\int(ah+bg)n$)</div></li></ul>
+</div>
+<div class="card key" id="cint"><h4>אינטגרלים של רעש שאינו לבן</h4>
+$$\begin{gathered}x=\int_a^b n(t)\,dt,\quad y=\int_c^d n(s)\,ds\\E[xy]=\int_c^d\!\!\int_a^b R_n(t-s)\,dt\,ds\end{gathered}$$<div class="req">$n$ WSS עם תוחלת 0 (אז $E[xy]=\mathrm{cov}(x,y)$)</div>
+<ul class="b"><li><b>חישוב ישיר:</b> לצייר את התחום ב־$(t,s)$, לפצל לפי הסימן של $t-s$, ולהגביל לאזור שבו $R_n\neq0$.</li><li><b>גאוסיות:</b> אינטגרלים של אותו תהליך גאוסי הם גאוסיים במשותף (הרצאה 4).<div class="req">$n$ תהליך גאוסי; המשקלים והגבולות דטרמיניסטיים</div><div class="why">"$n(t)$ תהליך גאוסי, ולכן אינטגרלים שלו גאוסיים במשותף"</div></li></ul>
+<p class="note">קיצורים לשונות ולקטעים צמודים: תיבה <a class="ref" href="#xproc"></a>.</p>
+</div>
+<div class="card key exam" id="future"><h4>תוספות ב"ת: פירוק להפרש + עבר</h4>
+<ul class="b"><li><b>תוספות על קטעים זרים:</b> $N_s=N_t+(N_s-N_t)$ — הופך דגימות תלויות לסכום של ב"ת (פואסון, בראוני, הילוך שיכור): פילוג משותף כמכפלה, $E[N_tN_s]=E[N_t^2]+E[N_t]E[N_s-N_t]$.</li></ul>
+<p><b>משערך אופטימלי של $X_s$ מתוך $X_{t_1},\dots,X_{t_k}$</b>, כאשר $r=\max t_i\lt s$:</p>
+<ol class="s"><li>מרקוביות: נשארת רק הדגימה <b>המאוחרת ביותר</b>, $E[X_s|X_{t_1},\dots,X_{t_k}]=E[X_s|X_r]$.</li><li>מפרקים להפרש + עבר, וההתניה נופלת מההפרש:
+$$\hat X_s=X_r+E[X_s-X_r],\qquad \mathrm{MSE}=\mathrm{Var}(X_s-X_r)$$</li></ol>
+<table class="t"><tr><th>תהליך</th><th>משערך</th><th>MSE</th></tr>
+<tr><td>פואסון</td><td>$N_r+\lambda(s-r)$</td><td>$\lambda(s-r)$</td></tr>
+<tr><td>וינר</td><td>$W_r$</td><td>$\sigma^2(s-r)$</td></tr></table><p><b>בדיקה:</b> המשערך אפיני ב־$X_r$, ולכן הוא גם הליניארי האופטימלי (גם בפואסון, שאינו גאוסי), ו־$\mathrm{MSE}=\mathrm{Var}X_s-\frac{\mathrm{cov}^2(X_s,X_r)}{\mathrm{Var}X_r}$.</p>
+</div>
+</div>
+
+<h2 id="mest-ch" class="pb"><span class="num">15.</span> לבנות משערך או מסנן</h2>
+<div class="cols">
+<div class="card exam" id="est"><h4>סדר פעולות: שערוך</h4>
+<ol class="s"><li>כללי: $\hat X=E[X|Y]$ דרך הצפיפות המותנית.</li><li>גאוסיים במשותף (להצדיק קודם!): הנוסחה הליניארית — צריך רק $E[XY^T]$, $E[YY^T]$ ותוחלות.</li><li>מבקשים <b>ליניארי</b> או אין פילוג: הנוסחה הליניארית; לבדוק $E[(X-\hat X)Y_i]=0$.</li>
+<li>$\Sigma_{YY}$ לא הפיכה ⟸ יש תלות ליניארית $\underline a^T(\underline Y-E\underline Y)=0$ (למשל $Y_2=cY_1$): משמיטים מדידה מיותרת.</li>
+<li>טענה על משערך: אורתוגונליות, החלקה, הוצאת הידוע (תיבה <a class="ref" href="#guess"></a>).</li></ol>
+</div>
+<div class="card key" id="guess"><h4>"נחש ובדוק" בעזרת הניצבות</h4>
+<p><b>מתי:</b> מבקשים משערך (אופטימלי או ליניארי), או להוכיח ש"משהו" הוא $E[X|Y]$.</p>
+<ol class="s"><li>מנחשים מועמד $\hat X=g(Y)$ (מהמבנה: $W=X+Z$ ⟸ אולי $X$; מדידה חסרת קורלציה ⟸ אולי $E[X]$).</li><li><b>אופטימלי:</b> בודקים $E[(X-\hat X)h(Y)]=0$ לכל $h$ — אז $\hat X=E[X|Y]$.</li><li><b>ליניארי:</b> בודקים $E[X-\hat X]=0$ ו־$E[(X-\hat X)Y_i]=0$ לכל מדידה (בתהליך: $E[(X(t)-\hat X(t))Y(s)]=0\ \forall s$).</li></ol>
+<ul class="b">
+<li><b>מקרה נפוץ:</b> $W=X+Z$ עם $E[Zh(X)]=0\ \forall h$ ⟸ $E[W|X]=X$. למשל $Z\perp X$ ו־$EZ=0$: $E[Zh(X)]=E[Z]E[h(X)]=0$.</li>
+<li><b>מדידות חסרות קורלציה עם המשוערך</b> (למשל $\varepsilon\cdot Y$ עם $\varepsilon$ ב"ת בתוחלת 0) ⟸ המשערך הליניארי הוא $E[X]$, $\mathrm{MSE}=\mathrm{Var}X$.</li>
+<li><b>נמצאה $g$ עם $E[(X-\hat X_a)g]\neq0$?</b> $\hat X_a$ לא אופטימלי, ומשפרים: $\hat X_b=\hat X_a-\frac{E[(\hat X_a-X)g]}{E[g^2]}g(Y)$, $\mathrm{MSE}_b=\mathrm{MSE}_a-\frac{\rho^2}{E[g^2]}$, $\rho=E[(X-\hat X_a)g]$.</li>
+</ul>
+</div>
+<div class="card key exam" id="family"><h4>מסנן ממשפחה נתונה (פרמטר k)</h4>
+<ol class="s"><li>$e=h*Y-X$; לכתוב $S_e(f;k)$ עם $|H|^2$, $|H-1|^2$.</li><li>לחשב $\varepsilon(k)=\int S_e\,df$ <b>בצורה סגורה</b> (תיבה <a class="ref" href="#lor"></a>: לורנץ, שברים חלקיים). ממזערים את $E[e^2]$, לא את $S_e$ בתדר בודד.</li><li>לגזור: $\varepsilon'(k^*)=0$; לפסול שורשים מחוץ לתחום (למשל $k>0$) — ולהשתמש בתנאי הנתון.</li><li>$\varepsilon''>0$ בכל התחום + נקודה קריטית יחידה ⟸ מינימום גלובלי. להציב ולבדוק ש־$\varepsilon_{\min}>0$ ושהיא לא קטנה משגיאת וינר (חסם תחתון).</li></ol>
+</div>
+<div class="card key" id="min"><h4>מזעור על פרמטר</h4>
+<ul class="b"><li><b>תבנית ריבועית:</b> $J(a)=A+2aB+a^2C$ ($C>0$) ⟸ $a^*=-B/C$, $J_{\min}=A-B^2/C$. כך מתקבלים שיפור משערך, המשערך הליניארי וקבוע אופטימלי.</li><li><b>סדר:</b> צורה סגורה של הקריטריון, גזירה, פסילת שורשים ו־$J''>0$ — שלבים 2–4 בתיבה <a class="ref" href="#family"></a>.</li><li><b>דוגמאות:</b> סף החלטה אופטימלי ($P_e'(\gamma)=0$ ⟸ השוואת $\alpha f(\gamma|1)=(1-\alpha)f(\gamma|0)$); המעריך בצ'רנוף; פרמטר של מסנן.</li><li>ב־$\ln$ של מכפלה/מעריך קל יותר לגזור (מינימום נשמר).</li></ul>
+</div>
+</div>
+
+<div class="part pc">חלק ג · אקסטרה: טבלאות, דוגמאות, ומה שלא נלמד</div>
+<h2 id="tab-ch" class="pc"><span class="num">16.</span> טבלאות ואינטגרלים</h2>
+<div class="cols">
+<div class="card" id="dist"><h4>פילוגים נפוצים</h4>
+<table class="t"><tr><th>פילוג</th><th>הגדרה</th><th>$E$</th><th>$E[X^2]$</th><th>$\mathrm{Var}$</th></tr>
+<tr><td>ברנולי $p$</td><td>$P(1)=p$</td><td>$p$</td><td>$p$</td><td>$p(1-p)$</td></tr>
+<tr><td>בינומי $B(n,p)$</td><td>$\binom nkp^k(1-p)^{n-k}$</td><td>$np$</td><td>$np(1-p)+n^2p^2$</td><td>$np(1-p)$</td></tr>
+<tr><td>פואסון $\mu$</td><td>$e^{-\mu}\dfrac{\mu^k}{k!}$</td><td>$\mu$</td><td>$\mu+\mu^2$</td><td>$\mu$</td></tr>
+<tr><td>גאומטרי מ־0 $p$</td><td>$p(1-p)^k$</td><td>$\dfrac{1-p}p$</td><td>$\dfrac{(1-p)(2-p)}{p^2}$</td><td>$\dfrac{1-p}{p^2}$</td></tr>
+<tr><td>מעריכי $\lambda$</td><td>$\lambda e^{-\lambda x}$</td><td>$\dfrac1\lambda$</td><td>$\dfrac2{\lambda^2}$</td><td>$\dfrac1{\lambda^2}$</td></tr>
+<tr><td>אחיד $[a,b]$</td><td>$\dfrac1{b-a}$</td><td>$\dfrac{a+b}2$</td><td>$\dfrac{a^2+ab+b^2}3$</td><td>$\dfrac{(b-a)^2}{12}$</td></tr>
+<tr><td>גאוסי</td><td>$\dfrac{1}{\sqrt{2\pi\sigma^2}}e^{-\dfrac{(x-\mu)^2}{2\sigma^2}}$</td><td>$\mu$</td><td>$\sigma^2+\mu^2$</td><td>$\sigma^2$</td></tr>
+</table><p class="note">בינומי = סכום $n$ ברנולי i.i.d; $B(t/\Delta,\lambda\Delta)\to\mathrm{Pois}(\lambda t)$ כש־$\Delta\to0$. פואסון עם $\mu=\lambda T$ = מספר הגעות בקטע באורך $T$; הזמן עד ההגעה הבאה מעריכי: $P(X>x)=e^{-\lambda x}$ ("0 הגעות ב־$[0,x]$"). מספר הגעות פואסון $\lambda$ בזמן מעריכי $\mu$ = גאומטרי מ־0 עם $p=\frac{\mu}{\mu+\lambda}$.</p>
+</div>
+<div class="card key" id="four"><h4>זוגות פורייה</h4>
+<table class="t"><tr><th>זמן</th><th>תדר</th></tr>
+<tr><td>$\delta(t)\ \ /\ \ 1$</td><td>$1\ \ /\ \ \delta(f)$</td></tr>
+<tr><td>$e^{-a|t|}$</td><td>$\dfrac{2a}{a^2+(2\pi f)^2}$</td></tr>
+<tr><td>$\dfrac1{2a}e^{-a|\tau|}$</td><td>$\dfrac{1}{a^2+(2\pi f)^2}$</td></tr>
+<tr><td>$e^{-at}u(t)$</td><td>$\dfrac1{a+j2\pi f}$</td></tr>
+<tr><td>$\dfrac{\sin(2\pi a\tau)}{\pi\tau}$</td><td>$\mathbb 1\{|f|\le a\}$</td></tr>
+<tr><td>$\dfrac{\sin^2(\pi a\tau)}{\pi^2\tau^2}$</td><td>$(a-|f|)\mathbb 1\{|f|\le a\}$</td></tr>
+<tr><td>$\mathrm{rect}(t/T)\ \ /\ \ \Lambda(t/T)$</td><td>$T\mathrm{sinc}(fT)\ \ /\ \ T\mathrm{sinc}^2(fT)$</td></tr>
+<tr><td>$\cos(2\pi f_0t)$</td><td>$\dfrac12[\delta(f-f_0)+\delta(f+f_0)]$</td></tr>
+<tr><td>$e^{-\pi t^2}$</td><td>$e^{-\pi f^2}$</td></tr>
+</table><ul class="b"><li><b>שים לב:</b> $2a$ במלבן, $a$ במשולש. אפסים: $\sin(\pi x)=0\iff x\in\mathbb Z$.</li><li><b>טרפז:</b> $(c-|f|)\mathbb 1\{|f|\le a\}=(c-a)\mathbb 1\{\cdot\}+(a-|f|)\mathbb 1\{\cdot\}$ ⟸ $(c-a)\frac{\sin2\pi a\tau}{\pi\tau}+\frac{\sin^2\pi a\tau}{\pi^2\tau^2}$ ("מוסיפים ומחסירים $a$").</li><li><b>תכונות:</b> $g*h\leftrightarrow GH$, $g(t-t_0)\leftrightarrow e^{-j2\pi ft_0}G$, $g(at)\leftrightarrow\frac1{|a|}G(\frac fa)$, $g'\leftrightarrow j2\pi fG$, $g(-t)\leftrightarrow G(-f)$.</li><li><b>אפנון:</b> $g(t)\cos(2\pi f_0t)\leftrightarrow\frac12[G(f-f_0)+G(f+f_0)]$, $g(t)e^{j2\pi f_0t}\leftrightarrow G(f-f_0)$.</li><li><b>DTFT:</b> $S(f)=\sum R[m]e^{-j2\pi fm}$, $f\in[-\frac12,\frac12]$; $\mathbb 1\{|n|\le N\}\leftrightarrow\frac{\sin(\omega(N+\frac12))}{\sin(\omega/2)}$, $(2N-|n|)\mathbb 1\{|n|\le2N\}\leftrightarrow\frac{\sin^2(\omega N)}{\sin^2(\omega/2)}$.</li></ul>
+</div>
+<div class="card key" id="trig"><h4>טריגונומטריה ופאזה אחידה</h4>
+<ul class="b"><li>$\cos a\cos b=\frac12[\cos(a-b)+\cos(a+b)]$, $\sin a\sin b=\frac12[\cos(a-b)-\cos(a+b)]$.</li><li>$\sin a\cos b=\frac12[\sin(a+b)+\sin(a-b)]$, $\sin^2a=\frac{1-\cos2a}2$, $\cos^2a=\frac{1+\cos2a}2$.</li><li>$\sin^4a=\frac38-\frac12\cos2a+\frac18\cos4a$, $\cos^4a=\frac38+\frac12\cos2a+\frac18\cos4a$.</li></ul><p><b>$\phi\sim U[0,2\pi]$</b> (אותו $\phi$ בשני הגורמים — מחשבים ישירות, לא מפרקים):</p><table class="t">
+<tr><td>$E[\cos(c+k\phi)]=E[\sin(c+k\phi)]$</td><td>$0$ ($k\in\mathbb Z\setminus\{0\}$)</td></tr>
+<tr><td>$E[\sin^2(c+\phi)]=E[\cos^2(c+\phi)]$</td><td>$\dfrac12$</td></tr>
+<tr><td>$E[\sin^4(c+\phi)]=E[\cos^4(c+\phi)]$</td><td>$\dfrac38$</td></tr>
+<tr><td>$E[\sin(a+\phi)\sin(b+\phi)]=E[\cos\cos]$</td><td>$\dfrac12\cos(a-b)$</td></tr>
+<tr><td>$E[\sin(a+\phi)\cos(b+\phi)]$</td><td>$\dfrac12\sin(a-b)$</td></tr>
+<tr><td>$E[\sin^2\phi\cos^2\phi]$</td><td>$\dfrac18$</td></tr>
+</table>
+</div>
+<div class="card key" id="lor"><h4>פונקציות רציונליות (לורנץ) — $a,b>0$</h4>
+<p class="note">הצבה $t=2\pi f$: $\int g(2\pi f)df=\frac1{2\pi}\int g(t)dt$. לא לערבב צורות באמצע חישוב.</p><table class="t"><tr><th>אינטגרנד</th><th>$\int dt$</th><th>$\int df$ ($t=2\pi f$)</th></tr>
+<tr><td>$\dfrac1{a^2+t^2}$</td><td>$\dfrac\pi a$</td><td>$\dfrac1{2a}$</td></tr>
+<tr><td>$\dfrac1{(a^2+t^2)(b^2+t^2)}$</td><td>$\dfrac{\pi}{ab(a+b)}$</td><td>$\dfrac1{2ab(a+b)}$</td></tr>
+<tr><td>$\dfrac{t^2}{(a^2+t^2)(b^2+t^2)}$</td><td>$\dfrac{\pi}{a+b}$</td><td>$\dfrac1{2(a+b)}$</td></tr>
+<tr><td>$\dfrac1{(a^2+t^2)^2}$</td><td>$\dfrac{\pi}{2a^3}$</td><td>$\dfrac1{4a^3}$</td></tr>
+<tr><td>$\dfrac{t^2}{(a^2+t^2)^2}$</td><td>$\dfrac{\pi}{2a}$</td><td>$\dfrac1{4a}$</td></tr>
+</table><ul class="b"><li><b>שברים חלקיים:</b> $\frac1{(a^2+t^2)(b^2+t^2)}=\frac1{b^2-a^2}\big(\frac1{a^2+t^2}-\frac1{b^2+t^2}\big)$, $\frac{t^2}{(\cdot)(\cdot)}=\frac1{b^2-a^2}\big(\frac{b^2}{b^2+t^2}-\frac{a^2}{a^2+t^2}\big)$.<div class="req">$a\neq b$ (ב־$a=b$ התוצאה הסופית נכונה מרציפות)</div></li><li class="warn">$\frac{t^2}{a^2+t^2}=1-\frac{a^2}{a^2+t^2}$ — לבד מתבדר; לא לפרק לאיברים מתבדרים.</li><li><b>בדיקה דרך פורייה:</b> $\int S\,df=R(0)$, ו־$\frac1{a^2+(2\pi f)^2}\leftrightarrow\frac1{2a}e^{-a|\tau|}$.</li><li><b>שטח טרפז:</b> $\int_{-a}^a(c-|f|)df=2ac-a^2$.</li></ul>
+</div>
+<div class="card" id="tint"><h4>מעריכיים, גאוסיים, sinc וטריגו</h4>
+<ul class="b"><li>$\int_0^\infty e^{-at}dt=\frac1a$, $\int_{-\infty}^\infty e^{-a|t|}dt=\frac2a$, $\int_0^\infty t^ne^{-at}dt=\frac{n!}{a^{n+1}}$ (למשל $\int_0^\infty\mu e^{-(\lambda+\mu)t}\frac{(\lambda t)^k}{k!}dt=\frac{\mu\lambda^k}{(\lambda+\mu)^{k+1}}$).</li><li>$\int_0^\infty e^{-at}\cos(bt)\,dt=\frac{a}{a^2+b^2}$, $\int_{-\infty}^\infty e^{-ax^2+bx}dx=\sqrt{\frac\pi a}\,e^{b^2/4a}$ ($a>0$).</li><li>$\int e^{bx}\sin ax\,dx=\frac{e^{bx}(b\sin ax-a\cos ax)}{a^2+b^2}$, $\int e^{bx}\cos ax\,dx=\frac{e^{bx}(a\sin ax+b\cos ax)}{a^2+b^2}$.</li><li>$\int e^{-\frac{x^2}{2\sigma^2}}dx=\sqrt{2\pi\sigma^2}$, $\int x^2e^{-\frac{x^2}{2\sigma^2}}dx=\sigma^2\sqrt{2\pi\sigma^2}$ (חצי ציר: חצי).</li><li>$\int\frac{\sin\pi Bt}{\pi t}dt=1$, $\int\big(\frac{\sin\pi Bt}{\pi t}\big)^2dt=B$ (פרסבל).</li><li>$\int_0^{2\pi}\sin t\cos t=0$, $\int_0^{2\pi}\sin^2=\int_0^{2\pi}\cos^2=\pi$, $\int_0^{2\pi}\sin^4=\frac{3\pi}4$; $\int_0^{2\pi}\cos(kt+c)dt=0$ ($k\neq0$ שלם).</li></ul>
+</div>
+<div class="card" id="dsum"><h4>סכומים כפולים עם δ</h4>
+<ul class="b"><li><b>סכום כפול:</b> $\sum_{i\in I}\sum_{j\in J}\delta[i-j]=|I\cap J|$ (מספר האינדקסים המשותפים), ומכאן $\sum_{i=1}^n\sum_{j=1}^m\delta[i-j]=\min(n,m)$.</li><li><b>שני חלונות:</b> $\sum_{i=n-K}^{n+K}\sum_{j=m-K}^{m+K}\delta[i-j]=(2K+1-|n-m|)\mathbb 1\{|n-m|\le2K\}$.</li><li><b>חלון ונקודה:</b> $\sum_{i=n-K}^{n+K}\delta[i-m]=\mathbb 1\{|n-m|\le K\}$.</li></ul>
+</div>
+<div class="card" id="alg"><h4>אלגברה שימושית</h4>
+<ul class="b"><li><b>סדרה הנדסית:</b> $\sum_{k=0}^{n-1}r^k=\frac{1-r^n}{1-r}$, $\ \sum_{k=0}^{\infty}r^k=\frac1{1-r}$, $\sum_{k\ge0}kr^k=\frac{r}{(1-r)^2}$, $\sum_{k\ge0}k^2r^k=\frac{r(1+r)}{(1-r)^3}$<div class="req">לסכומים האינסופיים $|r|\lt1$</div></li><li><b>הפיכת 2×2:</b> $\begin{pmatrix}a&b\\c&d\end{pmatrix}^{-1}=\frac1{ad-bc}\begin{pmatrix}d&-b\\-c&a\end{pmatrix}$<div class="req">$ad-bc\neq0$ (אחרת — מדידות תלויות ליניארית)</div></li><li><b>פונקציית Q:</b> $Q(z)=P(N(0,1)>z)$, $Q(-z)=1-Q(z)$, $P(N(\mu,\sigma^2)>a)=Q\big(\frac{a-\mu}{\sigma}\big)$.</li><li><b>גבול מעריכי:</b> $(1+\frac an+o(\frac1n))^n\to e^a$; למשל $(1-\lambda\Delta+o(\Delta))^{t/\Delta}\to e^{-\lambda t}$. <b>$o(\Delta)$</b> = כל ביטוי עם $o(\Delta)/\Delta\to0$.</li></ul>
+</div>
+</div>
+
+<h2 id="ex-ch" class="pc"><span class="num">17.</span> דוגמאות מוכרות</h2>
+<div class="cols">
+<div class="card" id="exproc"><h4>תהליכים</h4>
+<ul class="b"><li><b>סינוס עם פאזה אקראית:</b> $x_t=A\cos(2\pi ft+\phi)$: $\mu=0$, $R_x(\tau)=\frac12E[A^2]\cos(2\pi f\tau)$. בלי פאזה אקראית — לא סטציונרי.<div class="req">$\phi\sim U[0,2\pi]$ ובלתי תלוי ב־$A$</div><div class="why">"$\phi$ אחיד על $[0,2\pi]$, ולכן $E[\cos(2\pi ft+\phi)]$ הוא אינטגרל של קוסינוס על מחזור שלם $=0$, לכל $t$"</div></li><li><b>מטבע:</b> $x[n]=C(-1)^n$, $C=\pm1$: הוגן — SSS; לא הוגן — $E[x[1]]\neq E[x[2]]$, לא WSS.</li><li><b>הילוך שיכור:</b> $S_n=\sum_1^nX_i$, $X_i=\pm1$ i.i.d: $\mu=0$, $R_S(n_1,n_2)=\min(n_1,n_2)$; תוספות ב"ת, לא סטציונרי. מרקובי הומוגני: $G(z,x)=\frac12$ אם $|x-z|=1$, אחרת 0.</li><li><b>מנייה בינומית:</b> $s[n]=\sum_1^n\beta[m]\sim B(n,p)$, $R_s=p\min(n,m)+p^2(nm-\min(n,m))$; לא סטציונרי.</li><li><b>אפנון ריבועי:</b> $X=A\cos2\pi f_ct-B\sin2\pi f_ct$: $R_X=\cos(2\pi f_c\tau)R_A$, $S_X=\frac12[S_A(f-f_c)+S_A(f+f_c)]$. רק $A\cos$ — לא WSS.<div class="req">$A,B$ ב"ת, תוחלת 0, $R_A=R_B$</div></li><li><b>AR(1):</b> $X_{i+1}=\alpha X_i+V_i$: $\mathrm{Var}X_i=\alpha^{2i}\mathrm{Var}X_0+\sigma_V^2\frac{1-\alpha^{2i}}{1-\alpha^2}$.<div class="req">$V_i$ i.i.d, ב"ת ב־$X_0$, תוחלת 0; $\alpha^2\neq1$</div></li></ul>
+</div>
+<div class="card" id="exsys"><h4>מערכות</h4>
+<ul class="b"><li><b>LPF אידיאלי:</b> $H=\mathbb 1\{|f|\le\theta\}$ ⟸ $S_y=S_x\mathbb 1\{|f|\le\theta\}$ ($|H|^2=H$).</li><li><b>גזירה:</b> $Y=X'$: $H=j2\pi f$, $S_Y=(2\pi f)^2S_X$, $R_{X'}(\tau)=-R_X''(\tau)$.</li><li><b>מסנן מסדר ראשון:</b> $H=\frac{k}{k+j2\pi f}$: $|H|^2=\frac{k^2}{k^2+(2\pi f)^2}$, $|H-1|^2=\frac{(2\pi f)^2}{k^2+(2\pi f)^2}$ ($H-1=\frac{-j2\pi f}{k+j2\pi f}$). $|z|^2=zz^*$, לא $z^2$.</li><li><b>הד:</b> $h_1=\delta+\frac12\delta(t-t_0)$: $|H_1|^2=\frac54+\cos(2\pi ft_0)$.</li></ul>
+</div>
+<div class="card" id="exest"><h4>משערכים</h4>
+<ul class="b"><li><b>אות בינארי ברעש:</b> $E[A|Y]=\tanh(Y/\sigma^2)$.<div class="req">$Y=A+N$, $A=\pm1$ בהסתברות ½, $N\sim N(0,\sigma^2)$ ב"ת ב־$A$</div></li><li><b>מדידה הפיכה:</b> $\underline Y=\Gamma\underline X+\underline b$ ⟸ $\hat{\underline X}=\Gamma^{-1}(\underline Y-\underline b)=\underline X$, שגיאה 0.</li><li><b>חיזוי מצעד $l$:</b> $\hat X[n]=\frac{R_X[l]}{R_X[0]}X[n-l]$; אם גאוסי — זה $E[X[n]|X[n-l]]$.<div class="req">$X$ WSS, תוחלת 0</div></li><li><b>$Y=X+N$ עם $\rho=\mathrm{cov}(X,N)$:</b> $\hat X=\frac{\sigma_X^2+\rho}{\sigma_X^2+\sigma_N^2+2\rho}Y$, $\mathrm{MSE}=\frac{\sigma_X^2\sigma_N^2-\rho^2}{\sigma_X^2+\sigma_N^2+2\rho}$ (תוחלות 0).</li></ul>
+</div>
+<div class="card" id="exmark"><h4>שרשראות מרקוב</h4>
+<ul class="b"><li><b>i.i.d:</b> מרקובי הומוגני, $G(z,x)=P(X=x)$ — לא תלוי אפילו ב־$z$.</li><li><b>★ תור M/M/1:</b> הגעות פואסון $\lambda$, שירות מעריכי $\mu$; $X_n$ = מספר בתור כשהלקוח ה־$n$ מסיים. $K$ = הגעות בזמן שירות אחד (מקפיאים את זמן השירות $t$ ומחליקים):
+$$P(K=k)=\int_0^\infty\mu e^{-\mu t}e^{-\lambda t}\frac{(\lambda t)^k}{k!}dt=\frac{\mu}{\mu+\lambda}\Big(\frac{\lambda}{\mu+\lambda}\Big)^k$$
+$$G(z,x)=\begin{cases}P(K=x),&z=0\\P(K=x-z+1),&z\ge1,\ x\ge z-1\\0,&z\ge1,\ x\lt z-1\end{cases}$$
+מרקובי והומוגני: $X_{n+1}$ תלוי רק ב־$X_n$ ובהגעות החדשות.</li></ul>
+</div>
+<div class="card" id="exbasis"><h4>בניית רעש לבן מבסיס אורתונורמלי</h4>
+<ul class="b"><li><b>בסיס שלם:</b> $\int_0^1e_ie_j=\delta_{ij}$, $f=\sum_i(\int fe_i)e_i$, $\sum_ie_i(t)e_i(s)=\delta(t-s)$.</li><li><b>רעש לבן כטור:</b> $n(t)=\sum_ia_ie_i(t)$ ⟸ $R_n(t,s)=N_0\delta(t-s)$, גאוסי. ל־$\frac{N_0}2\delta$: $a_i\sim N(0,\frac{N_0}2)$.<div class="req">$a_i\sim N(0,N_0)$ i.i.d</div></li></ul>
+</div>
+</div>
+
+<h2 id="ext-ch" class="pc"><span class="num">18.</span> תוצאות שלא נלמדו — במבחן מוכיחים בקצרה, לא מצטטים</h2>
+<div class="cols">
+<div class="card" id="xrv"><h4>משתנים, וקטורים ותוחלת מותנית <span class="ext"></span></h4>
+<ul class="b"><li><b>תוחלת דרך זנבות:</b> $E[X]=\int_0^\infty P(X>t)\,dt$; בשלם $E[N]=\sum_{k\ge1}P(N\ge k)$.<div class="req">$X\ge0$</div></li><li><b>סכום ויחס (גם כשתלויים):</b> $f_{X+Y}(s)=\int f_{X,Y}(s-y,y)\,dy$, $f_{X/Y}(r)=\int|y|\,f_{X,Y}(ry,y)\,dy$. ב"ת — הראשון הוא קונבולוציה.</li><li><b>סכום עם מספר אקראי $N$:</b> $\Phi_S(\omega)=E\big[\Phi_B(\omega)^N\big]$. למשל $N\sim\mathrm{Pois}(\lambda)$, $B\sim\mathrm{Ber}(p)$: $\Phi_S=e^{-\lambda p(1-e^{j\omega})}$ ⟸ $S\sim\mathrm{Pois}(\lambda p)$ ("דילול").</li><li><b>סכום עם מספר אקראי — מומנטים:</b> $S=\sum_{i=1}^NX_i$: $E[S]=\mu E[N]$, $\mathrm{Var}S=\sigma^2E[N]+\mu^2\mathrm{Var}N$ (שונות שלמה בהתניה ב־$N$).<div class="req">$X_i$ i.i.d עם $\mu,\sigma^2$, ו־$N$ בלתי תלוי בכל הסדרה</div></li><li><b>מתאם אחרי אפיני:</b> $\rho(aX+b,cY+d)=\mathrm{sgn}(ac)\,\rho(X,Y)$.</li><li><b>ביטול תלות בין שני רכיבים:</b> $\tilde Y_1=Y_1$, $\tilde Y_2=Y_2-aY_1$ עם $a=\frac{\mathrm{cov}(Y_1,Y_2)}{\mathrm{Var}(Y_1)}$ ⟸ $\tilde Y_1,\tilde Y_2$ ב"ת, $\mathrm{Var}(\tilde Y_2)=\mathrm{Var}(Y_2)-\frac{\mathrm{cov}^2(Y_1,Y_2)}{\mathrm{Var}(Y_1)}$. בלי ערכים עצמיים; להרבה רכיבים — הלבנה (תיבה <a class="ref" href="#diag"></a>).<div class="req">$(Y_1,Y_2)$ גאוסיים במשותף, $\mathrm{Var}(Y_1)>0$</div></li><li><b>אפיון אי־תלות:</b> $X\perp Y\iff E[g(X)|Y]=E[g(X)]$ לכל $g$ חסומה (עם $g=\mathbb 1\{X\le\alpha\}$ מקבלים פירוק של $F_{X,Y}$).</li>
+<li><b>קווריאנס שלם:</b> $\mathrm{cov}(X,Z)=E[\mathrm{cov}(X,Z|Y)]+\mathrm{cov}(E[X|Y],E[Z|Y])$ — פרמטר משותף יוצר קורלציה גם בין משתנים שב"ת בהינתן הפרמטר.</li>
+<li><b>ינסן מותנה:</b> $(E[X|Y])^2\le E[X^2|Y]\Rightarrow E[(E[X|Y])^2]\le E[X^2]$; שוויון ⟺ $X$ פונקציה של $Y$.</li></ul>
+</div>
+<div class="card" id="xproc"><h4>תהליכים וספקטרום <span class="ext"></span></h4>
+<ul class="b"><li><b>$R_x(T)=R_x(0)$</b> ⟸ $E[(x(t+T)-x(t))^2]=0$ ⟸ $x(t+T)=x(t)$ בהסתברות 1 ⟸ $R_x(\tau+T)=R_x(\tau)$.</li><li>$R_x$ קבועה על קטע שמכיל מחזור שלם ⟸ קבועה בכל מקום, $=E[x^2]$.</li><li><b>$R_x(T)=-R_x(0)$</b> (עם +) ⟸ $x(t+T)=-x(t)$.</li><li><b>דגימות i.i.d:</b> $\{Y(nT)\}$ i.i.d ⟺ $C_Y(kT)=0\ \forall k\neq0$.<div class="req">$Y$ גאוסי ו־WSS</div></li><li><b>★ סכום נע:</b> $X[n]=\sum_{m=n-K}^{n+K}N[m]$: $R_X[k]=\sigma^2(2K+1-|k|)\mathbb 1\{|k|\le2K\}$, $R_{XN}[k]=E[X[n]N[n+k]]=\sigma^2\mathbb 1\{|k|\le K\}$. WSS, ואם $N$ גאוסי — גאוסי ו־SSS.<div class="req">$N$ i.i.d (או לבן), תוחלת 0, שונות $\sigma^2$</div></li><li><b>שתי כניסות:</b> $Y=a*X+b*Z$: $S_Y=|A|^2S_X+|B|^2S_Z+2\,\mathrm{Re}(AB^*S_{XZ})$.<div class="req">$X,Z$ JWSS (מוסכמת התרגול)</div></li><li><b>אמפליטודה ותדר אקראיים:</b> $X=A\cos(2\pi Ft+\Theta)$: $R_X(\tau)=\frac12E[A^2\cos(2\pi F\tau)]$; אם $A\perp F$: $\frac12E[A^2]\,\mathrm{Re}\,\Phi_F(2\pi\tau)$.<div class="req">$\Theta\sim U[0,2\pi]$ בלתי תלוי ב־$(A,F)$</div></li><li><b>אפנון תהליך:</b> $Y=X(t)\cos(2\pi f_0t+\Theta)$: $R_Y=\frac12R_X(\tau)\cos(2\pi f_0\tau)$, $S_Y=\frac14[S_X(f-f_0)+S_X(f+f_0)]$.<div class="req">$X$ WSS, $\Theta\sim U[0,2\pi]$ בלתי תלוי ב־$X$</div></li><li><b>דגימה והתחזות:</b> $Y[n]=X(nT)$ ⟸ $S_Y(\nu)=\frac1T\sum_{k}S_X\big(\frac{\nu-k}T\big)$, $|\nu|\le\frac12$.</li><li><b>קיצור לשונות:</b> $\mathrm{Var}\Big(\int_0^Tn\,dt\Big)=2\int_0^T(T-\tau)R_n(\tau)\,d\tau$. תלוי רק באורך הקטע, ולכן קטעים באותו אורך נותנים אותה שונות.</li><li><b>שני קטעים צמודים באורך $T$:</b> $\mathrm{cov}=\int_0^T\tau R_n(\tau)d\tau+\int_T^{2T}(2T-\tau)R_n(\tau)d\tau$.</li></ul>
+</div>
+<div class="card" id="xincr"><h4>תוספות חופפות ווינר מותנה <span class="ext"></span></h4>
+$$\mathrm{cov}\big(X_b-X_a,\ X_d-X_c\big)=v\cdot L,\qquad L=\max\big(0,\ \min(b,d)-\max(a,c)\big)$$<div class="req">תוספות חסרות קורלציה בקטעים זרים, ושונות התוספת $=v\cdot$אורך</div><p>$v=\frac{N_0}2$ לבראוני (או $K$ לאינטגרל של רעש לבן $K\delta$), $v=\lambda$ לפואסון. מפרקים בנקודות הקצה: רק החלק המשותף תורם. בדיד: חלון נע באורך $L_w$ — $C[k]=\sigma^2\max(0,L_w-|k|)$; כללי $C_Y[k]=\sigma^2\sum_ia_{i+k}a_i$.</p><ul class="b"><li><b>התניה</b> ($c=\frac{N_0}2$): $W_s\mid W_t=x\sim N\big(\frac stx,\ c\frac{s(t-s)}t\big)$ ($s\lt t$); בין שתי תצפיות התוחלת היא אינטרפולציה ליניארית.</li></ul>
+</div>
+<div class="card" id="xpois"><h4>פואסון: התניות וזמני הגעה <span class="ext"></span></h4>
+<ul class="b"><li><b>ספירה ↔ זמן:</b> $\{T_k\le t\}=\{N_t\ge k\}$, ולכן $P(T_k\le t)=1-e^{-\lambda t}\sum_{i=0}^{k-1}\frac{(\lambda t)^i}{i!}$.</li><li><b>זמן ההגעה ה־$k$:</b> סכום $k$ מעריכיים ב"ת: $f_{T_k}(t)=\frac{\lambda^kt^{k-1}e^{-\lambda t}}{(k-1)!}$, $E=\frac k\lambda$, $\mathrm{Var}=\frac k{\lambda^2}$.</li><li><b>התניה בספירה:</b> $N_s\mid N_t=n\sim\mathrm{Bin}(n,\frac st)$; $T_1\mid N_t=1\sim U[0,t]$; $E[T_k\mid N_t=n]=\frac{kt}{n+1}$ (זמני ההגעה = אחידים ממוינים).<div class="req">$s\le t$, $k\le n$</div></li><li><b>התניה בזמן הגעה:</b> $N_t\mid T_k=u\sim k+\mathrm{Pois}(\lambda(t-u))$.<div class="req">$t\ge u$</div></li><li><b>דילול:</b> כל הגעה מסומנת בהסתברות $p$ באופן ב"ת ⟸ שני תהליכי פואסון <b>ב"ת</b> בקצבים $\lambda p$, $\lambda(1-p)$. <b>איחוד</b> תהליכים ב"ת: הקצבים מתחברים.</li><li><b>קצב אקראי $\Lambda$:</b> מתנים בקצב. לקטעים זרים $I_1,I_2$: $\mathrm{cov}(N(I_1),N(I_2))=|I_1||I_2|\mathrm{Var}\Lambda$ — כבר לא ב"ת.</li></ul>
+</div>
+<div class="card" id="xmark"><h4>מרקוב: כתיב מטריצי <span class="ext"></span></h4>
+<ul class="b"><li><b>צ'פמן–קולמוגורוב:</b> מטריצת $n$ הצעדים היא $G_1G_2\cdots G_n$; בהומוגני $P(X_n=y\mid X_0=x)=[G^n]_{xy}$.<div class="why">"הנוסחה הרקורסיבית ל־$n$ צעדים היא כפל מטריצות, ולכן (הומוגני) $P(X_n=y|X_0=x)=[G^n]_{xy}$". מספיק להשאיר בעזרת רכיבי $G$, בלי להציב</div></li><li><b>פילוג בזמן $n$:</b> $p_n=p_0G^n$ ($p$ וקטור <b>שורה</b>, כופלים מימין).</li><li><b>התניה בשני קצוות:</b> $P(X_r=k\mid X_0=i,X_n=j)=\frac{(G^r)_{ik}(G^{n-r})_{kj}}{(G^n)_{ij}}$.</li><li><b>פונקציה של המצב:</b> $E[g(X_{n+k})\mid X_n=i]=(G^k\underline g)_i$ ($\underline g$ וקטור <b>עמודה</b> של ערכי $g$).</li></ul>
+</div>
+<div class="card" id="xtwo"><h4>שרשרת עם שני מצבים <span class="ext"></span></h4>
+<p>$a=G_{12}$, $b=G_{21}$, $x_n=P(X_n=1)$: $x_{n+1}=b+(1-a-b)x_n$, ולכן
+$$x_n=\pi_1+(x_0-\pi_1)(1-a-b)^n,\qquad \pi_1=\frac{b}{a+b}$$</p><div class="req">$a+b>0$ (ב־$a+b=0$ שני המצבים סופגים; ב־$a+b=2$ החלפה דטרמיניסטית ואין גבול)</div>
+</div>
+<div class="card" id="xfilt"><h4>סינון וגילוי <span class="ext"></span></h4>
+<ul class="b"><li><b>עם עיוות:</b> $H=\frac{S_XH_1^*}{S_X|H_1|^2+S_n}$, $\mathrm{MMSE}=\int\frac{S_XS_n}{S_X|H_1|^2+S_n}df$; $S_n\to0$: $H=1/H_1$.</li><li><b>מטרה מסוננת</b> $D=g*X$: אותה נוסחה עם $S_{DY}=GS_{XY}$, $S_D=|G|^2S_X$ (מוסכמת התרגול).</li><li><b>דוגמה:</b> $R_x=e^{-a|\tau|}$, $S_n=\frac{N_0}2$: $h=\frac{2a}{N_0b}e^{-b|t|}$, $b^2=a^2+\frac{4a}{N_0}$, $\mathrm{MMSE}=\frac ab=\frac{N_0}2h(0)$.</li><li><b>החלטה:</b> $\hat i=0\iff x>0$, $P_e=Q(\sqrt{2/N_0})$.<div class="req">הסתברויות א־פריורי שוות</div></li></ul>
+</div>
+</div>
