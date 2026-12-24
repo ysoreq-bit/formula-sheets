@@ -1,5 +1,5 @@
 // Reads JSON [{tex, display}] from stdin, writes JSON [svgString] to stdout.
-const MJ = process.env.MJ_DIR + '/node_modules/mathjax-full/js/';
+const MJ = 'mathjax-full/js/';
 const {mathjax} = require(MJ + 'mathjax.js');
 const {TeX} = require(MJ + 'input/tex.js');
 const {SVG} = require(MJ + 'output/svg.js');
@@ -13,6 +13,6 @@ let data = '';
 process.stdin.on('data', c => (data += c));
 process.stdin.on('end', () => {
   const out = JSON.parse(data).map(({tex, display}) =>
-    adaptor.outerHTML(adaptor.firstChild(doc.convert(tex, {display, em: 16, ex: 8, containerWidth: 680}))));
+    adaptor.outerHTML(adaptor.firstChild(doc.convert(tex, {display, em: 16, ex: 7.2, containerWidth: 680}))));
   process.stdout.write(JSON.stringify(out));
 });

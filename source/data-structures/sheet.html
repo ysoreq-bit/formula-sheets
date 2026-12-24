@@ -1,0 +1,271 @@
+<header class="title">
+<h1>מבני נתונים – דף נוסחאות</h1>
+<div class="sub">עודכן: 16.12.2026</div>
+</header>
+
+<!-- ================ -->
+<h2>1. סימון אסימפטוטי</h2>
+<p>הטבלה מהתרגול (<bdi>n ∈ ℕ</bdi>, וכל הקבועים <bdi>c, c₁, c₂</bdi> חיוביים):</p>
+<table>
+<tr><th>סימון</th><th>הגדרה</th><th>צורת גבול</th></tr>
+<tr><td><bdi>f = O(g)</bdi> – חסם עליון</td><td><bdi>∃c, N₀ &gt; 0 ∀n ≥ N₀: f(n) ≤ c·g(n)</bdi></td><td><bdi>lim f/g = L &lt; ∞</bdi></td></tr>
+<tr><td><bdi>f = Ω(g)</bdi> – חסם תחתון</td><td><bdi>∃c, N₀ &gt; 0 ∀n ≥ N₀: c·g(n) ≤ f(n)</bdi></td><td><bdi>lim g/f = L &lt; ∞</bdi></td></tr>
+<tr><td><bdi>f = Θ(g)</bdi> – חסם הדוק</td><td><bdi>∃c₁, c₂, N₀ &gt; 0 ∀n ≥ N₀: c₁·g(n) ≤ f(n) ≤ c₂·g(n)</bdi></td><td>O וגם Ω</td></tr>
+<tr><td><bdi>f = o(g)</bdi> – עליון ממש</td><td><bdi>∀c ∃N₀ &gt; 0 ∀n ≥ N₀: f(n) &lt; c·g(n)</bdi></td><td><bdi>lim f/g = 0</bdi></td></tr>
+<tr><td><bdi>f = ω(g)</bdi> – תחתון ממש</td><td><bdi>∀c ∃N₀ &gt; 0 ∀n ≥ N₀: c·g(n) &lt; f(n)</bdi></td><td><bdi>lim g/f = 0</bdi></td></tr>
+</table>
+<p>שימו לב: מבחן הגבול ל-Ω בקורס נכתב דרך <bdi>lim g/f</bdi> ולא דרך <bdi>lim f/g</bdi>.</p>
+<p><strong>משפטים ותכונות</strong></p>
+<ul>
+<li><bdi>f = Θ(g) ⇔ f = O(g)</bdi> וגם <bdi>f = Ω(g)</bdi>.</li>
+<li>טרנזיטיביות: <bdi>f = O(g), g = O(h) ⇒ f = O(h)</bdi>. אותו דבר ל-Ω.</li>
+<li>פולינום ממעלה d עם <bdi>a_d &gt; 0: p(n) = Θ(n^d)</bdi>. מתעלמים מאיברים לא דומיננטיים ומקבועים.</li>
+<li>o גורר O, אבל לא להפך. דוגמה: <bdi>n = o(n²), n = o(n log n), n ≠ o(n)</bdi>.</li>
+<li>חשבון: <bdi>n² + O(n) = O(n²) · O(n) + o(n) = O(n) · Θ(n²) + O(n) = Θ(n²) · n·O(1) = O(n) · O(n)·O(n) = O(n²). o(n) + Ω(n)</bdi> – לא ניתן לדעת.</li>
+</ul>
+<p><strong>אזהרות ודוגמאות נגדיות</strong></p>
+<ul>
+<li><bdi>f = O(g)</bdi> לא גורר <bdi>g = O(f)</bdi>. דוגמה: <bdi>n = O(n²)</bdi> אבל <bdi>n² ≠ O(n)</bdi>.</li>
+<li><bdi>2ⁿ = O(2²ⁿ)</bdi> אבל <bdi>2ⁿ ≠ Ω(2²ⁿ)</bdi>, ולכן גם לא Θ. קבוע במעריך משנה את הסדר.</li>
+<li><bdi>f = Θ(g)</bdi> לא גורר <bdi>f − g = o(g)</bdi>. דוגמה: <bdi>f = 2n, g = n</bdi>.</li>
+<li><bdi>log f = Θ(log g)</bdi> לא גורר <bdi>f = Θ(g)</bdi>. דוגמה: <bdi>f = n, g = n²</bdi>.</li>
+<li><bdi>log(n!) = Θ(n log n)</bdi>.</li>
+<li><bdi>n¹⁰⁰ = o(1.01ⁿ)</bdi>: כל פולינום קטן ממש מכל אקספוננט עם בסיס <bdi>&gt; 1</bdi>.</li>
+</ul>
+<p><strong>סדר גידול נפוץ (מהאיטי למהיר)</strong></p>
+<div class="tex">$$1\;  &lt; \; \log{\log n}\;  &lt; \; \log n\;  &lt; \; \sqrt{n}\;  &lt; \; n\;  &lt; \; n\log n\;  &lt; \; n^{2}\;  &lt; \; n^{3}\;  &lt; \; 2^{n}\;  &lt; \; n!\;  &lt; \; n^{n}$$</div>
+<p><strong>תבנית פתרון ל"הוכח/הפרך <bdi>O, Ω, Θ</bdi>"</strong></p>
+<ol>
+<li>מחשבים <bdi>lim f/g</bdi>. מחלקים באיבר הדומיננטי, ולביטויי log ושורש משתמשים בלופיטל.</li>
+<li>הגבול סופי ⇐ <bdi>f = O(g)</bdi>. הגבול 0 ⇐ גם <bdi>f = o(g)</bdi>.</li>
+<li><bdi>lim g/f = 1 / lim f/g</bdi>. אם הוא סופי ⇐ <bdi>f = Ω(g)</bdi>. אם הוא <bdi>∞ ⇒ f ≠ Ω(g) ⇒ f ≠ Θ(g)</bdi>.</li>
+<li>כשנדרשת הוכחה לפי הגדרה: מציגים c ו-N₀ מפורשים ומוכיחים לכל <bdi>n ≥ N₀</bdi>, בהערכה ישירה או באינדוקציה.</li>
+</ol>
+<p>דוגמה מההרצאה: <bdi>½n² − 3n = Θ(n²)</bdi> עם <bdi>N₀ = 9, c₁ = 1/6, c₂ = 1/2</bdi> (מתוך <bdi>c₁ ≤ 1/2 − 3/n ≤ c₂</bdi>) (בתרגול: <bdi>c₁ = 0.07, c₂ = 0.5, N₀ = 7</bdi>).</p> 
+
+<!-- ================ -->
+<h2>2. סכומים, לוגריתמים וזהויות</h2>
+<div class="tex">$$\sum_{i = 1}^{n}i = \frac{n(n + 1)}{2} = \Theta(n^{2}) \qquad \sum_{i = 0}^{k}2^{i} = 2^{k + 1} - 1 \qquad \sum_{i = 0}^{\infty}x^{i} = \frac{1}{1 - x}\; \; (0 &lt; x &lt; 1)$$</div>
+<div class="tex">$$\sum_{k = 0}^{\infty}k  x^{k} = \frac{x}{(1 - x)^{2}}\; \; (0 &lt; x &lt; 1) \qquad \sum_{i = 1}^{n}\frac{1}{i} = H_{n} \approx \ln n \qquad \binom{n}{2} = \frac{n(n - 1)}{2}$$</div>
+<div class="tex">$$\log_{a}n = \frac{\log_{b}n}{\log_{b}a} \qquad a^{\log_{b}n} = n^{\log_{b}a} \qquad n! \leq n^{n},\; \; n! \geq \left( \frac{n}{2} \right)^{n/2}$$</div>
+<ul>
+<li>שינוי בסיס הלוגריתם משנה רק קבוע, ולכן log₂n ו-log₃n שקולים אסימפטוטית.</li>
+<li>עץ בינארי מלא בגובה <bdi>h: n = 2^(h+1) − 1</bdi> צמתים, ולכן <bdi>h = log(n+1) − 1 = Θ(log n)</bdi>.</li>
+<li><bdi>n/2^k = 1</bdi> אחרי <bdi>k = log₂n</bdi> חלוקות ב-2. <bdi>√</bdi> חוזר מקטין את <bdi>log n</bdi> פי 2, ולכן לוקח <bdi>log log n</bdi> צעדים.</li>
+</ul>
+
+<!-- ================ -->
+<h2>3. נוסחאות נסיגה</h2>
+<p>אלגוריתם רקורסיבי שמחלק קלט בגודל n ל-a תת-בעיות בגודל <bdi>n/b</bdi>, ועושה <bdi>f(n)</bdi> עבודה לחלוקה ולאיחוד:</p>
+<div class="tex">$$T(n) = a  T\left( \frac{n}{b} \right) + f(n) \qquad a \geq 1,\; b &gt; 1$$</div>
+<p><strong>ארבע שיטות פתרון</strong></p>
+<ol>
+<li><strong>הצבה חוזרת (איטרציה):</strong> פורסים עד שמזהים תבנית, ואז מציבים את תנאי העצירה. דוגמה ממיון מיזוג: <bdi>T(n) = 2^i·T(n/2^i) + i·n</bdi>, ועם <bdi>i = log n</bdi> מקבלים <bdi>n + n log n</bdi>.</li>
+<li><strong>עץ רקורסיה:</strong> כל צומת = העבודה בקריאה אחת. סוכמים כל רמה, ואז את כל הרמות. טוב לניחוש.</li>
+<li><strong>ניחוש + הוכחה באינדוקציה (הצבה):</strong> מוכיחים <bdi>T(n) ≤ c·g(n)</bdi> עם <strong>אותו</strong> c בהנחה ובמסקנה. אם הבסיס נכשל (למשל <bdi>log 1 = 0</bdi>), מזיזים את הבסיס ל-<bdi>n = 2</bdi>. אם הצעד נכשל, מחזקים את הטענה (למשל <bdi>c·n(log n + 1)</bdi> במקום <bdi>c·n log n</bdi>).</li>
+<li><strong>משפט האב</strong> – בסעיף הבא.</li>
+</ol>
+<p><strong>החלפת משתנים</strong> (כשיש <bdi>√n</bdi>): מציבים <bdi>n = 2^m</bdi>, כלומר <bdi>m = log n</bdi>, ומגדירים <bdi>S(m) = T(2^m)</bdi>.</p>
+<div class="tex">$$T(n) = 2T(\sqrt{n}) + \log n\;  \Rightarrow \; S(m) = 2S(m/2) + m = \Theta(m\log m)\;  \Rightarrow \; T(n) = \Theta(\log n \cdot \log{\log n})$$</div>
+<p><strong>נוסחאות שכדאי לזכור (מהקורס)</strong></p>
+<table>
+<tr><th>נוסחה</th><th>פתרון</th><th>מקור</th></tr>
+<tr><td><bdi>T(n) = T(n/2) + Θ(1)</bdi></td><td><bdi>Θ(log n)</bdi></td><td>חיפוש בינארי, חזקה</td></tr>
+<tr><td><bdi>T(n) = T(n−1) + Θ(1)</bdi></td><td><bdi>Θ(n)</bdi></td><td></td></tr>
+<tr><td><bdi>T(n) = T(n−1) + Θ(n)</bdi></td><td><bdi>Θ(n²)</bdi></td><td>Quicksort במקרה הגרוע</td></tr>
+<tr><td><bdi>T(n) = 2T(n−1) + 1, T(0)=1</bdi></td><td><bdi>2^(n+1) − 1 = Θ(2ⁿ)</bdi></td><td>תרגול 4</td></tr>
+<tr><td><bdi>T(n) = 2T(n/2) + Θ(n)</bdi></td><td><bdi>Θ(n log n)</bdi></td><td>מיון מיזוג</td></tr>
+<tr><td><bdi>T(n) = 3T(n/3) + Θ(n)</bdi></td><td><bdi>Θ(n log n)</bdi></td><td>מיזוג ל-3 חלקים</td></tr>
+<tr><td><bdi>T(n) = T(n/3) + T(2n/3) + n</bdi></td><td><bdi>Θ(n log n)</bdi></td><td>עץ לא מאוזן: ענף קצר log₃n, ארוך <bdi>log_{3/2}n</bdi></td></tr>
+<tr><td><bdi>T(n) = 2T(n/2) + n log n</bdi></td><td><bdi>Θ(n log² n)</bdi></td><td>משפט האב לא חל; פותרים בעץ</td></tr>
+<tr><td><bdi>T(n) = 3T(n/4) + n²</bdi></td><td><bdi>Θ(n²)</bdi></td><td>עץ: סכום הנדסי <bdi>(3/16)^i·n² ≤ (16/13)n²</bdi></td></tr>
+<tr><td><bdi>T(n) = 2T(√n) + log n</bdi></td><td><bdi>Θ(log n · log log n)</bdi></td><td>החלפת משתנים</td></tr>
+<tr><td><bdi>T(n) ≤ T(n/5) + T(7n/10 + 6) + O(n)</bdi></td><td><bdi>O(n)</bdi></td><td>Select דטרמיניסטי, <bdi>1/5 + 7/10 &lt; 1</bdi></td></tr>
+</table>
+<p>כלל אצבע לעץ לא מאוזן: אם סכום החלקים קטן מ-1 (כמו <bdi>1/5 + 7/10 = 9/10</bdi>), העבודה יורדת הנדסית ברמות והסכום הוא <bdi>O(f(n))</bdi>. אם הסכום שווה 1, כל רמה עולה בערך n ומקבלים <bdi>n·</bdi>(מספר רמות).</p> 
+
+<!-- ================ -->
+<h2>4. משפט האב <bdi>(Master Theorem)</bdi></h2>
+<p>עבור <bdi>T(n) = aT(n/b) + f(n)</bdi> עם <bdi>a ≥ 1, b &gt; 1</bdi>, משווים את <bdi>f(n)</bdi> ל-<bdi>n^(log_b a)</bdi>, שהוא מספר העלים בעץ הרקורסיה:</p>
+<div class="tex">$$\text{(1)}\; \; f(n) = O\left( n^{\log_{b}a - \varepsilon} \right)\text{ for some }\varepsilon &gt; 0\;  \Rightarrow \; T(n) = \Theta\left( n^{\log_{b}a} \right)$$</div>
+<div class="tex">$$\text{(2)}\; \; f(n) = \Theta\left( n^{\log_{b}a} \right)\;  \Rightarrow \; T(n) = \Theta\left( n^{\log_{b}a}\log n \right)$$</div>
+<div class="tex">$$\text{(3)}\; \; f(n) = \Omega\left( n^{\log_{b}a + \varepsilon} \right)\text{ and }\exists c &lt; 1:\; a  f(n/b) \leq c  f(n)\;  \Rightarrow \; T(n) = \Theta(f(n))$$</div>
+<ul>
+<li><strong>מקרה 1 – העלים שולטים.</strong> <strong>מקרה 2 – כל רמה עולה אותו דבר.</strong> <strong>מקרה 3 – השורש שולט.</strong> במקרה 3 חייבים לבדוק גם את תנאי הרגולריות.</li>
+<li>ההפרש חייב להיות <strong>פולינומי</strong> <bdi>(n^ε)</bdi>. פער של פקטור log בלבד נופל ב"חור" שבין המקרים, והמשפט לא עוזר.</li>
+<li>המשפט לא מתאים לנוסחאות כמו <bdi>T(n−1)</bdi>, לשתי קריאות בגדלים שונים <bdi>(T(n/3) + T(2n/3))</bdi>, או ל-<bdi>a &lt; 1</bdi>.</li>
+</ul>
+<table>
+<tr><th>נוסחה</th><th><bdi>a, b, n^(log_b a)</bdi></th><th>מקרה</th><th>פתרון</th></tr>
+<tr><td><bdi>2T(n/2) + Θ(n)</bdi></td><td><bdi>2, 2, n</bdi></td><td>2</td><td><bdi>Θ(n log n)</bdi></td></tr>
+<tr><td><bdi>3T(n/4) + n²</bdi></td><td><bdi>3, 4, n^0.79</bdi></td><td><bdi>3, c = 3/16</bdi></td><td><bdi>Θ(n²)</bdi></td></tr>
+<tr><td><bdi>2T(n/2) + n log n</bdi></td><td><bdi>2, 2, n</bdi></td><td>אף אחד (פער log)</td><td><bdi>Θ(n log² n)</bdi> בעץ</td></tr>
+<tr><td><bdi>2T(n/2) + n² log n</bdi></td><td><bdi>2, 2, n</bdi></td><td><bdi>3, ε = ½, c = ½</bdi></td><td><bdi>Θ(n² log n)</bdi></td></tr>
+<tr><td><bdi>8T(n/4) + n²</bdi></td><td><bdi>8, 4, n^1.5</bdi></td><td><bdi>3, c = ½</bdi></td><td><bdi>Θ(n²)</bdi></td></tr>
+<tr><td><bdi>5T(n/4) + 2n</bdi></td><td><bdi>5, 4, n^1.16</bdi></td><td>1</td><td><bdi>Θ(n^(log₄5)) ≈ Θ(n^1.16)</bdi></td></tr>
+<tr><td><bdi>9T(n/3) + n²</bdi></td><td><bdi>9, 3, n²</bdi></td><td>2</td><td><bdi>Θ(n² log n)</bdi></td></tr>
+<tr><td><bdi>3T(n/4) + n log n</bdi></td><td><bdi>3, 4, n^0.79</bdi></td><td><bdi>3, c = 3/4</bdi></td><td><bdi>Θ(n log n)</bdi></td></tr>
+<tr><td><bdi>T(n/2) + Θ(1)</bdi> (חיפוש בינארי)</td><td><bdi>1, 2, 1</bdi></td><td>2</td><td><bdi>Θ(log n)</bdi></td></tr>
+</table>
+
+<!-- ================ -->
+<h2>5. נכונות אלגוריתמים</h2>
+<p>אלגוריתם טוב צריך לעמוד בשלושה דברים: <strong>עצירה</strong>, <strong>נכונות</strong> (פלט נכון לכל קלט) ו<strong>יעילות</strong> (זמן וזיכרון).</p>
+<p><strong>שיטת השמורה <bdi>(Invariant Method)</bdi></strong> – תכונה שנשמרת לפני כל איטרציה או קריאה רקורסיבית:</p>
+<ol>
+<li><strong>אתחול</strong> – התכונה מתקיימת לפני האיטרציה או הקריאה הראשונה.</li>
+<li><strong>תחזוקה</strong> – אם היא מתקיימת בתחילת איטרציה, היא מתקיימת גם בסופה (כלומר בתחילת הבאה).</li>
+<li><strong>סיום</strong> – המסקנה מהשמורה ברגע העצירה, וממנה נובעת הנכונות.</li>
+</ol>
+<ul>
+<li>בלולאות מקוננות כל לולאה מקבלת שמורה משלה.</li>
+<li>אין צורך להוכיח נכונות של אלגוריתם שכבר הוכח בהרצאה או בתרגול, אלא אם נדרש במפורש.</li>
+</ul>
+<p><strong>אינדוקציה</strong> – בסיס (בדרך כלל <bdi>n = 0</bdi> או 1) וצעד <bdi>k → k+1</bdi>. ב<strong>אינדוקציה שלמה</strong> מניחים לכל <bdi>k &lt; n</bdi> ומוכיחים ל-n. זה הכלי המקובל לאלגוריתמים רקורסיביים כמו <bdi>Merge Sort</bdi> ו-Quicksort (אינדוקציה על גודל תת-המערך).</p>
+<p><strong>שמורות מרכזיות מהקורס</strong></p>
+<table>
+<tr><th>אלגוריתם</th><th>שמורה</th></tr>
+<tr><td><bdi>Insertion Sort</bdi></td><td>בתחילת איטרציה j, המערך <bdi>A[1..j−1]</bdi> מכיל את איבריו המקוריים וממוין. סיום: <bdi>j = n+1</bdi>.</td></tr>
+<tr><td>חיפוש בינארי</td><td>לפני כל קריאה, x (אם קיים) נמצא ב-<bdi>A[L..R]</bdi>.</td></tr>
+<tr><td>Partition</td><td><bdi>A[p..i] ≤ x, A[i+1..j−1] &gt; x, A[j..r−1]</bdi> עוד לא נבדק, <bdi>A[r] = x</bdi>. סיום: <bdi>j = r</bdi>.</td></tr>
+<tr><td><bdi>Build-Max-Heap</bdi></td><td>בתחילת איטרציה i, כל הצמתים <bdi>i+1, …, n</bdi> הם שורשים של ערימות מקסימום תקינות. סיום: <bdi>i = 0</bdi>.</td></tr>
+<tr><td>מיזוג k רשימות</td><td>out ממוינת וקטנה מכל מה שנשאר; הערימה מכילה בדיוק את הקטן ביותר שנותר מכל רשימה.</td></tr>
+</table>
+
+<!-- ================ -->
+<h2>6. מיונים</h2>
+<p><strong>מיון הכנסה <bdi>(Insertion Sort)</bdi></strong> – מכניס את <bdi>A[j]</bdi> לתוך הרישא הממוין <bdi>A[1..j−1]</bdi>. במקרה הגרוע לולאת ה-while רצה <bdi>j−1</bdi> פעמים:</p>
+<div class="tex">$$T(n) = 1 + 2 + \ldots + (n - 1) = \frac{n(n - 1)}{2} = \Theta(n^{2})\quad \text{(worst: reverse-sorted)} \qquad \Theta(n)\quad \text{(best: sorted)}$$</div>
+<p><strong>מיון מיזוג <bdi>(Merge Sort)</bdi></strong> – הפרד ומשול: ממיינים כל חצי וממזגים. Merge על n איברים עולה <bdi>Θ(n)</bdi>, עם שומרי <bdi>∞</bdi> בסוף L ו-R.</p>
+<div class="tex">$$T(n) = 2T\left( \frac{n}{2} \right) + \Theta(n) = cn\log n + cn = \Theta(n\log n)$$</div>
+<ul>
+<li>בעץ הרקורסיה יש <bdi>log n + 1</bdi> רמות, וכל רמה עולה cn. הזיכרון הנוסף הוא <bdi>O(n)</bdi>, ולכן המיון לא ממוין במקום.</li>
+<li>חלוקה ל-3 נותנת את אותו <bdi>Θ(n log n)</bdi>, אבל בקבועים היא גרועה: בערך <bdi>1.26·n log₂n</bdi> השוואות. חלוקה ל-n חלקים נותנת <bdi>Θ(n²)</bdi>.</li>
+<li><strong>ספירת היפוכים</strong> (זוג <bdi>i &lt; j</bdi> עם <bdi>A[i] &gt; A[j]</bdi>) ב-<bdi>Θ(n log n)</bdi> על בסיס Merge: כש-<bdi>L[i] &gt; R[j]</bdi> נכנס, מוסיפים <bdi>n₁ − i + 1</bdi> היפוכים. במערך הפוך יש לכל היותר <bdi>n(n−1)/2</bdi> היפוכים.</li>
+</ul>
+<p><strong>מיון ערימה <bdi>(Heap Sort)</bdi></strong> – <bdi>Build-Max-Heap</bdi> ואז <bdi>n−1</bdi> פעמים <bdi>Extract-Max</bdi>:</p>
+<div class="tex">$$T(n) = O(n) + n \cdot O(\log n) = O(n\log n) \qquad \text{in place: }O(1)\text{ extra memory}$$</div>
+<p><strong>מיון מהיר <bdi>(Quicksort)</bdi></strong> – Partition סביב ה-<bdi>pivot x = A[r] (Θ(n))</bdi>, ואז רקורסיה על שני הצדדים. ממוין במקום, ואין צורך בשלב איחוד.</p>
+<div class="tex">$$\text{worst: }T(n) = T(n - 1) + \Theta(n) = \Theta(n^{2}) \qquad \text{best: }T(n) = 2T(n/2) + \Theta(n) = \Theta(n\log n)$$</div>
+<div class="tex">$$\text{90/10 split: }T(n) = T\left( \frac{9n}{10} \right) + T\left( \frac{n}{10} \right) + \Theta(n) = \Theta(n\log n)$$</div>
+<ul>
+<li>המקרה הגרוע קורה במערך ממוין, וגם במערך שכל איבריו שווים (גם עם pivot אקראי).</li>
+<li>כל חלוקה ביחס קבוע נותנת <bdi>Θ(n log n)</bdi>: עומק העץ <bdi>log_{10/9} n</bdi>, וכל רמה עולה לכל היותר cn.</li>
+<li>Partition על m איברים מבצע <bdi>m−1</bdi> השוואות. כל זוג מושווה לכל היותר פעם אחת (רק מול ה-pivot).</li>
+</ul>
+<p>מהרצאה 7:</p>
+<ul>
+<li>במקרה הגרוע משפט האב לא חל: מ-<bdi>n−1 = n/b</bdi> מקבלים <bdi>b = 1 + 1/(n−1)</bdi>, וזה שואף ל-1 ולא קבוע גדול מ-1. פותרים בפריסה: <bdi>1 + 2 + … + n = Θ(n²)</bdi>.</li>
+<li>בחלוקה <bdi>90/10</bdi> הענף הקצר בעומק <bdi>log₁₀ n</bdi> והארוך בעומק <bdi>log_{10/9} n</bdi>. כל רמה עולה לכל היותר n, ולכן <bdi>n·log₁₀ n ≤ T(n) ≤ n·log_{10/9} n</bdi>, כלומר <bdi>T(n) = Θ(n log n)</bdi>.</li>
+<li>במקרה הממוצע, בבחירה אקראית של pivot יש הסתברות של <bdi>80%</bdi> לקבל חלוקה מאוזנת יותר מ-<bdi>10/90</bdi> (האיבר נופל בין ה-<bdi>10%</bdi> הקטנים ל-<bdi>10%</bdi> הגדולים).</li>
+</ul>
+<p><strong>חסם תחתון:</strong> כל מיון מבוסס השוואות דורש <bdi>Ω(n log n)</bdi> במקרה הגרוע. מסיבה זו מיון מיזוג ומיון ערימה אופטימליים אסימפטוטית.</p> 
+
+<!-- ================ -->
+<h2>7. ערימות <bdi>(Heap)</bdi></h2>
+<p>ערימה היא עץ בינארי כמעט שלם (כל הרמות מלאות, והאחרונה מתמלאת משמאל) שנשמר במערך. <strong>תכונת ערימת מקסימום:</strong> <bdi>key[x] ≥ key[left(x)], key[right(x)]</bdi>. בערימת מינימום האי-שוויון הפוך.</p>
+<table>
+<tr><th>אינדוקס</th><th><bdi>parent(i)</bdi></th><th><bdi>left(i)</bdi></th><th><bdi>right(i)</bdi></th></tr>
+<tr><td>מ-1 (הרצאה)</td><td><bdi>⌊i/2⌋</bdi></td><td>2i</td><td><bdi>2i + 1</bdi></td></tr>
+<tr><td>מ-0 (תרגול)</td><td><bdi>⌊(i−1)/2⌋</bdi></td><td><bdi>2i + 1</bdi></td><td><bdi>2i + 2</bdi></td></tr>
+</table>
+<ul>
+<li>גובה ערימה עם n צמתים: <bdi>h = ⌊log n⌋ = Θ(log n)</bdi>.</li>
+<li>העלים הם האינדקסים <bdi>⌊n/2⌋+1, …, n</bdi> (באינדוקס מ-1). המקסימום נמצא תמיד בשורש, והמינימום באחד העלים.</li>
+<li>ברמה h יש לכל היותר <bdi>⌈n / 2^(h+1)⌉</bdi> צמתים (כש-h נמדד מלמטה).</li>
+<li>משתנים: <bdi>length[A]</bdi> – גודל המערך; <bdi>heap-size[A]</bdi> – מספר האיברים בערימה.</li>
+</ul>
+<table>
+<tr><th>פעולה</th><th>מה היא עושה</th><th>זמן</th></tr>
+<tr><td><bdi>Max(A)</bdi></td><td>מחזירה את השורש</td><td><bdi>Θ(1)</bdi></td></tr>
+<tr><td><bdi>Max-Heapify(A, i)</bdi></td><td>מורידה את <bdi>A[i]</bdi> עד שתכונת הערימה מתקיימת (בהנחה שתתי-העצים שלו ערימות)</td><td><bdi>O(h) = O(log n)</bdi></td></tr>
+<tr><td><bdi>Insert(A, x)</bdi></td><td>מוסיפה בסוף המערך ומעלה כל עוד האב קטן</td><td><bdi>Θ(log n)</bdi></td></tr>
+<tr><td><bdi>Extract-Max(A)</bdi></td><td>מחליפה שורש באחרון, מקטינה <bdi>heap-size</bdi> ומריצה <bdi>Max-Heapify(A, 1)</bdi></td><td><bdi>Θ(log n)</bdi></td></tr>
+<tr><td><bdi>Build-Max-Heap(A)</bdi></td><td><bdi>Max-Heapify</bdi> מ-<bdi>⌊n/2⌋</bdi> ועד 1</td><td><bdi>Θ(n)</bdi></td></tr>
+</table>
+<p>למה <bdi>Build-Max-Heap</bdi> עולה <bdi>Θ(n)</bdi> ולא <bdi>n log n</bdi>: רוב הצמתים נמוכים, ועלות Heapify מצומת בגובה הצמת:</p>
+<div class="tex">$$T(n) \leq \sum_{h = 0}^{\log n}\frac{n}{2^{h + 1}}  O(h) = O(n)\sum_{h = 0}^{\infty}\frac{h}{2^{h}} = O(n) \cdot \frac{1/2}{(1 - 1/2)^{2}} = O(n)$$</div>
+<p><strong>בעיות אופייניות מהתרגול</strong></p>
+<ul>
+<li>3 הגדולים בערימת מקסימום: נמצאים בשורש ובשתי רמות מתחתיו, ולכן <bdi>Θ(1)</bdi>.</li>
+<li>C הגדולים: ערימת עזר של מועמדים (מכניסים את שני הבנים של כל איבר שיוצא), ולכן <bdi>O(C log C)</bdi> – לא תלוי ב-n.</li>
+<li>מיזוג שתי ערימות במערכים: מעתיקים למערך אחד ומריצים <bdi>Build-Heap</bdi>, ולכן <bdi>Θ(n₁ + n₂)</bdi>.</li>
+<li>מיזוג k רשימות ממוינות (n איברים בסך הכל): ערימת מינימום של האיבר הראשון מכל רשימה, ולכן <bdi>O(n log k)</bdi>.</li>
+<li>בערימת מינימום מלאה, האיבר ה-k בגודלו נמצא באחת מ-<bdi>k−1</bdi> הרמות העליונות (כי יש לו רק <bdi>k−1</bdi> אבות).</li>
+</ul>
+
+<!-- ================ -->
+<h2>8. קוד הופמן</h2>
+<p>קוד הופמן הוא קוד חסר-רישות אופטימלי: תווים נפוצים מקבלים מילה קצרה, ותווים נדירים מילה ארוכה.</p>
+<ul>
+<li><strong>קוד באורך קבוע:</strong> ל-n סמלים צריך <bdi>⌈log₂n⌉</bdi> ביטים לכל סמל.</li>
+<li><strong>קוד חסר-רישות <bdi>(prefix-free)</bdi>:</strong> אף מילת קוד אינה רישא של מילה אחרת, ולכן הפענוח חד-משמעי. כל סמל הוא עלה בעץ בינארי (0 = שמאל, 1 = ימין), ומילת הקוד היא המסלול מהשורש.</li>
+<li><strong>עלות העץ</strong> = מספר הביטים בקידוד, כאשר <bdi>f(c)</bdi> היא השכיחות ו-<bdi>d_T(c)</bdi> העומק של העלה:</li>
+</ul>
+<div class="tex">$$B(T) = \sum_{c \in C}f(c) \cdot d_{T}(c)$$</div>
+<p><strong>האלגוריתם (חמדני):</strong> מאתחלים ערימת מינימום לפי שכיחות. <bdi>n−1</bdi> פעמים מוציאים את שני הקטנים <bdi>x, y</bdi> ומכניסים צומת חדש z עם <bdi>f(z) = f(x) + f(y)</bdi>. הצומת שנשאר בסוף הוא השורש.</p>
+<div class="tex">$$T(n) = \underbrace{O(n)}_{\text{Build-Min-Heap}} + (n - 1) \cdot \underbrace{O(\log n)}_{2\times\text{Extract-Min}+\text{Insert}} = O(n\log n)$$</div>
+<table>
+<tr><th>מימוש התור</th><th><bdi>Extract-Min</bdi></th><th>Insert</th><th>סך הכל</th></tr>
+<tr><td>מערך לא ממוין</td><td><bdi>O(n)</bdi></td><td><bdi>O(1)</bdi></td><td><bdi>O(n²)</bdi></td></tr>
+<tr><td>מערך ממוין</td><td><bdi>O(1)</bdi></td><td><bdi>O(n)</bdi></td><td><bdi>O(n²)</bdi></td></tr>
+<tr><td>ערימת מינימום</td><td><bdi>O(log n)</bdi></td><td><bdi>O(log n)</bdi></td><td><bdi>O(n log n)</bdi></td></tr>
+</table>
+<ul>
+<li>כשהשכיחויות קרובות זו לזו, הופמן נותן קידוד באורך קבוע.</li>
+<li>שכיחויות של מספרי פיבונאצ'י נותנות עץ "שרשרת": התו עם השכיחות Fᵢ (עבור <bdi>i ≥ 2</bdi>) מקבל את הקוד <bdi>1^(n−i)0</bdi>, והתו עם F₁ מקבל <bdi>1^(n−1)</bdi>. הסיבה: סכום k מספרי פיבונאצ'י הראשונים שווה <bdi>F(k+2) − 1</bdi>, והוא קטן מהתו הבא.</li>
+</ul>
+
+<!-- ================ -->
+<h2>9. Quicksort אקראי ובעיית ה-Select</h2>
+<p><strong><bdi>Randomized-Quicksort</bdi></strong> – בוחרים pivot אקראי מ-<bdi>A[p..r]</bdi>, מחליפים אותו עם <bdi>A[r]</bdi> ומריצים Partition. זמן הריצה פרופורציוני למספר ההשוואות X. נסמן ב-<bdi>z₁ &lt; … &lt; zₙ</bdi> את האיברים בסדר ממוין, וב-Xᵢⱼ את המשתנה המציין ש-zᵢ ו-zⱼ הושוו:</p>
+<div class="tex">$$\Pr[ X_{ij} = 1] = \frac{2}{j - i + 1} \qquad E[ X] = \sum_{i &lt; j}\frac{2}{j - i + 1} \leq 2n\ln n = O(n\log n)$$</div>
+<ul>
+<li>zᵢ ו-zⱼ מושווים אם ורק אם אחד מהם הוא ה-pivot הראשון שנבחר מתוך <bdi>{zᵢ, …, zⱼ}</bdi>.</li>
+<li>עם pivot אקראי, הסיכוי למקרה הגרוע (<bdi>n(n−1)/2</bdi> השוואות כשכל האיברים שונים) הוא <bdi>2^(n−1)/n!</bdi>. למשל, עבור <bdi>n = 20</bdi> הוא בערך <bdi>2·10^(−13)</bdi>.</li>
+</ul>
+<p><strong>בעיית הבחירה <bdi>(Select)</bdi></strong> – מציאת האיבר ה-i בגודלו במערך לא ממוין. פתרון נאיבי במיון עולה <bdi>Θ(n log n)</bdi>.</p>
+<ul>
+<li>מינימום (או מקסימום) דורש בדיוק <bdi>n−1</bdi> השוואות, וזה הכי טוב אפשרי.</li>
+</ul>
+<ul>
+<li>למה אי אפשר פחות: כל איבר שאינו המינימום צריך "להפסיד" לפחות בהשוואה אחת, ובכל השוואה מפסיד רק איבר אחד.</li>
+<li>מינימום ומקסימום בזוגות: משווים a מול b, את הקטן מול המינימום הנוכחי ואת הגדול מול המקסימום הנוכחי. כלומר 3 השוואות לכל זוג, ובסך הכל <bdi>3·n/2 = 1.5n</bdi>.</li>
+<li><strong>האיבר ה-i עבור i קבוע <bdi>(Find-Third)</bdi>:</strong> מחזיקים מערך עזר C בגודל <bdi>i+1</bdi> (עם <bdi>∞</bdi> בסוף). כל איבר חדש נכנס ל-<bdi>C[i+1]</bdi> וממיינים את C ב-<bdi>Insertion Sort</bdi> בזמן <bdi>O(1)</bdi>, ובסוף מחזירים את <bdi>C[i]</bdi>. סך הכל <bdi>O(n)</bdi>. כש-i תלוי ב-n (למשל <bdi>i = n/2</bdi>) השיטה נכשלת.</li>
+</ul>
+<p><strong><bdi>Randomized-Select</bdi></strong> – כמו Quicksort, אבל ממשיכים רק לצד שבו נמצא האיבר ה-<bdi>i. k = q − p + 1</bdi> הוא הדרגה של ה-pivot: אם <bdi>i = k</bdi> מחזירים אותו, אם <bdi>i &lt; k</bdi> הולכים שמאלה, ואחרת ימינה עם <bdi>i − k</bdi>.</p>
+<div class="tex">$$\text{expected / good split: }T(n) = T(n/2) + O(n) = O(n) \qquad \text{worst: }T(n) = T(n - 1) + O(n) = \Theta(n^{2})$$</div>
+<p>ניתוח המקרה הטוב במשפט האב: <bdi>a = 1, b = 2</bdi>, ולכן <bdi>n^(log_b a) = n⁰ = 1. f(n) = n = Ω(n^(0+ε))</bdi> עם <bdi>ε = 1</bdi>, ותנאי הרגולריות מתקיים עם <bdi>c = 1/2</bdi>. לפי מקרה <bdi>3, T(n) = Θ(n)</bdi>. המקרה הגרוע קורה כשה-pivot הוא תמיד המינימום או המקסימום.</p>
+<p><strong>Select דטרמיניסטי (חציון החציונים)</strong></p>
+<ol>
+<li>מחלקים ל-<bdi>⌈n/5⌉</bdi> חמישיות ומוצאים את החציון של כל אחת.</li>
+<li><bdi>x = Select</bdi> על החציונים (חציון החציונים).</li>
+<li>Partition סביב x, וממשיכים רקורסיבית לצד אחד כמו ב-<bdi>Randomized-Select</bdi>.</li>
+</ol>
+<p>לפחות <bdi>3n/10 − 6</bdi> איברים גדולים מ-x (ואותו מספר קטנים ממנו), ולכן בכל צד נשארים לכל היותר <bdi>7n/10 + 6</bdi>:</p>
+<div class="tex">$$T(n) \leq T\left( \left\lceil \frac{n}{5} \right\rceil \right) + T\left( \frac{7n}{10} + 6 \right) + O(n)\;  \Rightarrow \; T(n) \leq cn\sum_{i \geq 0}\left( \frac{9}{10} \right)^{i} = 10cn = O(n)$$</div>
+<p>בהרצאה הניסוח מעט שונה: כל חמישייה ממוינת בזמן קבוע, החציונים נאספים למערך B בגודל <bdi>n/5</bdi>, ו-<bdi>y = Select(B, n/10)</bdi> הוא חציון B. לפחות <bdi>3n/10</bdi> איברים קטנים מ-y ולפחות <bdi>3n/10</bdi> גדולים ממנו (במחצית מהחמישיות יש 3 איברים קטנים מ-y), ולכן <bdi>T(n) = T(n/5) + T(7n/10) + Θ(n) = Θ(n)</bdi>. הקריאה <bdi>T(n/5)</bdi> היא למציאת y, והקריאה <bdi>T(7n/10)</bdi> היא המשך הרקורסיה לצד אחד.</p>
+<ul>
+<li>עם שביעיות זה עובד גם: <bdi>T(n) ≤ T(n/7) + T(5n/7 + 8) + O(n)</bdi>, וכיוון ש-<bdi>1/7 + 5/7 &lt; 1</bdi> מקבלים <bdi>O(n)</bdi>.</li>
+<li>איבר רוב (מופיע יותר מ-<bdi>n/2</bdi> פעמים), אם הוא קיים, הוא החציון, ולכן Select וספירה עולים <bdi>Θ(n)</bdi>. באופן כללי, איברים שמופיעים יותר מ-<bdi>n/k</bdi> פעמים נמצאים ב-<bdi>Θ(nk)</bdi> עם <bdi>k−1</bdi> מועמדים.</li>
+</ul>
+
+<!-- ================ -->
+<h2>10. סיכום זמני ריצה</h2>
+<table>
+<tr><th>אלגוריתם</th><th>מקרה טוב</th><th>ממוצע / תוחלת</th><th>מקרה גרוע</th><th>זיכרון נוסף</th></tr>
+<tr><td><bdi>Insertion Sort</bdi></td><td><bdi>Θ(n)</bdi></td><td><bdi>Θ(n²)</bdi></td><td><bdi>Θ(n²)</bdi></td><td><bdi>O(1)</bdi>, במקום</td></tr>
+<tr><td><bdi>Merge Sort</bdi></td><td><bdi>Θ(n log n)</bdi></td><td><bdi>Θ(n log n)</bdi></td><td><bdi>Θ(n log n)</bdi></td><td><bdi>O(n)</bdi></td></tr>
+<tr><td><bdi>Heap Sort</bdi></td><td><bdi>O(n log n)</bdi></td><td><bdi>O(n log n)</bdi></td><td><bdi>O(n log n)</bdi></td><td><bdi>O(1)</bdi>, במקום</td></tr>
+<tr><td>Quicksort</td><td><bdi>Θ(n log n)</bdi></td><td><bdi>Θ(n log n)</bdi></td><td><bdi>Θ(n²)</bdi></td><td>במקום</td></tr>
+<tr><td><bdi>Randomized-Quicksort</bdi></td><td><bdi>Θ(n log n)</bdi></td><td><bdi>O(n log n)</bdi></td><td><bdi>Θ(n²)</bdi></td><td>במקום</td></tr>
+<tr><td>חיפוש בינארי</td><td><bdi>Θ(1)</bdi></td><td><bdi>Θ(log n)</bdi></td><td><bdi>Θ(log n)</bdi></td><td></td></tr>
+<tr><td>Partition</td><td><bdi>Θ(n)</bdi></td><td><bdi>Θ(n)</bdi></td><td><bdi>Θ(n)</bdi></td><td><bdi>O(1)</bdi></td></tr>
+<tr><td>Merge (n איברים)</td><td><bdi>Θ(n)</bdi></td><td><bdi>Θ(n)</bdi></td><td><bdi>Θ(n)</bdi></td><td><bdi>O(n)</bdi></td></tr>
+<tr><td><bdi>Randomized-Select</bdi></td><td><bdi>O(n)</bdi></td><td><bdi>O(n)</bdi></td><td><bdi>Θ(n²)</bdi></td><td></td></tr>
+<tr><td>Select דטרמיניסטי</td><td><bdi>O(n)</bdi></td><td><bdi>O(n)</bdi></td><td><bdi>O(n)</bdi></td><td></td></tr>
+<tr><td><bdi>Build-Max-Heap</bdi></td><td><bdi>Θ(n)</bdi></td><td><bdi>Θ(n)</bdi></td><td><bdi>Θ(n)</bdi></td><td></td></tr>
+<tr><td><bdi>Insert / Extract-Max / Max-Heapify</bdi></td><td></td><td><bdi>O(log n)</bdi></td><td><bdi>O(log n)</bdi></td><td></td></tr>
+<tr><td>Huffman</td><td><bdi>O(n log n)</bdi></td><td><bdi>O(n log n)</bdi></td><td><bdi>O(n log n)</bdi></td><td></td></tr>
+</table>
+<p>הסיכום מבוסס על הרצאות <bdi>1–7</bdi> ותרגולים <bdi>1–7</bdi> (סמסטר א' <bdi>2026/27</bdi>).</p>

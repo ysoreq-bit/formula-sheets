@@ -1,0 +1,42 @@
+name: Build PDFs
+on:
+  push:
+    branches: [main]
+    paths: ['source/**', 'tools/**', '.github/workflows/build.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: build-pdfs
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - name: Choose sheets
+        id: pick
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          all=$(ls -d source/*/sheet.html | cut -d/ -f2)
+          changed=$(git diff --name-only "$BEFORE" HEAD 2>/dev/null || echo tools/all)
+          todo=""
+          for c in $all; do
+            # skip a sheet whose PDF came in the same push
+            if echo "$changed" | grep -qx "$c.pdf"; then continue; fi
+            if echo "$changed" | grep -qE "^(tools/|source/$c/(sheet\.html|extra\.css|fig/))"; then todo="$todo $c"; fi
+          done
+          [ "${{ github.event_name }}" = workflow_dispatch ] && todo="$all"
+          echo "todo=$(echo $todo)" >> "$GITHUB_OUTPUT"
+          echo "building: $todo"
+      - if: steps.pick.outputs.todo != ''
+        run: |
+          npm ci --prefix tools --silent
+          pip install -q pypdf
+          python3 tools/build.py ${{ steps.pick.outputs.todo }}
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- *.pdf
+          git diff --cached --quiet && exit 0
+          git commit -qm "בנייה אוטומטית: ${{ steps.pick.outputs.todo }}"
+          git pull -q --rebase origin main && git push -q

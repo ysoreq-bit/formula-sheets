@@ -1,13 +1,11 @@
 # דף נוסחאות ומושגים — מבוא לתהליכים אקראיים
 
-These project docs hold the editable source of the course formula sheet (Hebrew, chronological by lecture). Each future chat can read and update them.
+The editable source of the course formula sheet (Hebrew). **How to edit and build: `source/README.md`.** The build takes seconds since 24.12.2026 (Chrome instead of WeasyPrint).
 
 ## Files
-- `claude/formula-sheet/sheet.html` — source: HTML body with TeX math in `$..$` / `$$..$$`. **Edit this.**
-- `claude/formula-sheet/sheet.css` — page style: chapter bands + two columns of cards, Heebo font (as `HeeboX`), requirement lines.
-- `claude/formula-sheet/setup_fonts.py` — installs the HeeboX font needed by sheet.css.
-- `claude/formula-sheet/build.py` + `tex2svg.js` — build pipeline (MathJax → SVG → WeasyPrint).
-- `claude/hw3-review/review.html` + `review.css` — separate review document for homework 3 (built with the same build.py). Homework references are fine there, never in the sheet.
+- `sheet.html`: the source. **Edit this.**
+- `make_page.py` + `page_template.html`: make the pinned page below.
+- The style is shared: `tools/sheet.css`. The builder is `tools/build.py`.
 
 ## Pinned quick-access page: republish after EVERY sheet update
 Yotam opens the sheet through a pinned private artifact: https://claude.ai/artifact/YW8gFzX51uu3RfZ7DKKNFu (slug `ff1c994c-dcd7-4c6c-bf11-e92a9d729044`). It shows sheet.pdf page by page as images and has a button that downloads the PDF. It does not update by itself, so an update is finished only when this same artifact is republished. Never create a second one: the link must not change.
@@ -39,19 +37,13 @@ Items from tutorials are tagged `<span class="tb">ת#</span>`; general tools tha
 ## Item pattern
 Inside a card: `<ul class="b"><li><b>name:</b> $formula$ text<div class="req">conditions</div></li></ul>`; display formulas `$$..$$`; procedures `<ol class="s">`; small tables `<table class="t">` (use `\dfrac` inside tables); warnings `<li class="warn">`; small print `<p class="note">`.
 
-## How to rebuild the PDF in a new chat
-1. Read the five files with project_read and save them in one folder.
-2. `pip install weasyprint --break-system-packages`; `mkdir mj && cd mj && npm i mathjax-full@3`; `(cd /tmp && npm i @fontsource/heebo) && python3 setup_fonts.py /tmp/node_modules/@fontsource/heebo/files`.
-3. `MJ_DIR=<path to mj> python3 build.py sheet.html sheet.pdf sheet.css` (default MJ_DIR is `./mj` next to build.py).
-4. Write the updated `sheet.html` back to the same project path (and update "Current state" here).
-
 ## Pitfalls
 - No Hebrew inside `\text{}` in math (renders broken) — put Hebrew outside math.
 - Implication arrows between two Latin words (WSS, SSS) flip in Hebrew lines, and ⇏ points the wrong way in RTL: write "גורר" / "לא גורר", or ⟸ / ⇍ between Hebrew words. Always look at the rendered line.
 - Use `\lt` instead of `<` inside math; avoid arrows in Hebrew text (write "גורר").
 - When patching with Python, use raw strings (`r'...'`) for LaTeX; a Hebrew string containing an apostrophe (צ'רנוף) needs triple quotes.
 - Long formulas: split with `\begin{gathered}..\\..\end{gathered}`.
-- Index/TOC page numbers come from CSS `target-counter(attr(href), page)`; links need `href="#chN"` matching an existing id.
-- Do not use `\tag{}` — the whole equation disappears in WeasyPrint; write `\qquad(n)` instead.
+- Index/TOC page numbers are filled in by `tools/build.py` (second pass); links need `href="#chN"` matching an existing id.
+- Do not use `\tag{}` — the whole equation can disappear; write `\qquad(n)` instead.
 - Convention: lectures 5 and 8 use R_xy(τ)=E[x_t y_{t+τ}]; tutorials and lecture 7 use R_XY(τ)=E[X(t+τ)Y(t)]. Wiener H = S_YX/S_Y in the lecture-5 convention (= S_xy/S_y in the lecture-7 one).
 - White-noise normalization varies (N0·δ vs N0/2·δ); the sheet has a warning box in lecture 5. Lecture 8's echo example uses R_n = N0·δ.
