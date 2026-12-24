@@ -11,6 +11,10 @@
 | מעגלים אנלוגיים (361.1.3661) | [פתיחה](analog-circuits.pdf) | [הורדה](https://github.com/ysoreq-bit/formula-sheets/raw/main/analog-circuits.pdf) | 24.12.2026 |
 | רשתות מחשבים (תרגולים 1–3) | [פתיחה](computer-networks.pdf) | [הורדה](https://github.com/ysoreq-bit/formula-sheets/raw/main/computer-networks.pdf) | 10.11.2026 |
 
+## רוצים להוסיף דף משלכם?
+
+אפשר להעלות אותו ל[תיקיית הדפים של סטודנטים אחרים](community/README.md). ההוראות שם.
+
 הדפים נכתבו על ידי סטודנטים ואינם חומר רשמי של הקורס, אז ייתכנו בהם טעויות.
 
 </div>
