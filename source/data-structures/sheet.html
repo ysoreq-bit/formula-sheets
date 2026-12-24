@@ -7,7 +7,7 @@
 <h2>1. סימון אסימפטוטי</h2>
 <p>הטבלה מהתרגול (<bdi>n ∈ ℕ</bdi>, וכל הקבועים <bdi>c, c₁, c₂</bdi> חיוביים):</p>
 <table>
-<tr><th>סימון</th><th>הגדרה</th><th>צורת גבול</th></tr>
+<thead><tr><th>סימון</th><th>הגדרה</th><th>צורת גבול</th></tr></thead>
 <tr><td><bdi>f = O(g)</bdi> – חסם עליון</td><td><bdi>∃c, N₀ &gt; 0 ∀n ≥ N₀: f(n) ≤ c·g(n)</bdi></td><td><bdi>lim f/g = L &lt; ∞</bdi></td></tr>
 <tr><td><bdi>f = Ω(g)</bdi> – חסם תחתון</td><td><bdi>∃c, N₀ &gt; 0 ∀n ≥ N₀: c·g(n) ≤ f(n)</bdi></td><td><bdi>lim g/f = L &lt; ∞</bdi></td></tr>
 <tr><td><bdi>f = Θ(g)</bdi> – חסם הדוק</td><td><bdi>∃c₁, c₂, N₀ &gt; 0 ∀n ≥ N₀: c₁·g(n) ≤ f(n) ≤ c₂·g(n)</bdi></td><td>O וגם Ω</td></tr>
@@ -69,7 +69,7 @@
 <div class="tex">$$T(n) = 2T(\sqrt{n}) + \log n\;  \Rightarrow \; S(m) = 2S(m/2) + m = \Theta(m\log m)\;  \Rightarrow \; T(n) = \Theta(\log n \cdot \log{\log n})$$</div>
 <p><strong>נוסחאות שכדאי לזכור (מהקורס)</strong></p>
 <table>
-<tr><th>נוסחה</th><th>פתרון</th><th>מקור</th></tr>
+<thead><tr><th>נוסחה</th><th>פתרון</th><th>מקור</th></tr></thead>
 <tr><td><bdi>T(n) = T(n/2) + Θ(1)</bdi></td><td><bdi>Θ(log n)</bdi></td><td>חיפוש בינארי, חזקה</td></tr>
 <tr><td><bdi>T(n) = T(n−1) + Θ(1)</bdi></td><td><bdi>Θ(n)</bdi></td><td></td></tr>
 <tr><td><bdi>T(n) = T(n−1) + Θ(n)</bdi></td><td><bdi>Θ(n²)</bdi></td><td>Quicksort במקרה הגרוע</td></tr>
@@ -96,7 +96,7 @@
 <li>המשפט לא מתאים לנוסחאות כמו <bdi>T(n−1)</bdi>, לשתי קריאות בגדלים שונים <bdi>(T(n/3) + T(2n/3))</bdi>, או ל-<bdi>a &lt; 1</bdi>.</li>
 </ul>
 <table>
-<tr><th>נוסחה</th><th><bdi>a, b, n^(log_b a)</bdi></th><th>מקרה</th><th>פתרון</th></tr>
+<thead><tr><th>נוסחה</th><th><bdi>a, b, n^(log_b a)</bdi></th><th>מקרה</th><th>פתרון</th></tr></thead>
 <tr><td><bdi>2T(n/2) + Θ(n)</bdi></td><td><bdi>2, 2, n</bdi></td><td>2</td><td><bdi>Θ(n log n)</bdi></td></tr>
 <tr><td><bdi>3T(n/4) + n²</bdi></td><td><bdi>3, 4, n^0.79</bdi></td><td><bdi>3, c = 3/16</bdi></td><td><bdi>Θ(n²)</bdi></td></tr>
 <tr><td><bdi>2T(n/2) + n log n</bdi></td><td><bdi>2, 2, n</bdi></td><td>אף אחד (פער log)</td><td><bdi>Θ(n log² n)</bdi> בעץ</td></tr>
@@ -124,7 +124,7 @@
 <p><strong>אינדוקציה</strong> – בסיס (בדרך כלל <bdi>n = 0</bdi> או 1) וצעד <bdi>k → k+1</bdi>. ב<strong>אינדוקציה שלמה</strong> מניחים לכל <bdi>k &lt; n</bdi> ומוכיחים ל-n. זה הכלי המקובל לאלגוריתמים רקורסיביים כמו <bdi>Merge Sort</bdi> ו-Quicksort (אינדוקציה על גודל תת-המערך).</p>
 <p><strong>שמורות מרכזיות מהקורס</strong></p>
 <table>
-<tr><th>אלגוריתם</th><th>שמורה</th></tr>
+<thead><tr><th>אלגוריתם</th><th>שמורה</th></tr></thead>
 <tr><td><bdi>Insertion Sort</bdi></td><td>בתחילת איטרציה j, המערך <bdi>A[1..j−1]</bdi> מכיל את איבריו המקוריים וממוין. סיום: <bdi>j = n+1</bdi>.</td></tr>
 <tr><td>חיפוש בינארי</td><td>לפני כל קריאה, x (אם קיים) נמצא ב-<bdi>A[L..R]</bdi>.</td></tr>
 <tr><td>Partition</td><td><bdi>A[p..i] ≤ x, A[i+1..j−1] &gt; x, A[j..r−1]</bdi> עוד לא נבדק, <bdi>A[r] = x</bdi>. סיום: <bdi>j = r</bdi>.</td></tr>
@@ -165,7 +165,7 @@
 <h2>7. ערימות <bdi>(Heap)</bdi></h2>
 <p>ערימה היא עץ בינארי כמעט שלם (כל הרמות מלאות, והאחרונה מתמלאת משמאל) שנשמר במערך. <strong>תכונת ערימת מקסימום:</strong> <bdi>key[x] ≥ key[left(x)], key[right(x)]</bdi>. בערימת מינימום האי-שוויון הפוך.</p>
 <table>
-<tr><th>אינדוקס</th><th><bdi>parent(i)</bdi></th><th><bdi>left(i)</bdi></th><th><bdi>right(i)</bdi></th></tr>
+<thead><tr><th>אינדוקס</th><th><bdi>parent(i)</bdi></th><th><bdi>left(i)</bdi></th><th><bdi>right(i)</bdi></th></tr></thead>
 <tr><td>מ-1 (הרצאה)</td><td><bdi>⌊i/2⌋</bdi></td><td>2i</td><td><bdi>2i + 1</bdi></td></tr>
 <tr><td>מ-0 (תרגול)</td><td><bdi>⌊(i−1)/2⌋</bdi></td><td><bdi>2i + 1</bdi></td><td><bdi>2i + 2</bdi></td></tr>
 </table>
@@ -176,7 +176,7 @@
 <li>משתנים: <bdi>length[A]</bdi> – גודל המערך; <bdi>heap-size[A]</bdi> – מספר האיברים בערימה.</li>
 </ul>
 <table>
-<tr><th>פעולה</th><th>מה היא עושה</th><th>זמן</th></tr>
+<thead><tr><th>פעולה</th><th>מה היא עושה</th><th>זמן</th></tr></thead>
 <tr><td><bdi>Max(A)</bdi></td><td>מחזירה את השורש</td><td><bdi>Θ(1)</bdi></td></tr>
 <tr><td><bdi>Max-Heapify(A, i)</bdi></td><td>מורידה את <bdi>A[i]</bdi> עד שתכונת הערימה מתקיימת (בהנחה שתתי-העצים שלו ערימות)</td><td><bdi>O(h) = O(log n)</bdi></td></tr>
 <tr><td><bdi>Insert(A, x)</bdi></td><td>מוסיפה בסוף המערך ומעלה כל עוד האב קטן</td><td><bdi>Θ(log n)</bdi></td></tr>
@@ -206,7 +206,7 @@
 <p><strong>האלגוריתם (חמדני):</strong> מאתחלים ערימת מינימום לפי שכיחות. <bdi>n−1</bdi> פעמים מוציאים את שני הקטנים <bdi>x, y</bdi> ומכניסים צומת חדש z עם <bdi>f(z) = f(x) + f(y)</bdi>. הצומת שנשאר בסוף הוא השורש.</p>
 <div class="tex">$$T(n) = \underbrace{O(n)}_{\text{Build-Min-Heap}} + (n - 1) \cdot \underbrace{O(\log n)}_{2\times\text{Extract-Min}+\text{Insert}} = O(n\log n)$$</div>
 <table>
-<tr><th>מימוש התור</th><th><bdi>Extract-Min</bdi></th><th>Insert</th><th>סך הכל</th></tr>
+<thead><tr><th>מימוש התור</th><th><bdi>Extract-Min</bdi></th><th>Insert</th><th>סך הכל</th></tr></thead>
 <tr><td>מערך לא ממוין</td><td><bdi>O(n)</bdi></td><td><bdi>O(1)</bdi></td><td><bdi>O(n²)</bdi></td></tr>
 <tr><td>מערך ממוין</td><td><bdi>O(1)</bdi></td><td><bdi>O(n)</bdi></td><td><bdi>O(n²)</bdi></td></tr>
 <tr><td>ערימת מינימום</td><td><bdi>O(log n)</bdi></td><td><bdi>O(log n)</bdi></td><td><bdi>O(n log n)</bdi></td></tr>
@@ -253,7 +253,7 @@
 <!-- ================ -->
 <h2>10. סיכום זמני ריצה</h2>
 <table>
-<tr><th>אלגוריתם</th><th>מקרה טוב</th><th>ממוצע / תוחלת</th><th>מקרה גרוע</th><th>זיכרון נוסף</th></tr>
+<thead><tr><th>אלגוריתם</th><th>מקרה טוב</th><th>ממוצע / תוחלת</th><th>מקרה גרוע</th><th>זיכרון נוסף</th></tr></thead>
 <tr><td><bdi>Insertion Sort</bdi></td><td><bdi>Θ(n)</bdi></td><td><bdi>Θ(n²)</bdi></td><td><bdi>Θ(n²)</bdi></td><td><bdi>O(1)</bdi>, במקום</td></tr>
 <tr><td><bdi>Merge Sort</bdi></td><td><bdi>Θ(n log n)</bdi></td><td><bdi>Θ(n log n)</bdi></td><td><bdi>Θ(n log n)</bdi></td><td><bdi>O(n)</bdi></td></tr>
 <tr><td><bdi>Heap Sort</bdi></td><td><bdi>O(n log n)</bdi></td><td><bdi>O(n log n)</bdi></td><td><bdi>O(n log n)</bdi></td><td><bdi>O(1)</bdi>, במקום</td></tr>
