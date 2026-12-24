@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8">
+<title>דף נוסחאות – תהליכים אקראיים</title>
+<meta name="claude:search" content="דף נוסחאות בקורס מבוא לתהליכים אקראיים, מוצג עמוד אחר עמוד בדיוק כמו קובץ ה-PDF. אפשר לקפוץ לפרק, להגדיל ולהקטין, ולהוריד את ה-PDF. שמות נוספים: דף עזר, formula sheet, random processes.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#dfe5f3,#10172a);--bar:#1f3d94}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;display:flex;flex-direction:column;background:var(--bg);font:16px/1.4 Heebo,Arial,sans-serif}
+header{background:var(--bar);color:#fff;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 16px}
+header p{margin:0;font-size:14px;margin-inline-end:auto}
+select,button{font:inherit;height:44px;border:1px solid #ffffff80;border-radius:8px;background:#fff;color:#1f3d94;padding:0 12px;cursor:pointer}
+select{flex:1 1 150px;max-width:340px;color-scheme:light}
+.z{width:44px;padding:0;font-size:22px}
+#get{font-weight:700}
+:focus-visible{outline:3px solid #ffb300;outline-offset:2px}
+#msg{flex-basis:100%;font-size:14px}#msg:empty{display:none}
+main{flex:1;overflow:auto;padding:10px}
+section{position:relative;width:calc(min(100%,1000px)*var(--z,1));margin:0 auto 12px;background:#fff;box-shadow:0 1px 5px #0004}
+section img{display:block;width:100%;height:auto}
+section a{position:absolute}
+section a:hover{background:#2b56c826}
+</style></head><body>
+<header>
+<select id="chap" aria-label="מעבר לפרק">@@OPTS@@</select>
+<button class="z" id="out" aria-label="הקטנה">−</button><button class="z" id="in" aria-label="הגדלה">+</button>
+<button id="get" hidden>הורדת PDF</button>
+<p>עודכן <span dir="ltr">@@DATE@@</span></p>
+<div id="msg" role="status"></div>
+</header>
+<main id="view" tabindex="0">
+@@PAGES@@</main>
+<script>{
+const $=i=>document.getElementById(i),view=$('view'),dests=@@DESTS@@;
+const go=id=>{const [p,y]=dests[id]||[1,0],s=$('p'+p);
+  view.scrollTop=s.offsetTop-view.offsetTop+s.offsetHeight*y-6};
+view.addEventListener('click',e=>{const a=e.target.closest('a');if(a){e.preventDefault();go(a.hash.slice(1))}});
+$('chap').onchange=e=>go(e.target.value);
+// the chapter list follows the reading position
+let tick;view.addEventListener('scroll',()=>{cancelAnimationFrame(tick);tick=requestAnimationFrame(()=>{
+  let cur='p1',best=-1;for(const k in dests){const [p,y]=dests[k],s=$('p'+p),t=s.offsetTop-view.offsetTop+s.offsetHeight*y;
+    if(t<=view.scrollTop+40&&t>best){best=t;cur=k}}
+  if(document.activeElement!==$('chap')||$('chap').value!==cur)$('chap').value=cur})});
+let z=1;const zoom=n=>{n=Math.min(4,Math.max(1,n));const fy=(view.scrollTop+view.clientHeight/2)/view.scrollHeight,
+  fx=(view.scrollLeft-view.clientWidth/2)/view.scrollWidth;z=n;view.style.setProperty('--z',z);
+  view.scrollTop=fy*view.scrollHeight-view.clientHeight/2;view.scrollLeft=fx*view.scrollWidth+view.clientWidth/2};
+$('in').onclick=()=>zoom(z*1.35);$('out').onclick=()=>zoom(z/1.35);
+(async()=>{const d=await window.claude?.use?.('downloads');if(!d)return;
+  let blob;try{const r=await fetch('sheet.pdf');if(!r.ok)return;blob=await r.blob()}catch{return}
+  $('get').hidden=false;
+  $('get').onclick=async()=>{$('msg').textContent='';try{await d.save({filename:'דף נוסחאות - תהליכים אקראיים.pdf',data:blob})}
+    catch(e){if(e.code!=='declined')$('msg').textContent=e.code==='host_unavailable'?'באפליקציה הזו אי אפשר לשמור קבצים. אפשר להוריד מהדפדפן או מהמחשב.':'ההורדה לא הצליחה. אפשר לנסות שוב בעוד רגע.'}}
+})();
+}</script></body></html>

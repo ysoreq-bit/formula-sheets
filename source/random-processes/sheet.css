@@ -1,0 +1,67 @@
+
+@page {
+  size: A4;
+  margin: 9mm 8mm 10mm 8mm;
+  @bottom-center { content: "עמוד " counter(page) " מתוך " counter(pages); font-family: "HeeboX"; font-size: 7.5pt; color: #666; }
+}
+:root { --blue: #1f3f95; --blue2: #2d55c4; --line: #b9c6e4; --soft: #f3f6fc; --req: #9a2b1d; --reqbg: #fbefed; }
+body { font-family: "HeeboX", "DejaVu Sans", sans-serif; font-size: 8.4pt; line-height: 1.38; color: #151515; direction: rtl; text-align: right; }
+b, strong { font-weight: 700; }
+.m { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+.m svg { vertical-align: middle; }
+.dm { direction: ltr; text-align: center; margin: 0.6mm 0; }
+.dm svg { max-width: 100%; height: auto; }
+
+/* header */
+header.title h1 { color: var(--blue); font-size: 15pt; font-weight: 700; margin: 0 0 0.6mm; }
+header.title .sub { font-size: 8pt; color: #333; margin-bottom: 2.5mm; }
+
+/* chapter band */
+h2 { background: var(--blue); color: #fff; font-size: 10.5pt; font-weight: 700; padding: 1mm 3mm; margin: 2.5mm 0 2mm; border-radius: 1.2mm; page-break-after: avoid; }
+h2 .num { display: inline-block; margin-left: 2mm; }
+
+/* two columns of cards */
+.cols { columns: 2; column-gap: 3.5mm; column-fill: balance; }
+.card { break-inside: avoid; border: 0.6pt solid var(--line); border-radius: 1.2mm; padding: 1.4mm 2.2mm 1.6mm; margin: 0 0 2.6mm; background: #fff; }
+.card.key { border: 1.6pt solid var(--blue2); }
+.card h4 { margin: 0 0 1mm; color: var(--blue); font-size: 9pt; font-weight: 700; }
+.card.key h4::before { content: "★ "; }
+.card.exam { background: var(--soft); }
+.card p { margin: 0.6mm 0; }
+.wide { column-span: all; }
+
+ul.b { margin: 0.4mm 0; padding-right: 3.6mm; }
+ul.b li { margin: 0.6mm 0; }
+ol.s { margin: 0.4mm 0; padding-right: 4.2mm; }
+ol.s li { margin: 0.6mm 0; }
+
+/* requirements under a formula */
+.req { font-size: 7.7pt; color: #3a1510; background: var(--reqbg); border-right: 1.4pt solid var(--req); padding: 0.2mm 1.6mm; margin: 0.3mm 0 1mm; }
+.req::before { content: "דרישות: "; font-weight: 700; color: var(--req); }
+
+/* small tables inside cards */
+table.t { width: 100%; border-collapse: collapse; margin: 0.8mm 0; font-size: 8pt; }
+table.t th { background: #e8edf8; color: var(--blue); font-weight: 700; padding: 0.5mm 1mm; border: 0.4pt solid var(--line); }
+table.t td { padding: 0.5mm 1mm; border: 0.4pt solid var(--line); vertical-align: middle; }
+table.t td .m svg { max-width: 100%; height: auto; }
+.note { font-size: 7.6pt; color: #444; }
+.warn { color: #8a1f12; }
+
+/* task index */
+.idxh { color: var(--blue); font-size: 11pt; font-weight: 700; margin: 0 0 1mm; }
+.idxsub { font-size: 7.8pt; color: #444; margin: 0 0 1.2mm; }
+table.idx { width: 100%; border-collapse: collapse; font-size: 7.9pt; margin-bottom: 2mm; }
+table.idx td { padding: 0.55mm 1.4mm; border-bottom: 0.4pt solid var(--line); vertical-align: middle; }
+table.idx tr:nth-child(odd) td { background: var(--soft); }
+table.idx td.q { font-weight: 700; width: 40%; }
+table.idx td.p { width: 17%; white-space: nowrap; }
+a.ch { color: var(--blue); text-decoration: none; font-weight: 700; }
+a.ch::after { content: " · עמ' " target-counter(attr(href), page); font-weight: 400; color: #555; }
+.toc { font-size: 7.8pt; margin: 0 0 2mm; line-height: 1.6; }
+.toc a { color: #222; text-decoration: none; }
+.toc a::after { content: " (" target-counter(attr(href), page) ")"; color: var(--blue); }
+/* one-line citable justification ("כי ...") */
+.why { font-size: 7.7pt; color: #12361f; background: #eaf6ee; border-right: 1.4pt solid #2e7d4f; padding: 0.2mm 1.6mm; margin: 0.3mm 0 1mm; }
+.why::before { content: "כותבים: "; font-weight: 700; color: #2e7d4f; }
+.ext { font-size: 6.6pt; font-weight: 700; color: #555; background: #ececec; border: 0.5pt solid #999; border-radius: 1.5pt; padding: 0 1mm; white-space: nowrap; }
+.ext::before { content: "לא נלמד"; }
