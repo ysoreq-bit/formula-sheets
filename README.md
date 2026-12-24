@@ -1,2 +1,14 @@
-# formula-sheets
-דפי נוסחאות בהנדסת חשמל, תמיד בגרסה העדכנית
+<div dir="rtl">
+
+# דפי נוסחאות – הנדסת חשמל
+
+כאן נמצאת תמיד הגרסה העדכנית של כל דף. אפשר לשמור את הקישור, אין צורך בחשבון.
+
+| קורס | צפייה | הורדה | עודכן |
+|---|---|---|---|
+| מבני נתונים (הרצאות 1–7, תרגולים 1–7) | [פתיחה](data-structures.pdf) | [הורדה](https://github.com/ysoreq-bit/formula-sheets/raw/main/data-structures.pdf) | 16.12.2026 |
+| רשתות מחשבים (תרגולים 1–3) | [פתיחה](computer-networks.pdf) | [הורדה](https://github.com/ysoreq-bit/formula-sheets/raw/main/computer-networks.pdf) | 10.11.2026 |
+
+הדפים נכתבו על ידי סטודנטים ואינם חומר רשמי של הקורס, אז ייתכנו בהם טעויות.
+
+</div>
