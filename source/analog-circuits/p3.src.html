@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8">
+<link rel="stylesheet" href="/home/claude/pdfwork/web/node_modules/katex/dist/katex.min.css">
+<link rel="stylesheet" href="/home/claude/build/common.css">
+<style>
+.f2 { display: flex; align-items: center; justify-content: space-between; }
+.f2 .warn { width: 108pt; font-size: 7.6pt; line-height: 1.25; color: #1B3FA8; }
+</style>
+</head><body>
+<div style="position:absolute; left:301pt; top:636.6pt; width:279pt; height:168pt; background:#fff;"></div>
+<div class="box proc" id="b3" style="right:16.76pt; top:638.2pt; width:275.2pt;">
+<div class="title">★ סדר פעולות: נקודת עבודה dc</div>
+<div><b>נקודת עבודה (Q):</b> ערכי ה-dc בלי אות: $I_B, I_C, I_E$, $V_B, V_C, V_E$ ו-$V_{CE}$</div>
+<ol>
+<li>מחליפים את מחלק המתח שבבסיס בתבנין: $V_{BB} = V_{CC}\frac{R_2}{R_1+R_2}$, $R_B = R_1 \parallel R_2$.</li>
+<li>מניחים אזור <b>פעיל</b>, ומ-KVL בלולאת בסיס-פולט:
+<div class="f2"><div style="flex:1">$$I_E = \frac{V_{BB} - 0.7}{R_E + R_B/(\beta+1)}$$</div><div class="warn">⚠ לטרנזיסטור <b>אחד</b> בלבד. זרם דרך כמה טרנזיסטורים (Darlington): ראו תיבה 4.6.</div></div></li>
+<li>מחשבים $I_C, V_C, V_E, V_{CE}$. בתשובה: $Q = (V_{CE}, I_C)$.</li>
+<li>בודקים ש-$V_{CE} > 0.2$. אם לא, הטרנזיסטור <b>ברוויה</b>: מציבים $V_{CE} = 0.2$ ו-$V_{BE} = 0.8$, פותרים מחדש ומוודאים ש-$I_C < \beta I_B$.</li>
+<li>אם לא יכול לזרום זרם בסיס, הטרנזיסטור בקטעון.</li>
+</ol>
+<div><b>יציבות:</b> נקודת העבודה כמעט לא תלויה ב-$\beta$ כש-$R_E \gg R_B/(\beta+1)$. מקדום ללא $R_E$ אינו יציב, כי $\beta$ משתנה בין רכיבים ועם הטמפרטורה.</div>
+</div>
+</body></html>

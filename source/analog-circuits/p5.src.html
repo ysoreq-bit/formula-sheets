@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8">
+<link rel="stylesheet" href="/home/claude/pdfwork/web/node_modules/katex/dist/katex.min.css">
+<link rel="stylesheet" href="/home/claude/build/common.css">
+<style>
+#b57 { border-color:#9AA3B5; border-width:0.75pt; }
+#b57 .title { margin-bottom: 0; }
+.figs { display:flex; direction:ltr; justify-content:space-around; margin: 0 0 1pt 0; }
+.figs svg { width:68pt; height:46.5pt; overflow:visible; }
+.figs line, .figs polyline { stroke:#000; stroke-width:0.8; fill:none; }
+.figs .t { font-family: KaTeX_Main, serif; font-style: italic; font-size: 7.5px; fill:#000; }
+.figs .h { font-family: KaTeX_Main, serif; font-style: italic; font-size: 9px; fill:#000; }
+table.cfg { width:100%; border-collapse:collapse; font-size:8.2pt; line-height:1.2; }
+table.cfg th, table.cfg td { border:0.5pt solid #B9C0CE; padding:0.6pt 3pt; text-align:right; }
+table.cfg th { background:#EEF0F5; font-weight:500; }
+.n2 { font-size:8.2pt; line-height:1.25; margin-top:1.5pt; }
+</style>
+</head><body>
+<div class="box" id="b57" style="left:18pt; top:684.6pt; width:275.2pt;">
+<div class="title">זיהוי תצורות MOSFET, גם PMOS (משלים את 5.2)</div>
+<div class="figs">
+<!-- CS -->
+<svg viewBox="0 0 76 52">
+<text class="h" x="38" y="7" text-anchor="middle">CS</text>
+<line x1="31" y1="22" x2="31" y2="38"/><line x1="35" y1="20" x2="35" y2="40"/>
+<polyline points="35,22 44,22 44,14 62,14"/><circle cx="64" cy="14" r="1.8" fill="#fff" stroke="#000" stroke-width="0.8"/>
+<polyline points="35,38 44,38 44,46"/><polyline points="38.5,36.2 41.5,38 38.5,39.8" style="fill:#000;stroke-width:0.4"/>
+<polyline points="31,30 14,30"/><circle cx="12" cy="30" r="1.8" fill="#fff" stroke="#000" stroke-width="0.8"/>
+<line x1="14" y1="46" x2="62" y2="46"/><circle cx="12" cy="46" r="1.8" fill="#fff" stroke="#000" stroke-width="0.8"/><circle cx="64" cy="46" r="1.8" fill="#fff" stroke="#000" stroke-width="0.8"/><circle cx="44" cy="46" r="1.4" fill="#000"/>
+<text class="t" x="12" y="40" text-anchor="middle">in</text><text class="t" x="64" y="24" text-anchor="middle">out</text>
+</svg>
+<!-- CG -->
+<svg viewBox="0 0 76 52">
+<text class="h" x="38" y="7" text-anchor="middle">CG</text>
+<line x1="26" y1="24" x2="50" y2="24"/><line x1="28" y1="28" x2="48" y2="28"/>
+<polyline points="29,24 29,16 14,16"/><circle cx="12" cy="16" r="1.8" fill="#fff" stroke="#000" stroke-width="0.8"/>
+<polyline points="27.2,20.5 29,17.5 30.8,20.5" style="fill:#000;stroke-width:0.4"/>
+<polyline points="47,24 47,16 62,16"/><circle cx="64" cy="16" r="1.8" fill="#fff" stroke="#000" stroke-width="0.8"/>
+<line x1="38" y1="28" x2="38" y2="46"/>
+<line x1="14" y1="46" x2="62" y2="46"/><circle cx="12" cy="46" r="1.8" fill="#fff" stroke="#000" stroke-width="0.8"/><circle cx="64" cy="46" r="1.8" fill="#fff" stroke="#000" stroke-width="0.8"/><circle cx="38" cy="46" r="1.4" fill="#000"/>
+<text class="t" x="16" y="34" text-anchor="middle">in</text><text class="t" x="60" y="34" text-anchor="middle">out</text>
+</svg>
+<!-- CD -->
+<svg viewBox="0 0 76 52">
+<text class="h" x="38" y="7" text-anchor="middle">CD</text>
+<line x1="14" y1="12" x2="44" y2="12"/><circle cx="12" cy="12" r="1.8" fill="#fff" stroke="#000" stroke-width="0.8"/><circle cx="44" cy="12" r="1.4" fill="#000"/>
+<line x1="31" y1="22" x2="31" y2="38"/><line x1="35" y1="20" x2="35" y2="40"/>
+<polyline points="35,22 44,22 44,12"/>
+<polyline points="35,38 44,38 44,46 62,46"/><polyline points="38.5,36.2 41.5,38 38.5,39.8" style="fill:#000;stroke-width:0.4"/><circle cx="64" cy="46" r="1.8" fill="#fff" stroke="#000" stroke-width="0.8"/>
+<polyline points="31,30 14,30"/><circle cx="12" cy="30" r="1.8" fill="#fff" stroke="#000" stroke-width="0.8"/>
+<text class="t" x="12" y="40" text-anchor="middle">in</text><text class="t" x="60" y="38" text-anchor="middle">out</text>
+</svg>
+</div>
+<table class="cfg">
+<tr><th>תצורה</th><th>אות נכנס ל-</th><th>מוצא מ-</th><th>משותף (ac)</th><th>אופי</th></tr>
+<tr><td>CS</td><td>שער</td><td>שפך</td><td>מקור</td><td>הגבר גבוה, הופך</td></tr>
+<tr><td>CG</td><td>מקור</td><td>שפך</td><td>שער</td><td>$R_{in}$ נמוכה, לא הופך</td></tr>
+<tr><td>CD</td><td>שער</td><td>מקור</td><td>שפך</td><td>חוצץ, הגבר ≈ 1</td></tr>
+</table>
+<div class="n2"><b>עומס בשפך:</b> דיודה = $1/g_m$ (אז $A_v = -g_{m1}/g_{m2}$), מקור זרם = $r_o$.</div>
+</div>
+</body></html>
