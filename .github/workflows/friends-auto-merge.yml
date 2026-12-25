@@ -1,11 +1,13 @@
 name: Auto-merge friends' own files
-# A pull request by someone in FRIENDS is merged without review only if every file in it is inside
-# community/<course>/<their GitHub username>/. Anything else waits for the repo owner.
-# This workflow never checks out or runs code from the pull request.
+# Every 15 minutes: an open pull request by someone in FRIENDS is merged without review only if every
+# file in it is inside community/<course>/<their GitHub username>/. Anything else waits for the owner.
+# It only reads file names through the API and never checks out or runs anything from a pull request.
 on:
-  pull_request_target:
+  schedule: [{ cron: '7,22,37,52 * * * *' }]
+  workflow_dispatch:
+  push:
     branches: [main]
-    types: [opened, synchronize, reopened, ready_for_review]
+    paths: ['.github/workflows/friends-auto-merge.yml']
 permissions:
   contents: write
   pull-requests: write
@@ -13,33 +15,23 @@ concurrency: friends-auto-merge
 jobs:
   merge:
     runs-on: ubuntu-latest
-    if: ${{ !github.event.pull_request.draft }}
     env:
       FRIENDS: "idohassid9522 ysoreq-bit"
       GH_TOKEN: ${{ github.token }}
       REPO: ${{ github.repository }}
-      PR: ${{ github.event.pull_request.number }}
-      WHO: ${{ github.event.pull_request.user.login }}
-      SENDER: ${{ github.event.sender.login }}
-      SHA: ${{ github.event.pull_request.head.sha }}
-      COUNT: ${{ github.event.pull_request.changed_files }}
     steps:
       - run: |
-          case " $FRIENDS " in *" $WHO "*) ;; *) echo "$WHO is not in the list: waits for the owner"; exit 0;; esac
-          [ "$SENDER" = "$WHO" ] || { echo "last push was by $SENDER, not $WHO: waits for the owner"; exit 0; }
-          gh api --paginate "repos/$REPO/pulls/$PR/files?per_page=100" > files.json
-          jq -s 'add' files.json > all.json
-          [ "$(jq length all.json)" = "$COUNT" ] && [ "$COUNT" -gt 0 ] || { echo "file list is incomplete"; exit 1; }
-          bad=$(jq -r --arg who "$WHO" '.[] | .filename, (.previous_filename // empty)
-                | select((split("/") | length >= 4 and .[0] == "community" and .[2] == $who) | not) | @json' all.json)
-          if [ -n "$bad" ]; then
-            echo "outside community/<course>/$WHO/:"; echo "$bad"
-            gh pr comment "$PR" -R "$REPO" --body "יש כאן קבצים מחוץ לתיקייה האישית \`community/<course>/$WHO/\`, ולכן הבקשה מחכה לאישור של בעל הריפו."
-            exit 0
-          fi
-          for i in 1 2 3 4 5; do
+          gh api --paginate "repos/$REPO/pulls?state=open&base=main&per_page=100" \
+            --jq '.[] | select(.draft | not) | [.number, .user.login, (.head.repo.owner.login // "-"), .head.sha] | @tsv' > prs.tsv
+          while IFS=$'\t' read -r pr who owner sha; do
+            case " $FRIENDS " in *" $who "*) ;; *) echo "#$pr: $who is not in the list, waits for the owner"; continue;; esac
+            [ "$owner" = "$who" ] || { echo "#$pr: branch is in the account of $owner, waits for the owner"; continue; }
+            count=$(gh api "repos/$REPO/pulls/$pr" --jq .changed_files)
+            gh api --paginate "repos/$REPO/pulls/$pr/files?per_page=100" | jq -s 'add' > files.json
+            if [ "$count" = 0 ] || [ "$(jq length files.json)" != "$count" ]; then echo "#$pr: incomplete file list"; continue; fi
+            bad=$(jq -r --arg who "$who" '.[] | .filename, (.previous_filename // empty)
+                  | select((split("/") | length >= 4 and .[0] == "community" and .[2] == $who) | not) | @json' files.json)
+            if [ -n "$bad" ]; then echo "#$pr: files outside community/<course>/$who/, waits for the owner: $bad"; continue; fi
             # sha: merge only the exact version that was checked
-            gh api -X PUT "repos/$REPO/pulls/$PR/merge" -f sha="$SHA" -f merge_method=squash && exit 0
-            sleep 5
-          done
-          exit 1
+            gh api -X PUT "repos/$REPO/pulls/$pr/merge" -f sha="$sha" -f merge_method=squash --jq .message || echo "#$pr: not merged"
+          done < prs.tsv
