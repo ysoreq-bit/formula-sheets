@@ -1,0 +1,45 @@
+name: Auto-merge friends' own files
+# A pull request by someone in FRIENDS is merged without review only if every file in it is inside
+# community/<course>/<their GitHub username>/. Anything else waits for the repo owner.
+# This workflow never checks out or runs code from the pull request.
+on:
+  pull_request_target:
+    branches: [main]
+    types: [opened, synchronize, reopened, ready_for_review]
+permissions:
+  contents: write
+  pull-requests: write
+concurrency: friends-auto-merge
+jobs:
+  merge:
+    runs-on: ubuntu-latest
+    if: ${{ !github.event.pull_request.draft }}
+    env:
+      FRIENDS: "idohassid9522 ysoreq-bit"
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+      PR: ${{ github.event.pull_request.number }}
+      WHO: ${{ github.event.pull_request.user.login }}
+      SENDER: ${{ github.event.sender.login }}
+      SHA: ${{ github.event.pull_request.head.sha }}
+      COUNT: ${{ github.event.pull_request.changed_files }}
+    steps:
+      - run: |
+          case " $FRIENDS " in *" $WHO "*) ;; *) echo "$WHO is not in the list: waits for the owner"; exit 0;; esac
+          [ "$SENDER" = "$WHO" ] || { echo "last push was by $SENDER, not $WHO: waits for the owner"; exit 0; }
+          gh api --paginate "repos/$REPO/pulls/$PR/files?per_page=100" > files.json
+          jq -s 'add' files.json > all.json
+          [ "$(jq length all.json)" = "$COUNT" ] && [ "$COUNT" -gt 0 ] || { echo "file list is incomplete"; exit 1; }
+          bad=$(jq -r --arg who "$WHO" '.[] | .filename, (.previous_filename // empty)
+                | select((split("/") | length >= 4 and .[0] == "community" and .[2] == $who) | not) | @json' all.json)
+          if [ -n "$bad" ]; then
+            echo "outside community/<course>/$WHO/:"; echo "$bad"
+            gh pr comment "$PR" -R "$REPO" --body "יש כאן קבצים מחוץ לתיקייה האישית \`community/<course>/$WHO/\`, ולכן הבקשה מחכה לאישור של בעל הריפו."
+            exit 0
+          fi
+          for i in 1 2 3 4 5; do
+            # sha: merge only the exact version that was checked
+            gh api -X PUT "repos/$REPO/pulls/$PR/merge" -f sha="$SHA" -f merge_method=squash && exit 0
+            sleep 5
+          done
+          exit 1
