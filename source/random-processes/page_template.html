@@ -40,7 +40,7 @@ view.addEventListener('click',e=>{const a=e.target.closest('a');if(a){e.preventD
 $('chap').onchange=e=>go(e.target.value);
 // the chapter list follows the reading position
 let tick;view.addEventListener('scroll',()=>{cancelAnimationFrame(tick);tick=requestAnimationFrame(()=>{
-  let cur='p1',best=-1;for(const k in dests){const [p,y]=dests[k],s=$('p'+p),t=s.offsetTop-view.offsetTop+s.offsetHeight*y;
+  let cur='p1',best=-1;for(const k in dests){if(!/^ch\d+$/.test(k))continue;const [p,y]=dests[k],s=$('p'+p),t=s.offsetTop-view.offsetTop+s.offsetHeight*y;
     if(t<=view.scrollTop+40&&t>best){best=t;cur=k}}
   if(document.activeElement!==$('chap')||$('chap').value!==cur)$('chap').value=cur})});
 let z=1;const zoom=n=>{n=Math.min(4,Math.max(1,n));const fy=(view.scrollTop+view.clientHeight/2)/view.scrollHeight,

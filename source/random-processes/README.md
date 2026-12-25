@@ -1,49 +1,48 @@
-# דף נוסחאות ומושגים — מבוא לתהליכים אקראיים
+# דף נוסחאות — מבוא לתהליכים אקראיים
 
-The editable source of the course formula sheet (Hebrew). **How to edit and build: `source/README.md`.** The build takes seconds since 24.12.2026 (Chrome instead of WeasyPrint).
+The only editable source of the course formula sheet (Hebrew). Built PDF: `random-processes.pdf` at the root of the repo. **How to edit and build: `source/README.md`.**
+
+## The fixed format of this course's sheets (chosen by Yotam, 25.12.2026)
+This arrangement replaced the earlier topic-by-topic one. Keep it for every update and for any new help sheet in this course.
+
+1. **Page 1, task index** "מה מבקשים בשאלה?": question wording, first move, method box, concept box. Then a chapter list by part.
+2. **חלק א, מושגים והגדרות** (blue): definitions, properties, theorems.
+3. **חלק ב, שיטות** (brown): what to do, by what the question asks.
+4. **חלק ג, אקסטרה** (grey): tables, known examples, and the results that were not taught.
+5. **Order inside every part = the order the course taught things, with connected topics grouped** (e.g. the Gaussian process sits with the Gaussian vector). The index rows follow the same order. Part א chapter bands carry the lecture numbers (`<span class="lec">`).
+6. **Each fact is written once.** Other places point to its box: `<a class="ref" href="#box-id"></a>` becomes page.box automatically (`<!-- number-cards -->`). Every card needs an `id`.
+7. **No pitfalls chapter:** a pitfall sits next to the formula it is about (`<li class="warn">`).
+8. Each part starts a new page (`<div class="part pa|pb|pc">`), and its `h2` has the same class.
+
+Where new material goes: a definition or theorem in part א, in its teaching place or its existing group; a procedure in part ב; an example or table in part ג; and an index row if it answers a new kind of question.
+
+## Rules for the content
+- **Yotam approves additions before they are made.**
+- No references to homework assignments. Add the general tool, never the homework claim.
+- `req` (red, "דרישות") under a formula: its conditions. Omit when self-evident from the title or notation, or purely technical.
+- `why` (green, "כותבים"): the one-line justification to copy in the exam ("X, ולכן Y"). Grading rules behind it: https://claude.ai/artifact/9G1VhdUPAuC6p1A5R68ZLm
+- `<span class="ext"></span>` writes the grey label "לא נלמד": true, but not found in the summaries of lectures 1–9 / tutorials 1–10, so prove it briefly and do not cite it. Homework and recordings were not checked. These results are in the last chapter, where the box title carries the label; a labelled tip inside another box keeps its own. When a lecture covers one, move it to its place in part א and drop the label.
+- `card key` = ★ central topic; `card exam` = light-blue procedure.
+- "PSD" means power spectral density; for matrices the sheet says "חיובית למחצה".
+- Yotam prefers general "what it is" / "how to answer this type of question" boxes, concise.
 
 ## Files
-- `sheet.html`: the source. **Edit this.**
-- `make_page.py` + `page_template.html`: make the pinned page below.
-- The style is shared: `tools/sheet.css`. The builder is `tools/build.py`.
+- `sheet.html`: the source. `extra.css`: this sheet's own style, on top of `tools/sheet.css`.
+- `make_page.py` + `page_template.html`: make the pinned page below. They need chapter ids `ch1`, `ch2`... in order: renumber the ids and links when a chapter is added.
 
 ## Pinned quick-access page: republish after EVERY sheet update
-Yotam opens the sheet through a pinned private artifact: https://claude.ai/artifact/YW8gFzX51uu3RfZ7DKKNFu (slug `ff1c994c-dcd7-4c6c-bf11-e92a9d729044`). It shows sheet.pdf page by page as images and has a button that downloads the PDF. It does not update by itself, so an update is finished only when this same artifact is republished. Never create a second one: the link must not change.
-1. `python3 make_page.py sheet.pdf /mnt/project-files/formula-sheet-page` (uses `page_template.html`; needs poppler, pypdf, pillow).
-2. `get_artifact` for the live version, then `publish_files` with that slug and base_version: `index.html`, `sheet.pdf`, and every `pages/NN.png`. If the page count dropped, put the leftover `pages/NN.png` in `remove`. The downloads capability carries over.
-3. `list_files` and check that the served sheet.pdf has the same sha256 as the local one.
+Yotam opens the sheet through a pinned private artifact: https://claude.ai/artifact/YW8gFzX51uu3RfZ7DKKNFu (slug `ff1c994c-dcd7-4c6c-bf11-e92a9d729044`). It does not update by itself. Never create a second one: the link must not change.
+1. `python3 source/random-processes/make_page.py random-processes.pdf /mnt/project-files/formula-sheet-page` (needs poppler, pypdf, pillow).
+2. `get_artifact` for the live version, then `publish_files` with that slug and base_version: `index.html`, `sheet.pdf`, and every `pages/NN.png`. If the page count dropped, put the leftover `pages/NN.png` in `remove`.
+3. `list_files` and check that the served `sheet.pdf` has the same sha256 as `random-processes.pdf`.
 
-## Current state
-Redesigned 17.12.2026 to match the user's analog-circuits reference sheet: organized by TOPIC (not by lecture) into 14 numbered chapters, each a blue band followed by two columns of cards (`<div class="cols"><div class="card">`). `card key` = thick blue border with ★ (central topic); `card exam` = light-blue "סדר פעולות"/"במבחן" procedure box. No source tags (ת#/השלמה) any more. 
-Chapters (19.12.2026, through lecture 9 and tutorial 9): 1 general tools/conventions, 2 recurring solution methods (freezing a random variable + smoothing, total probability + differentiate, guess-and-verify via orthogonality, decomposition/reduction incl. increments on disjoint intervals, indicators incl. union bound, symmetry, optimizing a parameter, characteristic-function identification, inequality proofs, quick counterexamples — collected from tutorials 1–9 and homework 1–3), 3 probability & RV (distribution table now has geometric-from-0), 4 inequalities & characteristic fn, 5 pairs & random vectors, 6 Gaussian vector, 7 conditional expectation, 8 processes & stationarity (stationary increments), 9 LTI & PSD, 10 white noise/Brownian/Poisson (Poisson card expanded with lecture 9: no double jumps, binomial limit, stationary increments, joint distribution, autocorrelation), 11 Markov processes (lecture 9: definition, transition matrix, homogeneous, past/future independence, n-step / Chapman–Kolmogorov, examples incl. M/M/1 queue, exam procedure), 12 estimation, 13 Wiener (incl. tutorial 9: correlated noise)/matched filter/detection, 14 Fourier & trig tables, 15 template integrals, 16 common pitfalls. Built PDF: 10 pages.
-Lecture reviews: lecture 9 review (17.12) was built with the same build.py (review9.html + review9.css, not saved in the project).
-19.12.2026: page 1 now opens with a task index "מה מבקשים בשאלה?" (table: question wording → first move → chapter link with automatic page number via `a.ch` / `target-counter`) and a one-line chapter list (`.toc`). Chapter bands have ids `ch1`…`ch16` — keep them when renumbering, and update the index rows. Added content on covered topics (from comparing with another student's sheet; only what was better or missing): total covariance, random-sum moments, tail formula for E[X], sum/ratio densities, random amplitude/frequency, AM with random phase, system chosen once, two-input PSD, R_{X'}=−R_X'', one overlap formula for increments (Brownian/Poisson/white noise), Brownian conditioning, a second Poisson card (count↔time, Erlang, conditioning on count/time, thinning/superposition, random rate), Markov p_n=p_0G^n / two-endpoint conditioning / function of state / two-state chain card, Wiener with filtered target and FIR, sampling/aliasing, extra series and integrals, two counterexamples. Not added yet (not taught): convergence modes, ergodicity, Markov classes/stationary distribution/hitting times, M/M/1 steady state.
-20.12.2026: chapter 6 has a new key card "גאוסיים במשותף — מה זה ואיך מוכיחים" (definition + equivalent forms, five proof methods, what does not suffice, how to disprove, what it gives). Chapter 5 has a matching, shorter key card "בלתי תלויים — מה זה ואיך מוכיחים" (the independence definition bullets were moved there from the covariance card). User prefers these "what it is / how to prove" cards concise. Chapter 5 also has a card "מטריצת אוטוקורלציה וקווריאנס — איך מחשבים" (definitions, 5 steps, worked 2×2 example R vs C with nonzero mean, Toeplitz example for WSS samples), and a card "מטריצה PSD (חיובית למחצה) — מה זה ואיך מוכיחים" (definition, six proof methods by what is given, how to disprove, minors warning for 3×3+, PD and non-PSD 2×2 examples, R_X valid ⟺ S_X≥0). Note: "PSD" means power spectral density elsewhere in the sheet; for matrices the sheet says "חיובית למחצה". Built PDF: 14 pages.
-20.12.2026 (grading rules, https://claude.ai/artifact/9G1VhdUPAuC6p1A5R68ZLm): new green line class `.why` in sheet.css (CSS adds "כותבים:") = a one-line citable justification ("X, ולכן Y") under key results; 14 of them (independence, affine Gaussian, jointly Gaussian uncorrelated, Gaussian conditioning, taking out what is known/smoothing, WSS, LTI, Brownian and Poisson increments, Markov exam step, Chapman–Kolmogorov, orthogonality, linear estimator, Wiener). Chapter 1 has a new card "כתיבת תשובה: "כי" ותקציב זמן" (~1.8 min/point). Header explains the green line. Still 14 pages; sheet.pdf is saved beside sheet.html.
-22.12.2026 (approved by the user item by item): chapter 2 opens with a general key card "אפיינו את... — מה צריך לתת" (table: object type → what determines it completely, for ANY object, not only Gaussian; deliberately in ch. 2, not ch. 6) plus an index row; ch. 6 affine item has a source (lecture 3) and "when to use" note, and a new item for decorrelating two jointly Gaussian components; ch. 10 has a new card "אינטגרלים של רעש שאינו לבן". Built PDF: 15 pages. **The user wants to approve additions before they are made.**
-22.12.2026 (later; approved fixes after a friend's review): the SSS/WSS and JWSS/JSSS lines in ch. 8 were corrected, "does not imply" arrows fixed, and 41 items that were not found in the summaries of lectures 1–9 and tutorials 1–9 got a grey label `<span class="ext"></span>` (CSS writes "לא נלמד"; explained in the header). Meaning: true, but prove briefly in an exam, do not cite. Homework and recordings were not checked. General algebra, method tips and the reference tables (ch. 14–15) are not labelled one by one. When a lecture covers a labelled item, remove its label; label any new untaught item. Tutorial 10 (file already in Drive) had NOT taken place as of 22.12.2026, so it does not count as taught and is not in the sheet. Still 15 pages.
-23.12.2026 (Yotam asked to add tutorial 10; it now counts as taught, so the "לא נלמד" label means not in lectures 1–9 / tutorials 1–10): ch. 10 has a new card "תוספות ב"ת: מרקוביות ומשערך לעתיד" (independent increments give Markov when X_0 is constant; optimal estimator of a future value and its MSE for Poisson/Wiener); Wiener card has the equivalent three-condition definition and the random-sign item; Poisson card has the equivalent definition, E[N_t^2] and simple counting process; conditioning on a past count lost its label (conditioning on T_k keeps it). Also an index row, a shortcut in the ch. 11 exam procedure and a pitfall in ch. 16. Still 15 pages. The full build and page render took over 2 minutes: run it in the background.
-23.12.2026 (later, approved): ch. 14 properties list has the Fourier modulation property; ch. 13 "לפני וינר" has a green line for an unspecified mean (assume 0, otherwise subtract it). Still 15 pages.
-23.12.2026 (later still, asked by Yotam): i.i.d is explained explicitly in ch. 1, card "קיצורים ומושגים" (page 2, the place Yotam chose). Still 15 pages.
-
-Older notes (before the redesign):
-Updated through lecture 8 (10.12.2026) and tutorial 8 (7.12.2026), restructured 13.12.2026. Sections: #l1–#l8 (lectures; #l7 also holds tutorial 8 = linear estimation, vector case, whitening), #chk (checklists), #ref (common concepts, Fourier pairs, trig + uniform-phase moments, distributions), #int (template integrals and sums: Lorentz family with t- and f-forms, partial fractions, δ/indicator collapses). Built PDF: 14 pages.
-Items from tutorials are tagged `<span class="tb">ת#</span>`; general tools that appeared in neither lectures nor tutorials are tagged `<span class="tb">השלמה</span>`.
-
-## User preferences
-- The sheet must not reference homework assignments directly (no "homework 3", "הגיליון", "תב#" tags). Add tools needed for homework as general results tagged השלמה, and do not add the homework claims themselves.
-- Every theorem/definition with conditions shows them in a requirements line **under the formula**: `<div class="req">…</div>` inside the `td.x` cell (CSS adds the "דרישות:" label). Keep conditions out of the formula itself and out of the note column. Omit a requirement line when the condition is self-evident: already in the row title (e.g. "סכום בלתי תלויים"), implied by notation (R_x(τ) implies WSS) or by the section (Gaussian section), or purely technical (P(B)>0, finite moments, a>0).
-
-## Item pattern
-Inside a card: `<ul class="b"><li><b>name:</b> $formula$ text<div class="req">conditions</div></li></ul>`; display formulas `$$..$$`; procedures `<ol class="s">`; small tables `<table class="t">` (use `\dfrac` inside tables); warnings `<li class="warn">`; small print `<p class="note">`.
-
-## Pitfalls
-- No Hebrew inside `\text{}` in math (renders broken) — put Hebrew outside math.
-- Implication arrows between two Latin words (WSS, SSS) flip in Hebrew lines, and ⇏ points the wrong way in RTL: write "גורר" / "לא גורר", or ⟸ / ⇍ between Hebrew words. Always look at the rendered line.
-- Use `\lt` instead of `<` inside math; avoid arrows in Hebrew text (write "גורר").
-- When patching with Python, use raw strings (`r'...'`) for LaTeX; a Hebrew string containing an apostrophe (צ'רנוף) needs triple quotes.
-- Long formulas: split with `\begin{gathered}..\\..\end{gathered}`.
-- Index/TOC page numbers are filled in by `tools/build.py` (second pass); links need `href="#chN"` matching an existing id.
-- Do not use `\tag{}` — the whole equation can disappear; write `\qquad(n)` instead.
+## Pitfalls when editing
+- No Hebrew inside `\text{}`. `\lt` for `<` in math. No `\tag{}`: write `\qquad(n)`.
+- Implication arrows between two Latin words flip in Hebrew lines: write "גורר" / "לא גורר", or ⟸ / ⇍ between Hebrew words. Look at the rendered line.
+- Patching with Python: raw strings for LaTeX; triple quotes for Hebrew with an apostrophe (צ'רנוף).
+- Long formulas: `\begin{gathered}..\\..\end{gathered}`.
 - Convention: lectures 5 and 8 use R_xy(τ)=E[x_t y_{t+τ}]; tutorials and lecture 7 use R_XY(τ)=E[X(t+τ)Y(t)]. Wiener H = S_YX/S_Y in the lecture-5 convention (= S_xy/S_y in the lecture-7 one).
-- White-noise normalization varies (N0·δ vs N0/2·δ); the sheet has a warning box in lecture 5. Lecture 8's echo example uses R_n = N0·δ.
+- White-noise normalization varies (N0·δ or N0/2·δ): see the conventions box. Lecture 8's echo example uses R_n = N0·δ.
+
+## State
+Through lecture 9 and tutorial 10, 14 pages, 18 chapters. The arrangement before 25.12.2026 is in the git history only (`git log -- source/random-processes/sheet.html`).

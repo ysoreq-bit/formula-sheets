@@ -1,0 +1,20 @@
+/* שלושה חלקים, כל אחד בצבע משלו ובעמוד חדש; מספרי תיבות בהפניות */
+.part { break-before: page; break-after: avoid; font-size: 13pt; font-weight: 700; color: #fff; padding: 1.4mm 4mm; border-radius: 1.2mm; margin: 0 0 2mm; }
+.part.pa { background: #14296b; }
+.part.pb, h2.pb { background: #7a3b0c; }
+.part.pc, h2.pc { background: #4a4a4a; }
+.part.pb { background: #552706; }
+.part.pc { background: #2b2b2b; }
+a.ref { color: var(--blue2); font-weight: 700; direction: ltr; unicode-bidi: isolate; }
+table.idx { font-size: 7.8pt; }
+table.idx th { text-align: right; color: var(--blue); padding: 0.4mm 1.4mm; border-bottom: 1pt solid var(--blue); }
+table.idx td.q { width: 36%; }
+table.idx td:nth-child(3), table.idx td:nth-child(4) { width: 11%; }
+.toc { line-height: 1.7; }
+/* צפיפות: פחות שטח ריק */
+@page { margin: 7mm 7mm 9mm 7mm; }
+body { line-height: 1.32; }
+.card { margin-bottom: 2mm; padding: 1.1mm 2mm 1.2mm; }
+h2 { margin: 1.8mm 0 1.8mm; }
+.toc a { unicode-bidi: isolate; }
+h2 .lec { float: left; font-size: 8pt; font-weight: 400; line-height: 1.75; }
