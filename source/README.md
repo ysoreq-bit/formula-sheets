@@ -27,3 +27,5 @@ If only the source is pushed (for example an edit on github.com), the workflow `
 - This repo is public: no names, IDs, scans of exams or books.
 
 Automatic box numbers: a sheet that starts with `<!-- number-cards -->` (analog circuits) gets `page.number` badges on every card that has an `id`; refer to a box with `<a class="ref" href="#id"></a>`.
+
+Friends listed in `FRIENDS` in `.github/workflows/friends-auto-merge.yml` publish without review, but only inside `community/<course>/<their GitHub username>/` (checked every 15 minutes). Their pull requests to any other file wait for the owner. That folder belongs to them: do not edit it.

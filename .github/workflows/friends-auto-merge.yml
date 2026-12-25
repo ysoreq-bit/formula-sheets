@@ -16,7 +16,7 @@ jobs:
   merge:
     runs-on: ubuntu-latest
     env:
-      FRIENDS: "idohassid9522 ysoreq-bit"
+      FRIENDS: "idohassid9522"
       GH_TOKEN: ${{ github.token }}
       REPO: ${{ github.repository }}
     steps:
