@@ -45,4 +45,4 @@ Yotam opens the sheet through a pinned private artifact: https://claude.ai/artif
 - White-noise normalization varies (N0·δ or N0/2·δ): see the conventions box. Lecture 8's echo example uses R_n = N0·δ.
 
 ## State
-Through lecture 9 and tutorial 10, 14 pages, 18 chapters. The arrangement before 25.12.2026 is in the git history only (`git log -- source/random-processes/sheet.html`).
+Through lecture 9 and tutorial 10, 15 pages, 18 chapters. The arrangement before 25.12.2026 is in the git history only (`git log -- source/random-processes/sheet.html`).
