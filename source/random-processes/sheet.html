@@ -1,8 +1,8 @@
 <!-- number-cards -->
 <header class="title">
 <h1>דף נוסחאות – מבוא לתהליכים אקראיים (361.1.3061)</h1>
-<div class="sub">מעודכן עד הרצאה 9 ותרגול 10. <b>חלק א – מושגים:</b> הגדרות, תכונות ומשפטים. <b>חלק ב – שיטות:</b> מה עושים, לפי מה שמבקשים. <b>חלק ג – אקסטרה:</b> טבלאות, דוגמאות מוכרות, ותוצאות שלא נלמדו. בכל חלק הסדר הוא סדר הלימוד בקורס, ונושאים קשורים מקובצים יחד. כל דבר כתוב במקום אחד, ומשאר המקומות מפנים אליו במספר תיבה: <b>7.3</b> = עמוד 7, תיבה 3.
-<br>★ ומסגרת עבה = נושא מרכזי. רקע תכלת = סדר פעולות. אדום "דרישות" = תנאים לשימוש. ירוק "כותבים" = הנימוק שמעתיקים לבחינה (תוצאה מההרצאה מותר לצטט בלי הוכחה). <span class="ext"></span> = נכון, אבל לא נמצא בסיכומי ההרצאות 1–9 והתרגולים 1–10: במבחן מוסיפים הוכחה קצרה ולא מצטטים. מוסכמות: $\mathcal F\{g\}(f)=\int g(t)e^{-j2\pi ft}dt$, $\mathrm{sinc}(x)=\frac{\sin\pi x}{\pi x}$, $\delta[0]=1$.</div>
+<div class="sub">מעודכן עד הרצאה 10 ותרגול 10. <b>חלק א – מושגים:</b> הגדרות, תכונות ומשפטים. <b>חלק ב – שיטות:</b> מה עושים, לפי מה שמבקשים. <b>חלק ג – אקסטרה:</b> טבלאות, דוגמאות מוכרות, ותוצאות שלא נלמדו. בכל חלק הסדר הוא סדר הלימוד בקורס, ונושאים קשורים מקובצים יחד. כל דבר כתוב במקום אחד, ומשאר המקומות מפנים אליו במספר תיבה: <b>7.3</b> = עמוד 7, תיבה 3.
+<br>★ ומסגרת עבה = נושא מרכזי. רקע תכלת = סדר פעולות. אדום "דרישות" = תנאים לשימוש. ירוק "כותבים" = הנימוק שמעתיקים לבחינה (תוצאה מההרצאה מותר לצטט בלי הוכחה). <span class="ext"></span> = נכון, אבל לא נמצא בסיכומי ההרצאות 1–10 והתרגולים 1–10: במבחן מוסיפים הוכחה קצרה ולא מצטטים. מוסכמות: $\mathcal F\{g\}(f)=\int g(t)e^{-j2\pi ft}dt$, $\mathrm{sinc}(x)=\frac{\sin\pi x}{\pi x}$, $\delta[0]=1$.</div>
 </header>
 
 <div class="idxh">מה מבקשים בשאלה?</div>
@@ -31,7 +31,9 @@
 <tr><td class="q">תוספות על קטעים זרים או חופפים; ערך עתידי בפואסון או בווינר</td><td>מפרקים להפרש + עבר; חופפים — מקדם × אורך החפיפה</td><td><a class="ref" href="#future"></a>, <a class="ref" href="#rincr"></a>, <a class="ref" href="#xincr"></a></td><td><a class="ref" href="#incr"></a>, <a class="ref" href="#wien"></a>, <a class="ref" href="#pois"></a></td></tr>
 <tr><td class="q">הוכחה שתהליך הוא וינר</td><td>בודקים את שלושת התנאים בהגדרה השקולה</td><td><a class="ref" href="#wien"></a></td><td></td></tr>
 <tr><td class="q">פואסון: כמה קפיצות, מתי הקפיצה, או התניה באחד מהם</td><td>עוברים מזמן לספירה; בזמן נתון סופרים מחדש מאותו רגע; בספירה נתונה — בינומי/אחיד</td><td><a class="ref" href="#poishow"></a>, <a class="ref" href="#xpois"></a></td><td><a class="ref" href="#pois"></a></td></tr>
-<tr><td class="q">האם מרקובי, מטריצת מעברים, כמה צעדים</td><td>$X_{n+1}=f(X_n,W_{n+1})$; שורות סוכמות ל־1; $G^n$</td><td><a class="ref" href="#pmark"></a>, <a class="ref" href="#xmark"></a></td><td><a class="ref" href="#mark"></a>, <a class="ref" href="#markp"></a></td></tr>
+<tr><td class="q">האם מרקובי, מטריצת מעברים, כמה צעדים</td><td>$X_{n+1}=f(X_n,W_{n+1})$; שורות סוכמות ל־1; $G^n$</td><td><a class="ref" href="#pmark"></a></td><td><a class="ref" href="#mark"></a>, <a class="ref" href="#markp"></a></td></tr>
+<tr><td class="q">סיווג מצבים: נשנה או חולף, קבוצות, האם השרשרת פריקה</td><td>מציירים דיאגרמת מצבים ומחלקים לקבוצות; מספיק לבדוק מצב אחד מכל קבוצה</td><td><a class="ref" href="#chain"></a></td><td><a class="ref" href="#recur"></a></td></tr>
+<tr><td class="q">פילוג סטציונרי או גבולי, האם השרשרת סטציונרית</td><td>פותרים $\underline p^TG=\underline p^T$ עם $\sum_ip_i=1$; בודקים אם ל־$G^n$ יש גבול</td><td><a class="ref" href="#chain"></a></td><td><a class="ref" href="#stat"></a></td></tr>
 </table>
 <div class="toc"><b>חלק א · מושגים והגדרות:</b> <a href="#ch1">1. סימונים ומוסכמות</a> · <a href="#ch2">2. משתנה אקראי</a> · <a href="#ch3">3. זוגות משתנים ווקטורים</a> · <a href="#ch4">4. גאוסיות: וקטור גאוסי ותהליך גאוסי</a> · <a href="#ch5">5. תוחלת מותנית</a> · <a href="#ch6">6. תהליך אקראי וסטציונריות</a> · <a href="#ch7">7. מערכות LTI, ספקטרום ורעש לבן</a> · <a href="#ch8">8. שערוך, סינון וגילוי</a> · <a href="#ch9">9. תוספות ב"ת: וינר ופואסון</a> · <a href="#ch10">10. תהליכי מרקוב</a><br><b>חלק ב · שיטות:</b> <a href="#ch11">11. לכל שאלה</a> · <a href="#ch12">12. למצוא פילוג, מומנט או מטריצה</a> · <a href="#ch13">13. להוכיח או להפריך תכונה</a> · <a href="#ch14">14. חישובים בתהליכים</a> · <a href="#ch15">15. לבנות משערך או מסנן</a><br><b>חלק ג · אקסטרה:</b> <a href="#ch16">16. טבלאות ואינטגרלים</a> · <a href="#ch17">17. דוגמאות מוכרות</a> · <a href="#ch18">18. תוצאות שלא נלמדו</a></div>
 
@@ -347,7 +349,7 @@ $$P(N_t=n\mid N_s=k)=\begin{cases}\dfrac{(\lambda(t-s))^{n-k}}{(n-k)!}e^{-\lambd
 </div>
 </div>
 
-<h2 id="ch10" class="pa"><span class="num">10.</span> תהליכי מרקוב <span class="lec">הרצאה 9</span></h2>
+<h2 id="ch10" class="pa"><span class="num">10.</span> תהליכי מרקוב <span class="lec">הרצאות 9–10</span></h2>
 <div class="cols">
 <div class="card key" id="mark"><h4>תהליך מרקוב — הגדרה ומושגים</h4>
 <ul class="b">
@@ -362,8 +364,31 @@ $$P(N_t=n\mid N_s=k)=\begin{cases}\dfrac{(\lambda(t-s))^{n-k}}{(n-k)!}e^{-\lambd
 <ul class="b">
 <li><b>עבר ועתיד ב"ת בהינתן ההווה:</b> $P(x_{n+1},x_{n-1}\mid x_n)=P(x_{n+1}\mid x_n)\,P(x_{n-1}\mid x_n)$ (גדרת מותנית, ואז מוחקים את $x_{n-1}$ מ־$P(x_{n+1}|x_n,x_{n-1})$).</li>
 <li><b>פילוג משותף:</b> $P(x_0,x_1,\dots,x_n)=P(x_0)\prod_{m=1}^nG(m,x_{m-1},x_m)$ (כלל השרשרת + מרקוב).</li>
-<li><b>$n$ צעדים:</b> $P(X_n=y\mid X_0=x)=\sum_kG(n,k,y)\,P(X_{n-1}=k\mid X_0=x)$ (הסתברות שלמה על $X_{n-1}$ + מרקוב).</li></ul>
-<p class="note">כתיב מטריצי $G^n$, פילוג בזמן $n$, שני מצבים: תיבות <a class="ref" href="#xmark"></a>, <a class="ref" href="#xtwo"></a>.</p>
+<li><b>$n$ צעדים:</b> $P(X_n=y\mid X_0=x)=\sum_kG(n,k,y)\,P(X_{n-1}=k\mid X_0=x)$ (הסתברות שלמה על $X_{n-1}$ + מרקוב): סכום על כל המסלולים. בכתיב מטריצי $G_1G_2\cdots G_n$, ובהומוגני $P(X_n=y\mid X_0=x)=G^n(x,y)$.<div class="why">"הנוסחה הרקורסיבית ל־$n$ צעדים היא כפל מטריצות, ולכן (הומוגני) $P(X_n=y|X_0=x)=G^n(x,y)$". מספיק להשאיר בעזרת רכיבי $G$, בלי להציב</div></li>
+<li><b>צ'פמן–קולמוגורוב:</b> $G^{n+m}(i,j)=\sum_kG^m(i,k)\,G^n(k,j)$.<div class="req">הומוגני</div></li>
+<li><b>פילוג בזמן $n$:</b> $\underline p_n(i)=P(X_n=i)$ וקטור עמודה, $\underline p_n^T=\underline p_{n-1}^TG=\underline p_0^TG^n$: כופלים <b>משמאל</b> ל־$G$.</li>
+<li><b>דגימות בזמנים לא רצופים:</b> החזקות הן הפרשי הזמנים, למשל $P(X_1=\alpha,X_5=\beta,X_8=\gamma)=P(X_1=\alpha)\,G^4(\alpha,\beta)\,G^3(\beta,\gamma)$.<div class="req">הומוגני</div></li></ul>
+<p class="note">עוד שימושים ב־$G^n$, ושרשרת עם שני מצבים: תיבות <a class="ref" href="#xmark"></a>, <a class="ref" href="#xtwo"></a>.</p>
+</div>
+<div class="card key" id="stat"><h4>פילוג סטציונרי ופילוג גבולי (הומוגני)</h4>
+<ul class="b">
+<li><b>פילוג סטציונרי:</b> $\underline p^TG=\underline p^T$ (וקטור עצמי שמאלי, ערך עצמי 1), ואז $\underline p^TG^n=\underline p^T$: מי שמתחיל ממנו נשאר בו.<div class="req">$p_i\ge0$ ו־$\sum_ip_i=1$; פתרון שאי אפשר לנרמל אינו פילוג</div></li>
+<li><b>קיום:</b> במרחב מצבים <b>סופי</b> תמיד קיים (לא בהכרח יחיד). באינסופי ייתכן שאין.</li>
+<li><b>השרשרת סטציונרית (SSS)</b> ⟺ $\underline p^TG=\underline p^T$ <b>וגם</b> $P(X_0=i)=p_i$.<div class="why">"$\underline p^TG=\underline p^T$ ו־$X_0\sim\underline p$, ולכן $X_n\sim\underline p$ לכל $n$; שאר הגורמים בפילוג המשותף תלויים רק בהפרשי הזמנים: סטציונרי"</div></li>
+<li class="warn"><b>הומוגני לא גורר סטציונרי:</b> כללי המעבר קבועים, אבל הפילוג יכול להשתנות עם הזמן.</li>
+<li><b>פילוג גבולי:</b> אם קיים $G^\infty=\lim_{n\to\infty}G^n$, אז מכל התחלה $\underline p$ מתכנסים ל־$\underline p^TG^\infty$, והוא סטציונרי, כי $(\underline p^TG^\infty)G=\underline p^TG^\infty$. שורה $i$ של $G^\infty$ = הגבול כשמתחילים ב־$i$. השורות שונות — הגבול תלוי בהתחלה.<div class="req">מרחב מצבים סופי (באינסופי הגבול יכול להיות 0)</div></li>
+<li class="warn">סטציונרי קיים לא גורר שיש גבול: דוגמה בתיבה <a class="ref" href="#counter"></a>.</li></ul>
+</div>
+<div class="card key" id="recur"><h4>מצבים נשנים וחולפים, קבוצות (הומוגני)</h4>
+<ul class="b">
+<li><b>נשנה:</b> כשמתחילים ב־$i$, ההסתברות לחזור אליו היא 1 (ואז חוזרים אינסוף פעמים). <b>חולף:</b> קטנה מ־1, לא בהכרח 0.</li>
+<li><b>מבחן:</b> $i$ נשנה ⟺ $\sum_{n\ge1}G^n(i,i)=\infty$. בחולף הסכום הוא מספר החזרות הממוצע, $E[N_i\mid X_0=i]=1/\alpha-1$, כאשר $\alpha$ = ההסתברות לא לחזור.</li>
+<li><b>מקושר:</b> $i\to j$ אם קיים $n$ עם $G^n(i,j)>0$ (יש מסלול חצים). <b>אותה קבוצה:</b> $i\leftrightarrow j$, כלומר $i\to j$ וגם $j\to i$. זה יחס שקילות.</li>
+<li><b>כל הקבוצה מאותו סוג:</b> כולם נשנים או כולם חולפים.<div class="why">"$i\leftrightarrow j$ ו־$i$ נשנה, ולכן גם $j$ נשנה (אותה קבוצת שקילות)"</div></li>
+<li><b>שרשרת סופית:</b> יש לפחות מצב נשנה אחד.</li>
+<li><b>תהליך חולף:</b> כל המצבים חולפים. אחרת התהליך <b>נשנה</b>.</li>
+<li><b>פריקה:</b> יש שני מצבים נשנים שאינם מקושרים. <b>אי פריקה:</b> כל המצבים <b>הנשנים</b> מקושרים.</li>
+<li class="warn">זו הגדרת ההרצאה. בהרבה ספרים אי פריקה = <b>כל</b> המצבים מקושרים, גם החולפים. כותבים באיזו הגדרה משתמשים.</li></ul>
 </div>
 </div>
 
@@ -548,6 +573,17 @@ $$F_X(x)=\int F_{X|\theta}(x|a)\,f_\theta(a)\,da;\qquad F_{X|\theta}(\cdot|a)=F_
 <li>לכתוב במפורש את המעברים הבלתי אפשריים (הסתברות 0), ולבדוק שכל שורה סוכמת ל־1.</li>
 <li><b>להפרכה:</b> למצוא ערכים שבהם $P(X_n=x\mid X_{n-1}=z,X_{n-2}=w)$ משתנה כשמשנים את $w$ בלבד.</li></ol>
 </div>
+<div class="card key exam" id="chain"><h4>נתונה שרשרת הומוגנית: מה עושים</h4>
+<ol class="s">
+<li><b>מציירים</b> דיאגרמת מצבים: חץ לכל $G(i,j)>0$. בודקים שסכום החצים היוצאים מכל מצב הוא 1.</li>
+<li><b>מחלקים לקבוצות:</b> מצבים שיש ביניהם מסלול הלוך וחזור.</li>
+<li><b>מסווגים.</b> בשרשרת <b>סופית</b>: אפשר לצאת מהקבוצה — מצביה חולפים; אי אפשר — נשנים.<div class="why">"מ־$i$ מגיעים בהסתברות חיובית ל־$j$, ומ־$j$ אין דרך חזרה, ולכן ההסתברות לחזור ל־$i$ קטנה מ־1: חולף"</div>
+באינסופית זה לא מספיק: בודקים אם $\sum_nG^n(i,i)$ מתבדר, למצב אחד מכל קבוצה.</li>
+<li><b>פריקה?</b> סופרים קבוצות נשנות: שתיים או יותר — פריקה.</li>
+<li><b>פילוג סטציונרי:</b> כותבים $p_j=\sum_ip_iG(i,j)$ לכל $j$. בסופית אחת המשוואות מיותרת, ובמקומה $\sum_ip_i=1$. למשל
+$$G=\begin{pmatrix}\frac12&\frac12\\\frac14&\frac34\end{pmatrix}:\ \ p_1=\tfrac12p_1+\tfrac14p_2\ \Rightarrow\ \underline p^T=\big(\tfrac13,\tfrac23\big)$$</li>
+<li><b>גבול:</b> בודקים אם $G^n$ מתכנסת. מעגל דטרמיניסטי — אין גבול. מושגים: תיבות <a class="ref" href="#stat"></a>, <a class="ref" href="#recur"></a>.</li></ol>
+</div>
 <div class="card exam" id="counter"><h4>דוגמאות נגדיות מוכנות</h4>
 <p class="warn">חסרי קורלציה ⇍ ב"ת; ב"ת בזוגות ⇍ ב"ת יחד; ב"ת בהינתן $\theta$ ⇍ ב"ת (פרמטר משותף).</p>
 <ul class="b">
@@ -555,7 +591,9 @@ $$F_X(x)=\int F_{X|\theta}(x|a)\,f_\theta(a)\,da;\qquad F_{X|\theta}(\cdot|a)=F_
 <li><b>חסרי קורלציה ⇍ ב"ת:</b> $X\sim U[-1,1]$, $Y=X^2$: $\mathrm{cov}=E[X^3]=0$, אבל $Y$ נקבע לגמרי מ־$X$.</li>
 <li><b>ב"ת בזוגות ⇍ ב"ת:</b> $X,Y$ ביטים הוגנים ב"ת, $Z=X\oplus Y$ — כל זוג ב"ת, השלושה לא.</li>
 <li><b>כל אחד גאוסי ⇍ גאוסיים במשותף:</b> $X\sim N(0,1)$, $B=\pm1$ ב"ת, $Y=BX$: חסרי קורלציה, אבל תלויים ולא גאוסיים במשותף ($X+Y=0$ בהסתברות ½). גם $\max,\min$ של גאוסיים אינם גאוסיים במשותף.</li>
-<li><b>WSS לא גורר SSS:</b> סדרה ב"ת עם $N(0,1)$ באינדקסים זוגיים ו־$\pm1$ הוגן באי־זוגיים: $\mu=0$, $R[k]=\delta[k]$, אבל הפילוג השולי משתנה.</li></ul>
+<li><b>WSS לא גורר SSS:</b> סדרה ב"ת עם $N(0,1)$ באינדקסים זוגיים ו־$\pm1$ הוגן באי־זוגיים: $\mu=0$, $R[k]=\delta[k]$, אבל הפילוג השולי משתנה.</li>
+<li><b>סטציונרי קיים, גבול לא:</b> מעגל דטרמיניסטי $1\to2\to3\to1$: $\underline p^T=(\frac13,\frac13,\frac13)$ סטציונרי, אבל $G^n$ מחזורית ולא מתכנסת. אם מתחילים ב־1, השרשרת הומוגנית ולא סטציונרית.</li>
+<li><b>כל המצבים נשנים, ואין פילוג סטציונרי:</b> הילוך שיכור, תיבה <a class="ref" href="#exmark"></a>.</li></ul>
 </div>
 </div>
 
@@ -687,7 +725,8 @@ $$\hat X_s=X_r+E[X_s-X_r],\qquad \mathrm{MSE}=\mathrm{Var}(X_s-X_r)$$</li></ol>
 <li><b>סדרה הנדסית:</b> $\sum_{k=0}^{n-1}r^k=\frac{1-r^n}{1-r}$, $\ \sum_{k=0}^{\infty}r^k=\frac1{1-r}$, $\sum_{k\ge0}kr^k=\frac{r}{(1-r)^2}$, $\sum_{k\ge0}k^2r^k=\frac{r(1+r)}{(1-r)^3}$<div class="req">לסכומים האינסופיים $|r|\lt1$</div></li>
 <li><b>הפיכת 2×2:</b> $\begin{pmatrix}a&b\\c&d\end{pmatrix}^{-1}=\frac1{ad-bc}\begin{pmatrix}d&-b\\-c&a\end{pmatrix}$<div class="req">$ad-bc\neq0$ (אחרת — מדידות תלויות ליניארית)</div></li>
 <li><b>פונקציית Q:</b> $Q(z)=P(N(0,1)>z)$, $Q(-z)=1-Q(z)$, $P(N(\mu,\sigma^2)>a)=Q\big(\frac{a-\mu}{\sigma}\big)$.</li>
-<li><b>גבול מעריכי:</b> $(1+\frac an+o(\frac1n))^n\to e^a$; למשל $(1-\lambda\Delta+o(\Delta))^{t/\Delta}\to e^{-\lambda t}$. <b>$o(\Delta)$</b> = כל ביטוי עם $o(\Delta)/\Delta\to0$.</li></ul>
+<li><b>גבול מעריכי:</b> $(1+\frac an+o(\frac1n))^n\to e^a$; למשל $(1-\lambda\Delta+o(\Delta))^{t/\Delta}\to e^{-\lambda t}$. <b>$o(\Delta)$</b> = כל ביטוי עם $o(\Delta)/\Delta\to0$.</li>
+<li><b>סטירלינג:</b> $n!\approx n^ne^{-n}\sqrt{2\pi n}$ (ל־$n$ גדול).</li></ul>
 </div>
 <div class="card" id="dist"><h4>פילוגים נפוצים</h4>
 <table class="t"><tr><th>פילוג</th><th>הגדרה</th><th>$E$</th><th>$E[X^2]$</th><th>$\mathrm{Var}$</th></tr>
@@ -794,6 +833,7 @@ $$\hat X_s=X_r+E[X_s-X_r],\qquad \mathrm{MSE}=\mathrm{Var}(X_s-X_r)$$</li></ol>
 <div class="card" id="exmark"><h4>שרשראות מרקוב</h4>
 <ul class="b">
 <li><b>i.i.d:</b> מרקובי הומוגני, $G(z,x)=P(X=x)$ — לא תלוי אפילו ב־$z$.</li>
+<li><b>הילוך שיכור:</b> כל המצבים נשנים, כי ל־$n$ זוגי $G^n(0,0)=\binom n{n/2}2^{-n}\approx\sqrt{\frac2{\pi n}}$ והסכום מתבדר. אין פילוג סטציונרי: $\underline 1^TG=\underline 1^T$, אבל אי אפשר לנרמל וקטור אינסופי של 1.</li>
 <li><b>★ תור M/M/1:</b> הגעות פואסון $\lambda$, שירות מעריכי $\mu$; $X_n$ = מספר בתור כשהלקוח ה־$n$ מסיים. $K$ = הגעות בזמן שירות אחד (מקפיאים את זמן השירות $t$ ומחליקים):
 $$P(K=k)=\int_0^\infty\mu e^{-\mu t}e^{-\lambda t}\frac{(\lambda t)^k}{k!}dt=\frac{\mu}{\mu+\lambda}\Big(\frac{\lambda}{\mu+\lambda}\Big)^k$$
 $$G(z,x)=\begin{cases}P(K=x),&z=0\\P(K=x-z+1),&z\ge1,\ x\ge z-1\\0,&z\ge1,\ x\lt z-1\end{cases}$$
@@ -846,10 +886,8 @@ $$\mathrm{cov}\big(X_b-X_a,\ X_d-X_c\big)=v\cdot L,\qquad L=\max\big(0,\ \min(b,
 <li><b>דילול:</b> כל הגעה מסומנת בהסתברות $p$ באופן ב"ת ⟸ שני תהליכי פואסון <b>ב"ת</b> בקצבים $\lambda p$, $\lambda(1-p)$. <b>איחוד</b> תהליכים ב"ת: הקצבים מתחברים.</li>
 <li><b>קצב אקראי $\Lambda$:</b> מתנים בקצב. לקטעים זרים $I_1,I_2$: $\mathrm{cov}(N(I_1),N(I_2))=|I_1||I_2|\mathrm{Var}\Lambda$ — כבר לא ב"ת.</li></ul>
 </div>
-<div class="card" id="xmark"><h4>מרקוב: כתיב מטריצי <span class="ext"></span></h4>
+<div class="card" id="xmark"><h4>מרקוב: עוד שימושים ב־$G^n$ <span class="ext"></span></h4>
 <ul class="b">
-<li><b>צ'פמן–קולמוגורוב:</b> מטריצת $n$ הצעדים היא $G_1G_2\cdots G_n$; בהומוגני $P(X_n=y\mid X_0=x)=[G^n]_{xy}$.<div class="why">"הנוסחה הרקורסיבית ל־$n$ צעדים היא כפל מטריצות, ולכן (הומוגני) $P(X_n=y|X_0=x)=[G^n]_{xy}$". מספיק להשאיר בעזרת רכיבי $G$, בלי להציב</div></li>
-<li><b>פילוג בזמן $n$:</b> $p_n=p_0G^n$ ($p$ וקטור <b>שורה</b>, כופלים מימין).</li>
 <li><b>התניה בשני קצוות:</b> $P(X_r=k\mid X_0=i,X_n=j)=\frac{(G^r)_{ik}(G^{n-r})_{kj}}{(G^n)_{ij}}$.</li>
 <li><b>פונקציה של המצב:</b> $E[g(X_{n+k})\mid X_n=i]=(G^k\underline g)_i$ ($\underline g$ וקטור <b>עמודה</b> של ערכי $g$).</li></ul>
 </div>

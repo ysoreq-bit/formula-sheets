@@ -21,7 +21,7 @@ Where new material goes: a definition or theorem in part א, in its teaching pla
 - No references to homework assignments. Add the general tool, never the homework claim.
 - `req` (red, "דרישות") under a formula: its conditions. Omit when self-evident from the title or notation, or purely technical.
 - `why` (green, "כותבים"): the one-line justification to copy in the exam ("X, ולכן Y"). Grading rules behind it: https://claude.ai/artifact/9G1VhdUPAuC6p1A5R68ZLm
-- `<span class="ext"></span>` writes the grey label "לא נלמד": true, but not found in the summaries of lectures 1–9 / tutorials 1–10, so prove it briefly and do not cite it. Homework and recordings were not checked. These results are in the last chapter, where the box title carries the label; a labelled tip inside another box keeps its own. When a lecture covers one, move it to its place in part א and drop the label.
+- `<span class="ext"></span>` writes the grey label "לא נלמד": true, but not found in the summaries of lectures 1–10 / tutorials 1–10, so prove it briefly and do not cite it. Homework and recordings were not checked. These results are in the last chapter, where the box title carries the label; a labelled tip inside another box keeps its own. When a lecture covers one, move it to its place in part א and drop the label.
 - `card key` = ★ central topic; `card exam` = light-blue procedure.
 - "PSD" means power spectral density; for matrices the sheet says "חיובית למחצה".
 - Yotam prefers general "what it is" / "how to answer this type of question" boxes, concise.
@@ -45,4 +45,4 @@ Yotam opens the sheet through a pinned private artifact: https://claude.ai/artif
 - White-noise normalization varies (N0·δ or N0/2·δ): see the conventions box. Lecture 8's echo example uses R_n = N0·δ.
 
 ## State
-Through lecture 9 and tutorial 10, 15 pages, 18 chapters. The arrangement before 25.12.2026 is in the git history only (`git log -- source/random-processes/sheet.html`).
+Through lecture 10 and tutorial 10, 16 pages, 18 chapters. The arrangement before 25.12.2026 is in the git history only (`git log -- source/random-processes/sheet.html`).
