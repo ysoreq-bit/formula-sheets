@@ -25,6 +25,7 @@ Where new material goes: a definition or theorem in part א, in its teaching pla
 - `card key` = ★ central topic; `card exam` = light-blue procedure.
 - "PSD" means power spectral density; for matrices the sheet says "חיובית למחצה".
 - Yotam prefers general "what it is" / "how to answer this type of question" boxes, concise.
+- No general exam-advice boxes (how to approach a question, time budget, answer layout): Yotam had them removed (26.12.2026) because they are not read while solving.
 
 ## Files
 - `sheet.html`: the source. `extra.css`: this sheet's own style, on top of `tools/sheet.css`.
