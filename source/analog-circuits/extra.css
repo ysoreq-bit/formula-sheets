@@ -19,3 +19,22 @@ table.t td:first-child { white-space: normal; }
 body { line-height: 1.31; }
 .card { margin-bottom: 1.8mm; padding: 1mm 2mm 1.1mm; }
 h2 { margin: 1.6mm 0 1.6mm; padding: .7mm 3mm; }
+/* מגבר שרת: שרטוטים וגלריית תצורות */
+svg.sch { display: block; margin: 0.6mm auto; direction: ltr; overflow: visible; }
+.figs svg.sch { height: auto; margin: 0; }
+svg.sch polyline { stroke: #000; stroke-width: .8; fill: none; stroke-linejoin: round; }
+svg.sch text { font-family: "Times New Roman", "Liberation Serif", serif; font-style: italic; font-size: 8.5px; direction: ltr; }
+svg.sch text.h { font-size: 9px; font-style: normal; }
+svg.sch text.i { fill: var(--blue2); font-weight: 700; }
+svg.sch polyline.i { stroke: var(--blue2); stroke-width: 1; }
+svg.sch polygon.i { fill: var(--blue2); }
+svg.sch circle.o { fill: #fff; stroke: #000; stroke-width: .8; }
+svg.sch circle.n { fill: var(--blue); }
+svg.sch text.n { fill: #fff; font-family: "Heebo", sans-serif; font-style: normal; font-weight: 700; font-size: 7px; }
+.side-fig { display: flex; gap: 2mm; align-items: center; }
+.side-fig > div { flex: 1; }
+.side-fig svg.sch { flex: none; margin: 0; }
+.two { display: grid; grid-template-columns: 1fr 1.15fr; gap: 5mm; }
+.gal { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1mm 2mm; }
+.gal > div { border: 0.4pt solid var(--line); border-radius: 1mm; padding: 0 1.5mm 0.6mm; text-align: center; }
+.gal p { margin: 0.3mm 0; font-size: 7.9pt; }
