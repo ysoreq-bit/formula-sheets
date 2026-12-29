@@ -321,6 +321,7 @@ $$e=(h-\delta)*X+h*n:\quad S_e=S_n|H|^2+S_X|H-1|^2,\qquad E[e^2]=\int S_e\,df$$<
 <ul class="b">
 <li><b>תוספות (הפרשים) ב"ת:</b> לכל אוסף קטעים לא חופפים, ההפרשים $X_{t_{2i+1}}-X_{t_{2i}}$ ב"ת במשותף. פואסון ווינר: ב"ת וגם סטציונריות.</li>
 <li><b>תוספות סטציונריות:</b> הפילוג של $X_{t+s}-X_t$ לא תלוי ב־$t$ (פואסון, בראוני, הילוך שיכור) — התהליך עצמו עדיין לא סטציונרי.</li>
+<li><b>הפרכת תוספות סטציונריות:</b> אם הן סטציונריות, אז התוחלת $m(t)=E[X_t]$ מקיימת $m(2s)-m(s)=m(s)-m(0)$ לכל $s$. מספיק $s$ אחד שמפר את זה.<div class="req">$m$ קיימת וסופית</div>תוחלת שתלויה בזמן לא מספיקה: בפואסון $m(t)=\lambda t$, והתוספות סטציונריות.</li>
 <li><b>תוספות ב"ת ⟸ מרקובי.</b><div class="req">$X_0$ קבוע (בפואסון ובווינר $X_0=0$)</div><div class="why">"$X_s=X_r+(X_s-X_r)$, והתוספת ב"ת בכל העבר עד $r$, ולכן בהינתן $X_r$ שאר העבר לא משנה: מרקובי"</div></li>
 <li class="warn">תוספות ב"ת לא הופכות את ערכי התהליך עצמם לב"ת: $W_t$ ו־$W_s$ תלויים.</li></ul>
 </div>
@@ -330,6 +331,7 @@ $$e=(h-\delta)*X+h*n:\quad S_e=S_n|H|^2+S_X|H-1|^2,\qquad E[e^2]=\int S_e\,df$$<
 <li><b>הגדרה שקולה, וכך מוכיחים שתהליך הוא וינר:</b> (1) $W_0=0$; (2) תהליך גאוסי; (3) $E[W_t]=0$ ו־$R_W(t,s)=\sigma^2\min(t,s)$. כאן $\sigma^2=\frac{N_0}2$; "סטנדרטי": $\sigma^2=1$.<div class="why">"גאוסי, ולכן התוחלת והאוטוקורלציה קובעות את כל הפילוג; הן של וינר, ולכן זה תהליך וינר"</div></li>
 <li><b>שונות:</b> $E[(W_{t_1}-W_{t_2})^2]=\frac{N_0}2|t_1-t_2|$, $\mathrm{Var}W_t=\frac{N_0}2t$ — לא סטציונרי.</li>
 <li><b>תוספות ב"ת:</b> $\mathrm{cov}=\frac{N_0}2\int\mathbb 1_{[t_1,t_2]}\mathbb 1_{[t_3,t_4]}=0$, ו־$W_t-W_s\sim N(0,\frac{N_0}2(t-s))$.<div class="req">קטעים זרים; גאוסיות</div><div class="why">"$W_t-W_s$ ב"ת ב־$\{W_u\}_{u\le s}$ (תוספות ב"ת על קטעים זרים), ולכן $E[W_tW_s]=E[W_s^2]+E[(W_t-W_s)W_s]=cs$"</div></li>
+<li><b>אותו פילוג, לא אותו משתנה:</b> $W_{t+T}-W_t$ ו־$W_T$ שניהם $N(0,\sigma^2T)$. אבל התוספת ב"ת ב־$W_t$, ואילו $\mathrm{cov}(W_T,W_t)=\sigma^2\min(t,T)$.</li>
 <li><b>סימן אקראי:</b> $X_t=ZW_t$ הוא שוב תהליך וינר עם אותו $\sigma^2$, <b>וב"ת ב־$Z$</b>: בהינתן $Z=1$ מקבלים $W$, בהינתן $Z=-1$ מקבלים $-W$, ולשניהם אותו פילוג. אבל $X$ ו־$W$ <b>יחד</b> לא גאוסיים במשותף ולא ב"ת.<div class="req">$Z=\pm1$ ב"ת ב־$\{W_t\}$</div></li></ul>
 </div>
 <div class="card key" id="pois"><h4>תהליך פואסון</h4>
@@ -540,9 +542,9 @@ $$F_X(x)=\int F_{X|\theta}(x|a)\,f_\theta(a)\,da;\qquad F_{X|\theta}(\cdot|a)=F_
 </div>
 <div class="card key exam" id="pwss"><h4>WSS / JWSS / SSS?</h4>
 <ol class="s">
-<li><b>WSS:</b> לחשב $\mu_x(t)$ — קבוע? לחשב $R_x(t,t+\tau)$ (בבדיד $R_x[n,m]$) — תלוי רק ב־$\tau$ ($n-m$)? אם אחד נכשל — לא WSS ולא SSS.</li>
+<li><b>WSS:</b> לחשב $\mu_x(t)$ — קבוע? לחשב $R_x(t,t+\tau)$ (בבדיד $R_x[n,m]$) — תלוי רק ב־$\tau$ ($n-m$)? אם אחד נכשל — לא WSS. $\mu_x(t)$ תלויה בזמן — גם לא SSS.</li>
 <li><b>JWSS:</b> כל אחד WSS + $R_{XY}(t,t+\tau)$ תלוי רק ב־$\tau$. סכום: $R_{X,X+Y}=R_X+R_{XY}$.</li>
-<li><b>SSS — לא:</b> מספיק שאינו שווה פילוג או שאינו WSS.</li>
+<li><b>SSS — לא:</b> מספיק שהפילוג של דגימה אחת משתנה, או שהתוחלת תלויה בזמן. "לא WSS" לבדו שולל SSS רק כשהמומנט השני סופי.</li>
 <li><b>SSS — כן:</b> גאוסי + WSS; או להראות שכל מסרק לא משתנה בהזזה (i.i.d, פאזה אחידה מוזזת נשארת אחידה); או תהליך קבוע $x(t)=x(0)$ בהסתברות 1.</li></ol>
 <ul class="b">
 <li><b>עם פרמטר אקראי</b> $\theta$: המומנטים דרך החלקה, תיבה <a class="ref" href="#freeze"></a>.</li>
@@ -699,6 +701,8 @@ $$\hat X_s=X_r+E[X_s-X_r],\qquad \mathrm{MSE}=\mathrm{Var}(X_s-X_r)$$</li></ol>
 <table class="t"><tr><th>תהליך</th><th>משערך</th><th>MSE</th></tr>
 <tr><td>פואסון</td><td>$N_r+\lambda(s-r)$</td><td>$\lambda(s-r)$</td></tr>
 <tr><td>וינר</td><td>$W_r$</td><td>$\sigma^2(s-r)$</td></tr></table><p><b>בדיקה:</b> המשערך אפיני ב־$X_r$, ולכן הוא גם הליניארי האופטימלי (גם בפואסון, שאינו גאוסי), ו־$\mathrm{MSE}=\mathrm{Var}X_s-\frac{\mathrm{cov}^2(X_s,X_r)}{\mathrm{Var}X_r}$.</p>
+<p><b>ריבוע של ערך עתידי בווינר</b> <span class="ext"></span>: קודם מפרקים $W_s=W_r+D$ עם $D=W_s-W_r$, ורק אז מעלים בריבוע:</p>
+$$\begin{aligned}E[W_s^2|W_r]&=W_r^2+2W_rE[D]+E[D^2]\\&=W_r^2+\sigma^2(s-r)\end{aligned}$$<div class="req">$s\ge r$</div><div class="why">"$W_r$ ידוע ולכן יוצא מהתוחלת; $D$ ב"ת ב־$W_r$ (תוספות ב"ת), ולכן ההתניה נופלת ממנו, $E[D]=0$ ו־$E[D^2]=\sigma^2(s-r)$"</div>
 </div>
 </div>
 
@@ -708,6 +712,7 @@ $$\hat X_s=X_r+E[X_s-X_r],\qquad \mathrm{MSE}=\mathrm{Var}(X_s-X_r)$$</li></ol>
 <div class="card" id="alg"><h4>אלגברה שימושית</h4>
 <ul class="b">
 <li><b>סדרה הנדסית:</b> $\sum_{k=0}^{n-1}r^k=\frac{1-r^n}{1-r}$, $\ \sum_{k=0}^{\infty}r^k=\frac1{1-r}$, $\sum_{k\ge0}kr^k=\frac{r}{(1-r)^2}$, $\sum_{k\ge0}k^2r^k=\frac{r(1+r)}{(1-r)^3}$<div class="req">לסכומים האינסופיים $|r|\lt1$</div></li>
+<li><b>טור האקספוננט:</b> $\sum_{n\ge0}\frac{z^n}{n!}=e^z$, $\ \sum_{n\ge0}\frac{n\,z^n}{n!}=ze^z$. בסכום על $k$ זוגיים בלבד מציבים $k=2n$.</li>
 <li><b>הפיכת 2×2:</b> $\begin{pmatrix}a&b\\c&d\end{pmatrix}^{-1}=\frac1{ad-bc}\begin{pmatrix}d&-b\\-c&a\end{pmatrix}$<div class="req">$ad-bc\neq0$ (אחרת — מדידות תלויות ליניארית)</div></li>
 <li><b>פונקציית Q:</b> $Q(z)=P(N(0,1)>z)$, $Q(-z)=1-Q(z)$, $P(N(\mu,\sigma^2)>a)=Q\big(\frac{a-\mu}{\sigma}\big)$.</li>
 <li><b>גבול מעריכי:</b> $(1+\frac an+o(\frac1n))^n\to e^a$; למשל $(1-\lambda\Delta+o(\Delta))^{t/\Delta}\to e^{-\lambda t}$. <b>$o(\Delta)$</b> = כל ביטוי עם $o(\Delta)/\Delta\to0$.</li>
