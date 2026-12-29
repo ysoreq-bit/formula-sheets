@@ -177,7 +177,7 @@ $$\begin{gathered}X|Y=\beta\ \sim\ N\Big(\mu_X+\frac{\mathrm{cov}(X,Y)}{\sigma_Y
 <ul class="b">
 <li><b>הגדרה:</b> $(X_{t_1},\dots,X_{t_n})$ וקטור גאוסי לכל מסרק ⟺ כל ק"ל סופית גאוסית. בפרט כל דגימה גאוסית.</li>
 <li><b>$\mu,R$ קובעים הכול:</b> $E[Y_i]=\mu_x(t_i)$, $E[Y_iY_j]=R_x(t_i,t_j)$.</li>
-<li><b>תהליך גאוסי שהוא WSS הוא גם SSS.</b> הכיוון ההפוך, SSS גורר WSS, נכון לכל תהליך עם מומנט שני סופי, גם בלי גאוסיות.</li>
+<li><b>תהליך גאוסי שהוא WSS הוא גם SSS.</b> הכיוון ההפוך, SSS גורר WSS, נכון לכל תהליך, גם בלי גאוסיות.</li>
 <li><b>גאוסיים במשותף:</b> $(X_{t_1..t_n},Y_{s_1..s_m})$ וקטור גאוסי. אם בנוסף הם JWSS, אז הם סטציונריים במשותף <b>במובן הצר</b> (JSSS): כל הפילוג המשותף לא משתנה בהזזה, לא רק התוחלות והקורלציות.</li>
 <li><b>מערכת ליניארית:</b> $Y_t=\int h(t,s)x(s)ds$ גאוסי, ו־$(x,Y)$ גאוסיים במשותף (כולל דגימה $Y(nT)$).<div class="req">$x$ גאוסי</div></li>
 <li><b>ק"ל של תהליכים ב"ת:</b> $\sum_i(a_iN_1[n_i]+b_iN_2[n_i])$ גאוסי.<div class="req">$N_1,N_2$ גאוסיים; מקדמים $a_i,b_i$ דטרמיניסטיים</div></li></ul>
@@ -220,7 +220,7 @@ $$\begin{gathered}X|Y=\beta\ \sim\ N\Big(\mu_X+\frac{\mathrm{cov}(X,Y)}{\sigma_Y
 <div class="card key" id="wss"><h4>SSS, WSS ו־JWSS</h4>
 <ul class="b">
 <li><b>SSS:</b> $F_{X_{n_1},\dots,X_{n_k}}=F_{X_{n_1+m},\dots,X_{n_k+m}}$ לכל מסרק ולכל הזזה $m$.</li>
-<li><b>WSS:</b> $\mu_x(t)=\mu$ קבוע <b>וגם</b> $R_x(t_1,t_2)=R_x(t_1-t_2)$. SSS (עם מומנט שני סופי) ⟸ WSS; ההפך לא.<div class="why">"$\mu$ קבוע ו־$R(t,t+\tau)$ תלוי רק ב־$\tau$, ולכן WSS"; "גאוסי ו־WSS, ולכן SSS". לשלילה: ערך אחד של $t$ שבו זה תלוי ב־$t$</div></li>
+<li><b>WSS:</b> $\mu_x(t)=\mu$ קבוע <b>וגם</b> $R_x(t_1,t_2)=R_x(t_1-t_2)$. SSS ⟸ WSS; ההפך לא. לכן לא WSS ⟸ לא SSS.<div class="why">"$\mu$ קבוע ו־$R(t,t+\tau)$ תלוי רק ב־$\tau$, ולכן WSS"; "גאוסי ו־WSS, ולכן SSS". לשלילה: ערך אחד של $t$ שבו זה תלוי ב־$t$</div></li>
 <li><b>סימון:</b> $R_x(\tau)=E[x(t+\tau)x(t)]$ — פונקציה של $\tau$ (של מ"א בודד: מספר $E[X^2]$).</li>
 <li><b>תכונות:</b> $R_x(\tau)=R_x(-\tau)$, $R_x(0)=E[x^2]\ge0$, $|R_x(\tau)|\le R_x(0)$.</li>
 <li><b>JWSS:</b> $R_{XY}(t,s)=R_{XY}(t-s)$.<div class="req">בנוסף $X$ ו־$Y$ כל אחד WSS</div></li>
@@ -545,9 +545,9 @@ $$F_X(x)=\int F_{X|\theta}(x|a)\,f_\theta(a)\,da;\qquad F_{X|\theta}(\cdot|a)=F_
 </div>
 <div class="card key exam" id="pwss"><h4>WSS / JWSS / SSS?</h4>
 <ol class="s">
-<li><b>WSS:</b> לחשב $\mu_x(t)$ — קבוע? לחשב $R_x(t,t+\tau)$ (בבדיד $R_x[n,m]$) — תלוי רק ב־$\tau$ ($n-m$)? אם אחד נכשל — לא WSS. $\mu_x(t)$ תלויה בזמן — גם לא SSS.</li>
+<li><b>WSS:</b> לחשב $\mu_x(t)$ — קבוע? לחשב $R_x(t,t+\tau)$ (בבדיד $R_x[n,m]$) — תלוי רק ב־$\tau$ ($n-m$)? אם אחד נכשל — לא WSS, ולכן גם לא SSS.</li>
 <li><b>JWSS:</b> כל אחד WSS + $R_{XY}(t,t+\tau)$ תלוי רק ב־$\tau$. סכום: $R_{X,X+Y}=R_X+R_{XY}$.</li>
-<li><b>SSS — לא:</b> מספיק שהפילוג של דגימה אחת משתנה, או שהתוחלת תלויה בזמן. "לא WSS" לבדו שולל SSS רק כשהמומנט השני סופי.</li>
+<li><b>SSS — לא:</b> מספיק שאינו WSS, או שהפילוג של דגימה אחת משתנה.<div class="why">"התהליך אינו WSS, ולכן אינו SSS"</div></li>
 <li><b>SSS — כן:</b> גאוסי + WSS; או להראות שכל מסרק לא משתנה בהזזה (i.i.d, פאזה אחידה מוזזת נשארת אחידה); או תהליך קבוע $x(t)=x(0)$ בהסתברות 1.</li></ol>
 <ul class="b">
 <li><b>עם פרמטר אקראי</b> $\theta$: המומנטים דרך החלקה, תיבה <a class="ref" href="#freeze"></a>.</li>
