@@ -275,6 +275,7 @@ $$\begin{gathered}X|Y=\beta\ \sim\ N\Big(\mu_X+\frac{\mathrm{cov}(X,Y)}{\sigma_Y
 <div class="card key" id="lin"><h4>המשערך הליניארי האופטימלי (כל פילוג)</h4>
 $$\begin{gathered}\hat X_{\rm lin}=E[X]+\frac{\mathrm{cov}(X,Y)}{\mathrm{Var}(Y)}(Y-E[Y])\\\mathrm{MSE}=\mathrm{Var}X-\frac{\mathrm{cov}^2}{\mathrm{Var}Y}=\mathrm{Var}X(1-\rho^2)\end{gathered}$$<div class="req">$\mathrm{Var}(Y)>0$ (אם $Y$ קבוע: $\hat X=E[X]$)</div>$$\begin{gathered}\hat{\underline X}_{\rm lin}=E\underline X+\Sigma_{XY}\Sigma_{YY}^{-1}(\underline Y-E\underline Y)\\E[ee^T]=\Sigma_{XX}-\Sigma_{XY}\Sigma_{YY}^{-1}\Sigma_{YX}\end{gathered}$$<div class="req">$\Sigma_{YY}$ הפיכה (אחרת — להשמיט מדידות מיותרות). לא נדרשת גאוסיות</div>
 <ul class="b">
+<li><b>מתי הוא גם האופטימלי מבין כל הפונקציות, $E[X|Y]$?</b> כש־$X,Y$ <b>גאוסיים במשותף</b> (תיבה <a class="ref" href="#gest"></a>), או כשיוצא ש־$E[X|Y]$ ליניארי. אחרת הוא רק הטוב ביותר מבין הליניאריים.</li>
 <li><b>תוחלת 0:</b> $\hat X=E[X\underline Y^T](E[\underline Y\underline Y^T])^{-1}\underline Y$; סקלרי $\frac{E[XY]}{E[Y^2]}Y$, למשל $Y=X+N$: $\frac{\sigma_X^2}{\sigma_X^2+\sigma_N^2}Y$.</li>
 <li><b>אורתוגונליות ליניארית:</b> אופטימלי ⟺ $E[(X-\hat X)Y_i]=0\ \forall i$ ו־$E[X-\hat X]=0$; וקטורי: $E[(\underline X-\hat{\underline X})(A\underline Y+\underline b)^T]=0$.<div class="why">"המשערך הליניארי האופטימלי: $\hat X=EX+\Sigma_{XY}\Sigma_Y^{-1}(Y-EY)$; השגיאה ניצבת לכל $Y_i$ ולקבוע". נימוק ממרקוביות או מ־$E[X|Y]$ לא חל כאן</div></li>
 <li><b>שגיאה דרך ניצבות:</b> $E[(\underline X-\hat{\underline X})\underline X^T]=E[ee^T]$.</li>
